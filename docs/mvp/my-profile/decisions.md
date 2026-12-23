@@ -123,3 +123,14 @@ Decided by me during f2 (2026-12-23), to revisit:
 - The stop list lives only in the one-line base64 secret `STOP_WORDS_B64` and the git-ignored local file; the
   check covers the build, every tracked file, every added line of the pushed commits and their messages.
 - Branch protection (the owner's setting) should require only the final "CI result" job.
+
+Decided by me after the f4 reviews (2026-12-23), to revisit:
+- Education titles on the CV page follow `B-cv-desktop`: "Woolf — MSc Computer Science", "IT STEP Academy — Software
+  Engineering"; period, place and note in the muted line.
+- On the phone each employer has one muted line (position or site plus its intro / platform), as on `B-cv-phone`.
+- Printing the CV page gives the page's own content on white paper; the A4 PDF in the original layout is f5.
+- The CV page switches to two columns at 1024 px.
+- The phone shows every skill group from the data.
+- `gaurastudio.com` under the independent job is plain text, not a link (the domain currently redirects elsewhere).
+- The phone menu works without JavaScript too.
+- Education titles read "<institution> — <area>" ("Woolf — Computer Science"); the degree stays in the muted line, so no new data field is needed.

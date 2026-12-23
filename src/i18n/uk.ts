@@ -1,5 +1,13 @@
 import type { Dictionary } from './en';
 
+/** "N років досвіду" with the plural form Ukrainian needs: 1 рік, 2–4 роки, 5–20 років. */
+export function yearsOfExperienceUk(years: number): string {
+  const [ones, tens] = [years % 10, years % 100];
+  if (ones === 1 && tens !== 11) return `${years} рік досвіду`;
+  if (ones >= 2 && ones <= 4 && (tens < 12 || tens > 14)) return `${years} роки досвіду`;
+  return `${years} років досвіду`;
+}
+
 /**
  * Every word of the site in Ukrainian, typed as the English dictionary so a missing or
  * extra key fails `astro check` (MP-SHELL-16). Translated by the developer, read by the owner.
@@ -28,6 +36,10 @@ export const uk: Dictionary = {
     themeToLight: 'Увімкнути світлу тему',
     themeToDark: 'Увімкнути темну тему',
   },
+  menu: {
+    label: 'Меню',
+    prompt: 'ls ~/',
+  },
   nav: {
     projects: 'projects/',
     now: 'now/',
@@ -38,6 +50,32 @@ export const uk: Dictionary = {
     prompt: 'whoami',
     intro:
       'Сім років розробки бізнесових і корпоративних застосунків. Удень — фінансова торгова платформа та кредитна аналітика на основі LLM в AllVue. У вільний час проєктую, створюю й випускаю власні застосунки — від бази даних до публікації в магазинах.',
+  },
+  cv: {
+    title: 'Резюме — Богдан Ражик',
+    description:
+      'Резюме Богдана Ражика, full-stack розробника (.NET і React): досвід, проєкти, навички та освіта.',
+    prompt: 'cat cv.md',
+    experience: yearsOfExperienceUk,
+    contactsLabel: 'Контакти',
+    contacts: {
+      email: 'email',
+      linkedin: 'linkedin',
+      github: 'github',
+    },
+    sections: {
+      summary: 'про мене',
+      experience: 'досвід',
+      skills: 'навички',
+      education: 'освіта',
+      languages: 'мови',
+    },
+    present: 'дотепер',
+    current: 'зараз',
+    platform: 'Платформа:',
+    achievements: 'Досягнення:',
+    note: 'Ця сторінка друкується як охайний PDF — англійською та українською. Номер телефону є лише в PDF, який я надсилаю особисто.',
+    updated: (date: string): string => `оновлено ${date}`,
   },
   notFound: {
     title: 'Сторінку не знайдено — Богдан Ражик',

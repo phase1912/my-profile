@@ -1,15 +1,17 @@
 ---
 /**
- * The header of every page (MP-SHELL-01, -02, -08, -09, -20). On a phone it is one row:
- * the logo, a link to the other language and a borderless theme icon (room is left for
- * f4's menu button). From 768 px it shows the nav, `en | укр` and the bordered theme button.
+ * The header of every page (MP-SHELL-01, -02, -06, -07, -08, -09, -11, -20). On a phone it is
+ * one row: the logo, a link to the other language, a borderless theme icon and the menu
+ * button, whose panel lists the sections. From 768 px it shows the nav (the open section
+ * accent-coloured with `aria-current="page"`), `en | укр` and the bordered theme button.
  * Only `ready` sections are linked, so the nav never leads nowhere. Desktop links keep the
  * drawn spacing; an invisible hit area gives each a 44 x 44 px target. Language links carry
  * the marker that stores the choice; a page without a twin links the other language's home.
  */
 import { homeOf, locales, pathIn, wordsFor, type Locale } from '../i18n';
-import { readySections } from '../config/nav';
+import { isCurrentSection, readySections } from '../config/nav';
 import { markedHref } from '../scripts/storage';
+import PhoneMenu from './PhoneMenu.astro';
 
 interface Props {
   locale: Locale;
@@ -28,7 +30,7 @@ const isCurrent = (code: Locale): boolean => code === locale && self !== null;
 const control = 'inline-flex min-h-11 items-center leading-normal no-underline';
 ---
 
-<header class="flex items-center justify-between gap-x-6 gap-y-2 border-b border-line py-1.5 font-mono text-sm leading-normal md:flex-wrap md:py-3.5">
+<header class="relative flex items-center justify-between gap-x-6 gap-y-2 border-b border-line py-1.5 font-mono text-sm leading-normal md:flex-wrap md:py-3.5 print:hidden">
   <a href={homeOf(locale)} class:list={[control, 'font-bold']} data-testid="logo">
     <span class="text-accent">{t.brand.prompt}</span>
     {t.brand.handle}
@@ -36,7 +38,18 @@ const control = 'inline-flex min-h-11 items-center leading-normal no-underline';
   {sections.length > 0 && (
     <nav aria-label={t.header.navLabel} class="hidden flex-wrap gap-x-6 md:flex">
       {sections.map((section) => (
-        <a href={pathIn(section.path, locale)} class:list={[control, 'hit-area']}>
+        <a
+          href={pathIn(section.path, locale)}
+          aria-current={isCurrentSection(section, self) ? 'page' : undefined}
+          class:list={[
+            control,
+            'hit-area',
+            isCurrentSection(section, self)
+              ? 'font-bold text-accent'
+              : 'text-muted hover:text-accent',
+          ]}
+          data-testid={`nav-${section.id}`}
+        >
           {t.nav[section.id]}
         </a>
       ))}
@@ -111,11 +124,14 @@ const control = 'inline-flex min-h-11 items-center leading-normal no-underline';
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
       </svg>
     </button>
+    {sections.length > 0 && <PhoneMenu locale={locale} self={self} sections={sections} />}
   </div>
 </header>
 
 <script>
   import { initShell } from '../scripts/shell';
+  import { initMenu } from '../scripts/menu';
 
   initShell();
+  initMenu();
 </script>

@@ -17,9 +17,9 @@ both copies in one commit.
 | `src/i18n/`              | Interface words (`en.ts`, `uk.ts` typed as `en`) and path helpers        |
 | `src/config/`            | Nav sections (`ready` flag) and outside links                            |
 | `src/content/cv/`        | The CV, one JSON file per language (`docs/features/cv.md`)               |
-| `src/lib/`               | Data loaders and schemas (`getCv`)                                       |
+| `src/lib/`               | Data loaders, schemas and wording (`getCv`, `cv-format`)                 |
 | `src/styles/tokens.css`  | Colour tokens for both themes, mapped into Tailwind in `global.css`      |
-| `src/scripts/`           | The only client code: theme, language memory                             |
+| `src/scripts/`           | The only client code: theme, language memory, phone menu                 |
 | `e2e/`                   | Playwright, one test per acceptance criterion, named by its inventory id |
 | `tests/`                 | Vitest for helpers and scripts                                           |
 | `scripts/`               | The checks (`check:i18n`, `check:content`), the smoke test, build steps  |

@@ -1,6 +1,6 @@
 # Foundation and CV · f4 CV page
 
-**Status:** planned · **Epic PR:** phase1912/my-profile#2 (draft) · **Inventory:** MP-CV-01, 03, 04, 05, 08, 09, 10, 11, 12, 13, 14, 15; MP-SHELL-06, 07, 11
+**Status:** done · **Epic PR:** phase1912/my-profile#2 (draft) · **Inventory:** MP-CV-01, 03, 04, 05, 08, 09, 10, 11, 12, 13, 14, 15; MP-SHELL-06, 07, 11
 
 ## What the person can do
 A recruiter opens `/cv` (or `/uk/cv`) on a phone or a laptop and reads Bohdan's full CV in the Console design:
@@ -44,13 +44,13 @@ phone menu. Printing the page gives a clean light one-column CV.
 - `check:content` now sees the rendered CV in `dist/`.
 
 ## Steps
-- [ ] nav + phone menu · - [ ] CV components and both pages · - [ ] layouts at three widths · - [ ] print
-- [ ] words in both languages · - [ ] tests per criterion
+- [x] nav + phone menu · - [x] CV components and both pages · - [x] layouts at three widths · - [x] print
+- [x] words in both languages · - [x] tests per criterion
 
 ## Acceptance criteria
 | # | Given | When | Then | Items |
 |---|---|---|---|---|
-| 1 | the CV data | `/cv` and `/uk/cv` open | the whole CV renders in that language: header (photo, `$ cat cv.md`, name, role, "Poland · 7 years"), summary, all five employers with every project, technology list, point and achievement, skills, education, languages | MP-CV-01, 04, 05, 08, 09, 10 |
+| 1 | the CV data | `/cv` and `/uk/cv` open | the whole CV renders in that language: header (photo, `$ cat cv.md`, name, role, "Poland · 7 years of experience"), summary, all five employers with every project, technology list, point and achievement, skills, education, languages | MP-CV-01, 04, 05, 08, 09, 10 |
 | 2 | the CV header | email, linkedin, github are pressed | `mailto:hello@gaurastudio.com`, the LinkedIn and GitHub profiles (new tab, noopener) | MP-CV-03 |
 | 3 | a 1280 px screen | `/cv` opens | two columns as `B-cv-desktop` (experience left, skills / education / languages / note right) | MP-CV-13 |
 | 4 | a 375 px phone | `/cv` opens | one column with the timeline as `B-cv-phone`; no sideways scroll at 375, 768, 1280 | MP-CV-14, MP-SHELL-17 |
@@ -70,5 +70,16 @@ phone menu. Printing the page gives a clean light one-column CV.
 - The phone menu panel is not drawn: mine, kept in the Console style; the design review checks it against the boards'
   language.
 
+## Log
+| Date | From → to | Why |
+|---|---|---|
+| 2026-12-23 | verifying → building | code review: 1 blocking (print: the address drawn over the link), 2 major (side-column page breaks; renderer fields untested); design review: 14 differences (print overlap, plain-text domain, page breaks, dark print paper, phone details); my decisions recorded in decisions.md |
+
 ## Review
-—
+2026-12-23 · `code-reviewer`: 1 blocking (print drew the address over the link), 2 major (side-column page breaks;
+renderer fields untested), minors — fixed. `design-reviewer`: 14 differences — 12 fixed, 2 settled by my decisions
+(education titles, the phone employer line). Narrow re-checks: code 20/21 fixed, 4 test gaps; design 10 fixed, 2 side
+effects (menu panel edge, 19 px project names) — all fixed in a last round, each new test proven to fail without its
+fix; no third review (kit rule), my own look at 375 / 1280 and the open menu. Proof: 160 unit tests, 79 e2e (Chromium
++ WebKit; the A4 PDF test in Chromium), print tests (`e2e/cv-print.spec.ts`), the content contract
+(`e2e/cv-content.spec.ts`), `check:i18n`, `check:content`, `npm audit` 0.

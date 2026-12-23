@@ -1,9 +1,9 @@
 /**
  * `npm run smoke -- <url> [--analytics]`: checks a deployed copy of the site (criteria 1, 8,
- * 9 and 10 of the f2 plan; MP-SHELL-13, -19, -21). Both homes answer 200 and show the footer
- * e-mail as a plain `mailto:` link (a host's e-mail obfuscation would rewrite it); unknown
- * addresses in both languages answer 404 with the 404 page; every page carries the security
- * headers and sets no cookie by header. With `--analytics` (or ANALYTICS_ON=true) both homes
+ * 9 and 10 of the f2 plan; MP-SHELL-13, -19, -21; MP-CV-01). Both homes and both CV pages
+ * answer 200; the homes show the footer e-mail as a plain `mailto:` link (a host's e-mail
+ * obfuscation would rewrite it); unknown addresses in both languages answer 404 with the 404
+ * page; every page carries the security headers and sets no cookie by header. With `--analytics` (or ANALYTICS_ON=true) both homes
  * must carry Cloudflare's analytics beacon; without it its presence is only logged. A fresh
  * deployment can take a moment to answer, so the first request is retried for up to a minute.
  * Exits 1 with one line per failure.
@@ -22,6 +22,8 @@ const BEACON = 'https://static.cloudflareinsights.com/beacon.min.js';
 const PAGES = [
   { path: '/', status: 200, text: 'Bohdan Razhyk', home: true },
   { path: '/uk/', status: 200, text: 'Богдан Ражик', home: true },
+  { path: '/cv/', status: 200, text: 'data-testid="cv-header"', home: false },
+  { path: '/uk/cv/', status: 200, text: 'data-testid="cv-header"', home: false },
   { path: '/no-such-page/', status: 404, text: 'data-testid="not-found-en"', home: false },
   { path: '/uk/no-such-page/', status: 404, text: 'data-testid="not-found-uk"', home: false },
 ];

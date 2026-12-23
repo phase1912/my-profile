@@ -27,6 +27,10 @@ export const en = {
     themeToLight: 'Switch to light theme',
     themeToDark: 'Switch to dark theme',
   },
+  menu: {
+    label: 'Menu',
+    prompt: 'ls ~/',
+  },
   nav: {
     projects: 'projects/',
     now: 'now/',
@@ -37,6 +41,35 @@ export const en = {
     prompt: 'whoami',
     intro:
       'Seven years of business and enterprise applications. By day, a financial trading platform and LLM-based credit research at AllVue. In my own time I design, build and ship my own apps, from the database to the store.',
+  },
+  cv: {
+    title: 'CV — Bohdan Razhyk',
+    description:
+      'CV of Bohdan Razhyk, full-stack developer (.NET & React): experience, projects, skills and education.',
+    prompt: 'cat cv.md',
+    experience: (years: number): string =>
+      `${years} ${years === 1 ? 'year' : 'years'} of experience`,
+    contactsLabel: 'Contacts',
+    contacts: {
+      email: 'email',
+      linkedin: 'linkedin',
+      github: 'github',
+    },
+    sections: {
+      summary: 'summary',
+      experience: 'experience',
+      skills: 'skills',
+      education: 'education',
+      languages: 'languages',
+    },
+    /** The open end of a date range: `08.2026 → now`. */
+    present: 'now',
+    /** A project that is still running. */
+    current: 'now',
+    platform: 'Platform:',
+    achievements: 'Achievements:',
+    note: 'This page prints as a clean PDF, in English and Ukrainian. A phone number is only in the PDF I send myself.',
+    updated: (date: string): string => `updated ${date}`,
   },
   notFound: {
     title: 'Page not found — Bohdan Razhyk',

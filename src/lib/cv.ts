@@ -2,6 +2,7 @@ import type { Locale } from '../i18n';
 import en from '../content/cv/en.json';
 import uk from '../content/cv/uk.json';
 import { cvSchema, type Cv } from './cv-schema';
+import { yearsSince } from './cv-format';
 
 export type { Cv, CvJob, CvProject } from './cv-schema';
 
@@ -16,9 +17,7 @@ const files: Record<Locale, unknown> = { en, uk };
  * (MP-CV-01). Reads `today` in UTC; a start in the future gives 0.
  */
 export function yearsOfExperience(cv: Cv, today: Date): number {
-  const [year, month] = cv.basics.x.careerStart.split('-').map(Number) as [number, number];
-  const months = (today.getUTCFullYear() - year) * 12 + (today.getUTCMonth() + 1 - month);
-  return Math.max(0, Math.floor(months / 12));
+  return yearsSince(cv.basics.x.careerStart, today);
 }
 
 /**

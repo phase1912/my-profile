@@ -34,6 +34,11 @@ export const COLOURS = {
   lightGround: 'rgb(246, 248, 250)',
   darkAccent: 'rgb(94, 224, 160)',
   darkMuted: 'rgb(157, 167, 179)',
+  darkSurface: 'rgb(22, 27, 34)',
+  darkLine: 'rgb(42, 49, 60)',
+  lightSurface: 'rgb(255, 255, 255)',
+  lightText: 'rgb(31, 35, 40)',
+  lightAccent: 'rgb(26, 127, 55)',
 };
 
 /** Stores a choice in the page's origin before any page script runs, on every navigation. */
@@ -92,15 +97,18 @@ export async function groundBeforeCss(page: Page, path: string): Promise<[string
 }
 
 /**
- * Taps 21 px left, right, above and below the centre of every visible header and footer
- * control (a 44 x 44 px target less the browser's pixel rounding) and returns the points that
- * would miss it (MP-SHELL-17). A link drawn narrower
+ * Taps 21 px left, right, above and below the centre of every visible control `selector`
+ * names (by default the header's and footer's) and returns the points that would miss it: a
+ * 44 x 44 px target less the browser's pixel rounding (MP-SHELL-17). A link drawn narrower
  * passes through its invisible hit area; a neighbour covering it fails.
  */
-export async function touchTargetMisses(page: Page): Promise<string[]> {
-  return page.locator('header a, header button, footer a').evaluateAll((items) =>
+export async function touchTargetMisses(
+  page: Page,
+  selector = 'header a, header button, header summary, footer a',
+): Promise<string[]> {
+  return page.locator(selector).evaluateAll((items) =>
     items.flatMap((item) => {
-      if (item.getBoundingClientRect().width === 0) return [];
+      if (item.getBoundingClientRect().width === 0 || !item.checkVisibility()) return [];
       item.scrollIntoView({ block: 'center', inline: 'center' });
       const box = item.getBoundingClientRect();
       const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];

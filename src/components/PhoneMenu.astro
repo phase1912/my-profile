@@ -1,0 +1,83 @@
+---
+/**
+ * The phone menu (MP-SHELL-11), below 768 px only: a `<details>` whose borderless 44 x 44
+ * summary sits at the end of the header row and whose panel opens under the header, edge to
+ * edge, with each ready section as a full-width 48 px row (the open one accent-coloured with
+ * `aria-current`). Without JavaScript the browser opens and closes it; `src/scripts/menu.ts`
+ * adds `aria-expanded`, focus, Escape, a tap outside and Tab-away. The label stays "Menu";
+ * the state is `aria-expanded`. The panel is not drawn on the boards; it speaks the header's
+ * Console language: the `$ ls ~/` prompt, mono type, hairlines inside the gutter, and 16 px of
+ * solid ground under the closing rule so the page never shows through.
+ */
+import { pathIn, wordsFor, type Locale } from '../i18n';
+import { isCurrentSection, type NavSection } from '../config/nav';
+
+interface Props {
+  locale: Locale;
+  self: string | null;
+  sections: readonly NavSection[];
+}
+
+const { locale, self, sections } = Astro.props;
+const t = wordsFor(locale);
+---
+
+<details class="md:hidden" data-menu>
+  <summary
+    data-menu-toggle
+    aria-controls="phone-menu"
+    aria-label={t.menu.label}
+    class="inline-flex size-11 cursor-pointer list-none items-center justify-center text-text"
+    data-testid="menu-button"
+  >
+    <svg
+      class="menu-icon-open size-5.5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path d="M3 7h18M3 12h18M3 17h18"></path>
+    </svg>
+    <svg
+      class="menu-icon-close size-5.5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M6 6l12 12M18 6L6 18"></path>
+    </svg>
+  </summary>
+  <div
+    id="phone-menu"
+    class="absolute -inset-x-gutter top-full z-10 mt-px bg-ground px-gutter pb-4"
+    data-testid="menu-panel"
+  >
+    <p class="m-0 py-3 font-mono text-caption leading-normal text-muted" aria-hidden="true">
+      <span class="text-accent">$ </span>
+      {t.menu.prompt}
+    </p>
+    <nav aria-label={t.header.navLabel}>
+      <ul class="m-0 list-none border-t border-line-soft p-0">
+        {sections.map((section) => (
+          <li class="border-b border-line-soft last:border-line">
+            <a
+              href={pathIn(section.path, locale)}
+              aria-current={isCurrentSection(section, self) ? 'page' : undefined}
+              class:list={[
+                'flex min-h-12 w-full items-center font-mono text-small leading-normal no-underline',
+                isCurrentSection(section, self) ? 'font-bold text-accent' : 'hover:text-accent',
+              ]}
+            >
+              {t.nav[section.id]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</details>

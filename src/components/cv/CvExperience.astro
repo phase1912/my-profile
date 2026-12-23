@@ -1,0 +1,29 @@
+---
+/**
+ * `## experience` (MP-CV-05): every employer in the data's order, newest first. On a phone
+ * the jobs hang on a timeline (B-cv-phone: a 1 px rule with a dot per job); from 768 px they
+ * are rows of one card, split by hairlines (B-cv-desktop). Paper shows neither rule nor dots.
+ */
+import type { Locale } from '../../i18n';
+import type { Cv } from '../../lib/cv';
+import CvJob from './CvJob.astro';
+import CvSection from './CvSection.astro';
+
+interface Props {
+  locale: Locale;
+  cv: Cv;
+}
+
+const { locale, cv } = Astro.props;
+---
+
+<CvSection locale={locale} id="experience" titleGap="mb-4 md:mb-0" extra="pb-2 md:pb-6">
+  <div
+    class="ml-1.25 flex flex-col gap-7.5 border-l border-solid border-line-strong pl-4.5 md:ml-0 md:gap-0 md:border-l-0 md:pl-0 print:ml-0 print:border-l-0 print:pl-0"
+    data-testid="cv-timeline"
+  >
+    {cv.work.map((job) => (
+      <CvJob locale={locale} job={job} />
+    ))}
+  </div>
+</CvSection>

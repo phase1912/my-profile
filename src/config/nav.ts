@@ -1,4 +1,5 @@
 import type { Dictionary } from '../i18n/en';
+import { pathIn } from '../i18n';
 
 /** One section of the header nav. */
 export interface NavSection {
@@ -18,10 +19,20 @@ export const navSections: readonly NavSection[] = [
   { id: 'projects', path: '/projects/', ready: false },
   { id: 'now', path: '/now/', ready: false },
   { id: 'writing', path: '/writing/', ready: false },
-  { id: 'cv', path: '/cv/', ready: false },
+  { id: 'cv', path: '/cv/', ready: true },
 ];
 
 /** The sections the header shows: only those whose page exists. */
 export function readySections(sections: readonly NavSection[] = navSections): NavSection[] {
   return sections.filter((section) => section.ready);
+}
+
+/**
+ * Whether `self` (a page's address) lies in `section`, in either language (MP-SHELL-07): the
+ * nav marks that section current. A missing trailing slash counts as the same address.
+ */
+export function isCurrentSection(section: NavSection, self: string | null): boolean {
+  if (self === null) return false;
+  const path = pathIn(self.split(/[?#]/)[0] ?? '/', 'en');
+  return (path.endsWith('/') ? path : `${path}/`).startsWith(section.path);
 }

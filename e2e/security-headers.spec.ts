@@ -8,7 +8,7 @@ import { BEACON_TAG, startStaticSite, type StaticSite } from './static-server';
 
 const BEACON_URL = 'https://static.cloudflareinsights.com/beacon.min.js';
 const REPORT_URL = 'https://cloudflareinsights.com/cdn-cgi/rum';
-const PAGES = ['/', '/uk/', '/no-such-page/'];
+const PAGES = ['/', '/uk/', '/cv/', '/uk/cv/', '/no-such-page/'];
 
 /**
  * Starts recording CSP violations, script errors, console errors and failed asset loads
@@ -95,7 +95,7 @@ test('f2 criterion 9 every page carries the security headers; hashed assets are 
   expect(cached.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
 });
 
-test('f2 criterion 9 pages load with no CSP violation; theme and language scripts still work', async ({
+test('f2 criterion 9 pages load with no CSP violation; theme, language and menu scripts still work', async ({
   page,
 }) => {
   const problems = await watchViolations(page);
@@ -113,6 +113,13 @@ test('f2 criterion 9 pages load with no CSP violation; theme and language script
   await expect(page).toHaveURL(`${site.url}/uk/`);
   await page.goto(`${site.url}/`);
   await expect(page).toHaveURL(`${site.url}/uk/`);
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto(`${site.url}/cv/?lang=en`);
+  await page.getByTestId('menu-button').click();
+  await expect(page.getByTestId('menu-panel')).toBeVisible();
+  // Only the menu script sets aria-expanded and moves focus; <details> alone does neither.
+  await expect(page.getByTestId('menu-button')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByTestId('menu-panel').getByRole('link', { name: 'cv/' })).toBeFocused();
   expect(problems).toEqual([]);
 });
 

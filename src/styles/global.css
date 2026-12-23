@@ -30,12 +30,14 @@
   --color-ground: var(--mp-ground);
   --color-surface: var(--mp-surface);
   --color-line: var(--mp-line);
+  --color-line-soft: var(--mp-line-soft);
   --color-line-strong: var(--mp-line-strong);
   --color-text: var(--mp-text);
   --color-text-soft: var(--mp-text-soft);
   --color-muted: var(--mp-muted);
   --color-faint: var(--mp-faint);
   --color-accent: var(--mp-accent);
+  --color-tech: var(--mp-tech);
 }
 
 /* Type, spacing and radii the boards use that Tailwind's scale lacks. */
@@ -49,6 +51,20 @@
   --container-page: 75rem;
   --container-intro: 35rem;
   --radius-avatar: 1.25rem;
+  /* The CV (B-cv-desktop, B-cv-phone): the name, job and project titles, the stack lines. */
+  --text-cv-name: 3.25rem;
+  --text-cv-name--line-height: 1.05;
+  --text-cv-name--letter-spacing: -0.03em;
+  --text-cv-name-phone: 1.875rem;
+  --text-cv-name-phone--line-height: 1.1;
+  --text-cv-name-phone--letter-spacing: -0.03em;
+  --text-job: 1.375rem;
+  --text-lead: 1.0625rem;
+  --text-micro: 0.6875rem;
+  --leading-list: 1.45;
+  --leading-compact: 1.5;
+  --leading-body: 1.55;
+  --radius-avatar-phone: 1.125rem;
   /* The boards set no line height: `leading-normal` is the browser's normal, not 1.5. */
   --leading-normal: normal;
   --leading-relaxed: 1.6;
@@ -64,6 +80,29 @@
 
 @utility flex-legal {
   flex: 1 1 12.5rem;
+}
+
+/* The CV's two columns from 1024 px, as B-cv-desktop lays them out: 2 1 560px and 1 1 300px. */
+@utility flex-cv-main {
+  flex: 2 1 35rem;
+}
+
+@utility flex-cv-aside {
+  flex: 1 1 18.75rem;
+}
+
+/* Starts a new line inside running text: the phone CV's languages, two to a line. */
+@utility line-break-before {
+  &::before {
+    content: '\A';
+    white-space: pre;
+  }
+}
+
+/* The CV header from 768 px: the photo beside the prompt, name, role and years (B-cv-desktop). */
+@utility grid-cv-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
 }
 
 /*
@@ -115,5 +154,46 @@
   [data-theme='light'] .theme-icon-sun,
   :root:not([data-theme='light']) .theme-icon-moon {
     display: none;
+  }
+
+  /* The phone menu's summary shows a cross while its panel is open (MP-SHELL-11). */
+  details[open] > summary > .menu-icon-open,
+  details:not([open]) > summary > .menu-icon-close {
+    display: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/*
+ * Paper (MP-CV-15): the tokens turn light in tokens.css and components drop their chrome
+ * with `print:` classes. The page is white paper even with background graphics on: the
+ * inline `color-scheme` the theme script sets would keep the canvas dark, hence !important.
+ * A link marked `data-print-href` prints its address after its text; the address flows as
+ * text, whatever a utility such as `hit-area` put on that `::after`.
+ */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  :root {
+    color-scheme: light !important;
+  }
+
+  html,
+  body {
+    background-color: var(--mp-surface);
+  }
+
+  a[data-print-href]::after {
+    content: ' (' attr(data-print-href) ')';
+    position: static;
+    inset: auto;
+    transform: none;
+    width: auto;
+    height: auto;
   }
 }

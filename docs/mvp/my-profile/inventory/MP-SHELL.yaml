@@ -58,7 +58,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/nav.spec.ts
     note: ""
   - id: MP-SHELL-07
     kind: state
@@ -67,7 +68,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/nav.spec.ts
     note: ""
   - id: MP-SHELL-08
     kind: control
@@ -106,7 +108,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/nav.spec.ts
     note: "the menu itself is not drawn: I draw it in the build from the header's items"
   - id: MP-SHELL-12
     kind: block

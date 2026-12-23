@@ -75,7 +75,7 @@ pre,.scroll{overflow-x:auto}
    "https://github.com/phase1912/my-profile/pull/2"
   ]
  ],
- "next": "f3 · CV data (f2's live deploy waits for Cloudflare setup)",
+ "next": "f4 · CV page (building)",
  "epics": [
   {
    "n": 1,
@@ -284,13 +284,86 @@ pre,.scroll{overflow-x:auto}
     },
     {
      "id": "f3",
-     "title": "CV data in English and Ukrainian",
-     "status": "todo"
+     "title": "CV data in English and Ukrainian (one checked file per language)",
+     "status": "done",
+     "criteria": [
+      [
+       "the CV data",
+       "a field is wrong or missing in either language",
+       "check and build fail naming the field's path",
+       "MP-CV-16",
+       "proven"
+      ],
+      [
+       "the two files",
+       "they are compared",
+       "same structure, technology and skill names, dates and language codes; no empty text",
+       "MP-CV-16, MP-SHELL-16",
+       "proven"
+      ],
+      [
+       "the English file",
+       "it is checked against the approved CV",
+       "every employer, project, technology list, point and achievement of PDF-1..4, word for word",
+       "MP-CV-05, 08, 09, 10",
+       "proven"
+      ],
+      [
+       "the AllVue entry",
+       "it is read",
+       "the four approved project names; no internal project or team name; MCP works with Claude, Copilot, Cursor",
+       "MP-CV-06",
+       "proven"
+      ],
+      [
+       "the independent entry",
+       "it is read",
+       "hosting only as Google Cloud; receipt reading only in general words",
+       "MP-CV-07",
+       "proven"
+      ],
+      [
+       "careerStart 2019-12",
+       "years are computed on 2026-12-23",
+       "7, and 8 from December 2027",
+       "MP-CV-01",
+       "proven"
+      ],
+      [
+       "the data",
+       "it is scanned",
+       "no phone, no personal e-mail; e-mail is hello@gaurastudio.com",
+       "MP-PDF-02",
+       "proven"
+      ],
+      [
+       "lastModified",
+       "it is read",
+       "a valid date exposed for the 'updated' line",
+       "MP-CV-12",
+       "proven"
+      ],
+      [
+       "Woolf",
+       "the education entry is read",
+       "MSc Computer Science, 2024-09 → now, thesis: Budget Planner · degree pending",
+       "MP-CV-09",
+       "proven"
+      ],
+      [
+       "the repository",
+       "all checks run",
+       "pass with no warnings",
+       "—",
+       "proven"
+      ]
+     ],
+     "review": "Code review: 3 major (drift in names and language order not caught; one field meaning two things; a mistranslation) — fixed; re-check: nothing blocking, last small fixes by me. Owner: please proofread src/content/cv/uk.json."
     },
     {
      "id": "f4",
      "title": "CV page, phone and desktop, print; the nav's cv/ and phone menu",
-     "status": "todo"
+     "status": "building"
     },
     {
      "id": "f5",

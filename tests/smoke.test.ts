@@ -17,6 +17,8 @@ const EMAIL = '<a href="mailto:hello@gaurastudio.com">hello@gaurastudio.com</a>'
 const SITE: Record<string, string> = {
   'index.html': `<h1>Bohdan Razhyk</h1>${EMAIL}`,
   'uk/index.html': `<h1>Богдан Ражик</h1>${EMAIL}`,
+  'cv/index.html': '<section data-testid="cv-header"></section>',
+  'uk/cv/index.html': '<section data-testid="cv-header"></section>',
   '404.html': '<p data-testid="not-found-en"></p><p data-testid="not-found-uk"></p>',
   _headers: HEADERS,
 };
@@ -47,7 +49,7 @@ async function smoke(
 }
 
 describe('smoke test', () => {
-  it('passes a site with both homes, the e-mail, the 404 page and the headers', async () => {
+  it('passes a site with both homes, both CV pages, the e-mail, the 404 page and the headers', async () => {
     const run = await smoke(SITE);
     expect(run.output).toContain('smoke passed');
     expect(run.output).toContain('/: analytics beacon absent');

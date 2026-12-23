@@ -14,14 +14,30 @@ inventory `MP-SHELL`).
 ## Header
 
 - **Phone (below 768 px, MP-SHELL-20):** one row — the logo `~/bohdan-razhyk`, a link to the
-  other language only (muted, 44 × 44) and a borderless theme icon button. f4 adds the menu
-  button to the same row.
+  other language only (muted, 44 × 44), a borderless theme icon button and the menu button
+  (below).
 - **From 768 px:** the logo, the nav, `en | укр` (the current one accent-coloured with
   `aria-current="page"`) and the bordered theme button.
 - The logo opens the home page of the current language (MP-SHELL-02).
 - Nav: the sections in `src/config/nav.ts` (`projects/`, `now/`, `writing/`, `cv/`). A section
   shows only when its `ready` flag is true, which the feature that builds its page sets; while
-  none is ready the nav is not rendered, so no link leads nowhere.
+  none is ready neither the nav nor the menu button is rendered, so no link leads nowhere.
+  Ready today: `cv/` (f4).
+- Nav links are muted (accent on hover). The section the page lies in (`isCurrentSection`:
+  `/cv/` and `/uk/cv/`, with or without the trailing slash) is accent-coloured, bold and
+  carries `aria-current="page"` (MP-SHELL-06, -07), in the nav and in the phone menu.
+- **Phone menu (MP-SHELL-11, `PhoneMenu.astro`, `src/scripts/menu.ts`):** a `<details>` whose
+  borderless 44 × 44 summary (three lines; a cross while open) ends the phone row and opens a
+  panel just under the header's hairline on the page ground: the prompt `$ ls ~/` (hidden from
+  screen readers), then each ready section as a full-width 48 px mono row between `line-soft`
+  hairlines inside the gutter, the last row closing with `line`, then 16 px of solid ground so
+  the page never shows under the rule; the panel draws no edge-to-edge line. The panel is not drawn on the boards; it follows the header's Console style. Without
+  JavaScript the browser opens and closes it, so a phone reaches every section. The script adds
+  `aria-expanded` (the label stays "Menu" / "Меню"; `aria-controls="phone-menu"`); opening moves
+  focus to the first row; Escape or the summary again closes it and focus returns to the
+  summary; a tap outside closes it (focus returns to the summary when it would fall to the page);
+  Tab past the last row closes it; choosing a row closes it and opens the page; widening past
+  768 px closes it; Back never restores it open. From 768 px it does not show.
 - Theme button (MP-SHELL-09): sun while dark, moon while light; its `aria-label` says what it will
   do. A click flips `data-theme` on `<html>` and stores `theme`. A page restored by Back
   re-reads the stored theme.
@@ -77,6 +93,8 @@ and English, the toggle still works for the open page, and no error is thrown.
 - Copyright line (MP-SHELL-18).
 - A page's own extra line ("updated", "rss", "← all projects") goes at the end of its content,
   above the footer.
+- Header and footer are not printed (`print:hidden`); printing is always light (`@media print`
+  in `tokens.css` repeats the light theme, a test keeps the two equal).
 
 ## 404 (MP-SHELL-21)
 

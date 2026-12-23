@@ -1,0 +1,101 @@
+---
+/**
+ * The top of the CV (MP-CV-01, -03): photo, `$ cat cv.md`, the name, the role, the country
+ * with the years of experience (computed by `yearsOfExperience`, never written), and the
+ * email / linkedin / github buttons (46 px tall on a phone, 50 px from 768 px, as drawn).
+ * The photo's alt is empty: the name is the heading beside it. On a phone (B-cv-phone) the
+ * 80 px photo sits beside the prompt and the name, the rest runs below and the buttons share
+ * the width; from 768 px (B-cv-desktop) the 120 px photo stands beside all four lines and the
+ * buttons sit at the right. On paper the buttons become plain links followed by their
+ * addresses. The `↓ cv.pdf` button arrives with f5, when the file exists.
+ */
+import { Image } from 'astro:assets';
+import portrait from '../../assets/bohdan.jpg';
+import { wordsFor, type Locale } from '../../i18n';
+import { yearsOfExperience, type Cv } from '../../lib/cv';
+import { shortUrl } from '../../lib/cv-format';
+
+interface Props {
+  locale: Locale;
+  cv: Cv;
+  /** The build date: decides the years of experience. */
+  today: Date;
+}
+
+const { locale, cv, today } = Astro.props;
+const t = wordsFor(locale);
+const profile = (network: string): string => {
+  const found = cv.basics.profiles.find((item) => item.network.toLowerCase() === network);
+  if (!found) throw new Error(`the CV has no ${network} profile`);
+  return found.url;
+};
+const contacts = [
+  { id: 'email', href: `mailto:${cv.basics.email}`, print: cv.basics.email, newTab: false },
+  { id: 'linkedin', href: profile('linkedin'), print: shortUrl(profile('linkedin')), newTab: true },
+  { id: 'github', href: profile('github'), print: shortUrl(profile('github')), newTab: true },
+] as const;
+---
+
+<section
+  class="py-6 md:flex md:flex-wrap md:items-center md:justify-between md:gap-x-10 md:gap-y-6 md:pt-10 md:pb-8 print:block print:pt-0"
+  data-testid="cv-header"
+>
+  <div class="md:grid-cv-head md:items-center md:gap-x-6">
+    <div class="flex items-center gap-4 md:contents">
+      <Image
+        src={portrait}
+        alt=""
+        width={120}
+        height={120}
+        densities={[1, 2]}
+        loading="eager"
+        fetchpriority="high"
+        class="box-content size-20 flex-none rounded-avatar-phone border border-line object-cover md:row-span-2 md:size-30 md:rounded-3xl print:size-20"
+        data-testid="cv-portrait"
+      />
+      <div class="md:self-end">
+        <p
+          class="m-0 font-mono text-caption leading-normal text-muted md:text-sm"
+          data-testid="cv-prompt"
+        >
+          <span class="text-accent">$ </span>
+          {t.cv.prompt}
+        </p>
+        <h1 class="mt-1 mb-0 text-cv-name-phone font-semibold md:mt-2 md:text-cv-name">
+          {cv.basics.name}
+        </h1>
+      </div>
+    </div>
+    <div class="mt-3.5 md:col-start-2 md:mt-2 md:self-start">
+      <p class="m-0 text-lead leading-normal text-text-soft md:text-xl" data-testid="cv-role">
+        {t.person.role}
+      </p>
+      <p
+        class="m-0 mt-0.5 font-mono text-xs leading-normal text-muted md:mt-1 md:text-caption"
+        data-testid="cv-meta"
+      >
+        {cv.basics.location.country} · {t.cv.experience(yearsOfExperience(cv, today))}
+      </p>
+    </div>
+  </div>
+  <ul
+    aria-label={t.cv.contactsLabel}
+    class="m-0 mt-4.5 flex list-none gap-2 p-0 font-mono text-caption md:mt-0 md:flex-wrap md:text-sm print:mt-3 print:flex-wrap print:gap-x-6 print:gap-y-1"
+  >
+    {contacts.map((contact) => (
+      <li class="flex-1 md:flex-none print:flex-none">
+        <a
+          href={contact.href}
+          target={contact.newTab ? '_blank' : undefined}
+          rel={contact.newTab ? 'noopener' : undefined}
+          data-print-href={contact.print}
+          class="flex min-h-11.5 items-center justify-center rounded-lg border border-line-strong leading-normal no-underline md:min-h-12.5 md:bg-surface md:px-4 print:inline print:min-h-0 print:border-0 print:bg-transparent print:px-0"
+          data-testid={`cv-contact-${contact.id}`}
+        >
+          {t.cv.contacts[contact.id]}
+          {contact.newTab && <span class="sr-only">{t.footer.newTab}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,7 +1,11 @@
-import { defineConfig } from 'vitest/config';
+/// <reference types="vitest/config" />
+import { getViteConfig } from 'astro/config';
 
-/** Unit tests for helpers and scripts; browser behaviour is covered by Playwright in e2e/. */
-export default defineConfig({
+/**
+ * Unit tests for helpers, scripts and single components (rendered by Astro's container API,
+ * which needs Astro's own Vite setup); browser behaviour is covered by Playwright in e2e/.
+ */
+export default getViteConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',

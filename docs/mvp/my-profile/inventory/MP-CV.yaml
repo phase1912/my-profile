@@ -2,6 +2,7 @@ id: MP-CV
 board: "B-cv-desktop (light), B-cv-phone (dark)"
 route: "/cv"
 epic: foundation-cv
+review: {at: 2026-12-23, differences: 0}   # f4 items; education titles and the phone employer line follow decisions of 2026-12-23
 items:
   - id: MP-CV-01
     kind: block
@@ -10,7 +11,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv.spec.ts
     note: ""
   - id: MP-CV-02
     kind: control
@@ -28,7 +30,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv.spec.ts
     note: "e-mail depends on MP-SHELL-13"
   - id: MP-CV-04
     kind: block
@@ -37,7 +40,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv.spec.ts
     note: ""
   - id: MP-CV-05
     kind: block
@@ -46,7 +50,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: built
+    status: verified
+    test: e2e/cv-content.spec.ts
     note: "source: owner's CV of 2026-03 plus the owner's words of 2026-12-23"
   - id: MP-CV-06
     kind: rule
@@ -75,7 +80,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: built
+    status: verified
+    test: e2e/cv-content.spec.ts
     note: ""
   - id: MP-CV-09
     kind: block
@@ -84,7 +90,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: built
+    status: verified
+    test: e2e/cv-content.spec.ts
     note: ""
   - id: MP-CV-10
     kind: block
@@ -93,7 +100,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: built
+    status: verified
+    test: e2e/cv-content.spec.ts
     note: ""
   - id: MP-CV-11
     kind: text
@@ -102,7 +110,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv.spec.ts
     note: ""
   - id: MP-CV-12
     kind: text
@@ -111,7 +120,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: built
+    status: verified
+    test: e2e/cv-content.spec.ts
     note: ""
   - id: MP-CV-13
     kind: state
@@ -120,7 +130,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv.spec.ts
     note: ""
   - id: MP-CV-14
     kind: state
@@ -129,7 +140,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv.spec.ts
     note: ""
   - id: MP-CV-15
     kind: rule
@@ -138,7 +150,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv-print.spec.ts
     note: ""
   - id: MP-CV-16
     kind: rule

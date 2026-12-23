@@ -1,9 +1,87 @@
-# CV data
+# CV data and the CV page
 
 The CV's one source (feature f3, inventory `MP-CV-05..10, 12, 16`): one JSON file per language,
 checked at build time. The CV page (f4) and the PDF (f5) render the same facts from it, so the
 two formats cannot drift apart, and the two languages are held to the same structure, names and
 dates by `check:i18n` (the order of points inside a project is checked by hand — see below).
+
+## The page (`/cv/`, `/uk/cv/`, feature f4)
+
+Twins `src/pages/cv.astro` and `src/pages/uk/cv.astro` render `getCv(locale, today)` through
+`src/components/cv/`: `Cv` (the frame and the "updated" line), `CvHeader`, `CvSection` (a
+titled block), `CvExperience` → `CvJob` → `CvProject`, and `CvAside` (skills, education,
+languages, the note — a plain column, not an `<aside>` landmark: it is core content). Wording
+helpers live in `src/lib/cv-format.ts`.
+
+- **Header (MP-CV-01, -03):** the portrait (empty `alt`: the name is the heading beside it),
+  `$ cat cv.md`, the name (`basics.name`), the role line from the dictionaries (`person.role`,
+  as the boards print it — not `basics.label`), then `<country> · N years of experience`
+  (`yearsOfExperience` on the build date; Ukrainian takes the plural form, `7 років досвіду`).
+  Buttons, 46 px tall on a phone and 50 px from 768 px as drawn: `email` (`mailto:` the CV's
+  e-mail), `linkedin` and `github` (the CV's profiles, new tab, `rel="noopener"`). No
+  `↓ cv.pdf` until f5 makes the file.
+- **Experience (MP-CV-05):** per job the name, the position — or, when the job has a `url`,
+  its address as plain text (`gaurastudio.com`, as drawn; no link) — and the period
+  (`08.2026 → now` / `→ дотепер`). Then `x.intro` and `x.platform` (after the word "Platform:"),
+  both when both exist: from 768 px each on a line of its own; on a phone one muted line joins
+  position (or address), intro and platform with ` · `, as `B-cv-phone` draws it. Every project:
+  name · note, period (`now` → "now"/"зараз", or the year), technologies joined by ` · `, every
+  point. Then "Achievements:" and the stored text as it is.
+- **Side column:** skills one row per group (`name`, keywords joined by commas); education as a
+  bold title `<institution> — <area>` over a muted `<studyType> · <period> · <location> ·
+  <note>` (decision D1, close to the boards: the boards abbreviate Woolf's degree as
+  "MSc" and keep DonNTU's area in the muted line, which the data cannot say without a field of
+  its own); languages as `<language>` and `<fluency>`; the note about the PDF and the phone.
+- **Updated (MP-CV-12):** `updated 23.12.2026` / `оновлено 23.12.2026` from
+  `meta.lastModified`, the last line of the page above the shared footer (right-aligned from
+  768 px, as the board puts it in its footer row).
+- Section titles are `## summary`, `## experience`… in English and `## про мене`, `## досвід`…
+  in Ukrainian: they are the content of the CV, unlike commands and paths (`cat cv.md`,
+  `email`, `github`), which read the same in both languages.
+- Contract tests: `e2e/cv-content.spec.ts` reads every rendered field with `innerText` (so a CSS
+  case change shows) at 375 and 1280 px against the data files, and proves the comparison fails
+  when the intro, platform, a project's period or note, the position, the "Achievements:" label,
+  the phone line or the education line is removed, or the case is changed (on the
+  achievements, the summary, the role and a skill group). `tests/cv-job.test.ts` renders `CvJob`
+  through Astro's container API (Vitest runs on Astro's Vite config) with a job that has both an
+  intro and a platform, which neither data file has, and expects both lines.
+
+### Layouts (MP-CV-13, -14)
+
+| Width | Layout |
+| --- | --- |
+| below 768 px | `B-cv-phone`: 80 px photo beside the prompt and the name, the role and years under them, the three buttons sharing the width; the summary in a card; experience on a timeline (1 px `line-strong` rule, 11 px dots: filled accent while the job runs, a hollow `muted` ring after it ended; period above the name; a project's period right after its name, wrapping with it, on 19 px name lines); 36 px from the timeline to `## skills`; skills, education, languages as open sections; languages two to a line (`English — Upper-Intermediate · Ukrainian — Native`) |
+| 768–1023 px | one column with the desktop's cards: 120 px photo, buttons at the right (wrapping under the name when the row is short), experience in one card with hairlines (`line-soft`) between jobs, projects on a 2 px rule (accent while running) with the period at the top right |
+| from 1024 px | `B-cv-desktop`: two columns, main `2 1 560px` (summary, experience) and side `1 1 300px` (skills, education, languages, note), 32 px apart (D4: from 1024, though the board's own flex rules would pair them from about 970 px) |
+
+Both themes work at every width. Colours come from tokens only (the test reads text, fills,
+every border side, outlines, decorations and `::before`/`::after`/`::marker`); the CV added
+`line-soft` (hairlines between jobs: light `#EAEEF2` from the board, dark `#21262D`) and `tech`
+(the stack lines: light `#0969DA`, dark `#79B8FF`, both from the boards). The dark `line-soft` is
+not drawn on any board and was chosen to sit between the ground and `line`.
+
+### Print (MP-CV-15)
+
+The page prints its own Console content (D3; the A4 PDF of the CV is f5). Printing is light
+whatever the theme: `@media print` in `tokens.css` repeats the light values
+(`tests/tokens.test.ts` keeps them equal), and `global.css` forces `color-scheme: light` on the
+root over the theme script's inline style, with `html` and `body` on white (`surface`), so
+"background graphics" on still gives white paper. Header, footer, menu and the note are not
+printed; the cards lose their borders, padding and fills; the timeline loses its rule and dots;
+the columns become one; the buttons become plain links followed by their address
+(`data-print-href`: `email (hello@gaurastudio.com)`, `github (github.com/phase1912)`), the
+address laid out as text after the word (the print rule resets any `hit-area` positioning of
+`::after`). No page ends on a section title or a job's head (`break-after: avoid`); a project, a
+skill group, a school, the languages and the achievements never split (`break-inside: avoid`).
+Margins 16 × 14 mm. Chrome evaluates print media queries against the paper width (A4 is past
+768 px), so paper gets the 768+ layout in one column.
+
+`e2e/cv-print.spec.ts` checks the styles under print media in both engines, and checks the
+real breaks on an A4 PDF that Chromium prints with an outline (`e2e/pdf-outline.ts` reads each
+heading's page and top): a section title or school leaves room for a line of what follows on
+its page, a job's heading shares its page with its first project's, and a project's heading
+has its stack line and first point under it on the same page. Every printed link is checked,
+and one is given `hit-area` in the browser to prove the reset keeps its address after the text.
 
 ## Files
 
@@ -14,6 +92,7 @@ dates by `check:i18n` (the order of points inside a project is checked by hand �
 | `src/lib/cv-schema.ts`   | The zod schema and the `Cv` type (plain module, usable anywhere)        |
 | `src/content.config.ts`  | The `cv` content collection (glob loader over the two files, the schema) |
 | `src/lib/cv.ts`          | `getCv(locale, today?)`, `parseCv(data, today)`, `yearsOfExperience`    |
+| `src/lib/cv-format.ts`   | `formatMonth`, `formatPeriod`, `formatDay`, `shortUrl` (the page's wording), `yearsSince` (the years, shared with the tests) |
 
 `getCv` imports the JSON file and parses it with the schema (it works in pages and in Vitest
 alike); the content collection runs the same schema in `astro check` and `astro build`, so a

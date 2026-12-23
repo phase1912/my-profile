@@ -31,7 +31,9 @@ test('MP-SHELL-01 header and footer show the shell at 1280 px (criterion 1)', as
   await expect(languages.getByRole('link', { name: 'en', exact: true })).toBeVisible();
   await expect(languages.getByRole('link', { name: 'укр', exact: true })).toBeVisible();
   await expect(header.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
-  await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0);
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  await expect(nav.getByRole('link')).toHaveText(['cv/']);
+  await expect(nav.getByRole('link', { name: 'cv/' })).not.toHaveAttribute('aria-current');
   const footer = page.getByTestId('footer');
   for (const id of Object.keys(FOOTER_LINKS)) await expect(footer.getByTestId(id)).toBeVisible();
   await expect(footer).toContainText('$ contact');
@@ -291,8 +293,9 @@ test('MP-SHELL-20 the phone header is one row; from 768 px the desktop header (c
     const button = page.locator('[data-theme-toggle]');
     await expect(button).toHaveCSS('border-top-width', '0px');
     await expect(button).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-    const rows = await header.locator('a, button').evaluateAll((items) =>
+    const rows = await header.locator('a, button, summary').evaluateAll((items) =>
       items
+        .filter((item) => item.checkVisibility())
         .map((item) => item.getBoundingClientRect())
         .filter((box) => box.width > 0)
         .map((box) => Math.round(box.top)),
