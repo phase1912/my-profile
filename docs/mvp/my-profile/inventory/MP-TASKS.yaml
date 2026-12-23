@@ -1,0 +1,104 @@
+id: MP-TASKS
+board: "B-tasks"
+route: "/now"
+epic: now-writing
+items:
+  - id: MP-TASKS-01
+    kind: block
+    what: "Title, issues --public, intro"
+    does: "top of the page"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-TASKS-02
+    kind: control
+    what: "+ report a bug"
+    does: "lets a visitor report a bug"
+    data: missing
+    decision: later
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "a form on the site once there is a back end"
+  - id: MP-TASKS-03
+    kind: control
+    what: "App filter: all apps, budget planner, life planner, accounts"
+    does: "shows only that app's cards; pressed state shown"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-TASKS-04
+    kind: control
+    what: "Kind filter: everything, features, bugs"
+    does: "shows only that kind; combines with the app filter"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-TASKS-05
+    kind: block
+    what: "Board: next, in progress, done, with counts"
+    does: "three columns; stacked on a phone"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "from the pushed JSON"
+  - id: MP-TASKS-06
+    kind: block
+    what: "Task card: app, kind, title, note"
+    does: "static card"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "from the pushed JSON"
+  - id: MP-TASKS-07
+    kind: state
+    what: "Empty column or empty filter"
+    does: "says there is nothing here for this filter"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: "not drawn; I write the words"
+  - id: MP-TASKS-08
+    kind: text
+    what: "Only tasks I mark as public appear here"
+    does: "under the board"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-TASKS-09
+    kind: rule
+    what: "Tasks come from GitHub issues labelled public"
+    does: "fetched at build time from the private monorepo"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "the monorepo workflow exports issues labelled public; the site never holds a token"
+  - id: MP-TASKS-10
+    kind: rule
+    what: "Rebuild schedule"
+    does: "the site rebuilds daily and on every push, so tasks stay fresh"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "the monorepo pushes nightly; the site rebuilds on that push and on its own pushes"
+  - id: MP-TASKS-11
+    kind: text
+    what: "updated <date> at the end of the page"
+    does: "the date the tasks were last refreshed, above the footer"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "from the data feed; footer decision of 2026-12-23"

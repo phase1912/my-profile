@@ -1,0 +1,149 @@
+id: MP-CV
+board: "B-cv-desktop (light), B-cv-phone (dark)"
+route: "/cv"
+epic: foundation-cv
+items:
+  - id: MP-CV-01
+    kind: block
+    what: "Header: photo, cat cv.md, name, role, country and years"
+    does: "top of the CV"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-CV-02
+    kind: control
+    what: "↓ cv.pdf"
+    does: "downloads the CV PDF in the page's language"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-CV-03
+    kind: control
+    what: "email, linkedin, github buttons"
+    does: "open the mail app, the LinkedIn profile, the GitHub profile"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: "e-mail depends on MP-SHELL-13"
+  - id: MP-CV-04
+    kind: block
+    what: "Summary"
+    does: "the summary paragraph"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-CV-05
+    kind: block
+    what: "Experience: five employers, projects, technologies, points, achievements"
+    does: "full detail as in the original CV"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: "source: owner's CV of 2026-03 plus the owner's words of 2026-12-23"
+  - id: MP-CV-06
+    kind: rule
+    what: "AllVue entries name no internal project or team"
+    does: "Everest may be named; internal project names and the team never"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: "owner 2026-12-23"
+  - id: MP-CV-07
+    kind: rule
+    what: "Independent entry describes hosting as Google Cloud only; receipt reading only in general words"
+    does: "Google Cloud only; no technical detail of receipt reading"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: "owner 2026-12-23"
+  - id: MP-CV-08
+    kind: block
+    what: "Skills by group"
+    does: "languages, back end, front end, AI, cloud and DevOps, databases, tools"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-CV-09
+    kind: block
+    what: "Education"
+    does: "Woolf (degree pending), IT STEP, DonNTU"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-CV-10
+    kind: block
+    what: "Languages"
+    does: "Ukrainian, Russian, English, Polish with levels"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-CV-11
+    kind: text
+    what: "Note: the page prints as a PDF; the phone is only in the PDF the owner sends"
+    does: "under the side column"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-CV-12
+    kind: text
+    what: "updated <date>"
+    does: "the date the CV data last changed, from the data file"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-CV-13
+    kind: state
+    what: "Light and dark theme"
+    does: "desktop board drawn light, phone board dark; both themes work on every width"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-CV-14
+    kind: state
+    what: "Phone layout"
+    does: "one column, timeline with dots, buttons full width"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-CV-15
+    kind: rule
+    what: "Printing the page"
+    does: "browser print gives a light, one-column page close to the PDF"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-CV-16
+    kind: rule
+    what: "One CV data file feeds the page and the PDF"
+    does: "a JSON Resume-like file per language; changing it changes both"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""

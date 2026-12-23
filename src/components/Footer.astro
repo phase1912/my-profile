@@ -1,0 +1,79 @@
+---
+/**
+ * The footer of every page, the same everywhere (MP-SHELL-12, owner's card 5): the contact
+ * block with the profiles (MP-SHELL-14), each app's legal links (MP-SHELL-15) and the
+ * copyright line (MP-SHELL-18). Every link opens in a new tab with `rel="noopener"`. A page's
+ * own extra line goes at the end of its content, above this footer. The e-mail joins in f2.
+ */
+import { wordsFor, type Locale } from '../i18n';
+import { appLegal, profiles } from '../config/links';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = wordsFor(Astro.props.locale);
+// The links keep the board's gaps; `hit-area` widens a narrow one's target to 44 x 44 px.
+const control =
+  'hit-area inline-flex min-h-11 items-center whitespace-nowrap leading-normal no-underline';
+---
+
+<footer
+  class="flex flex-wrap gap-x-16 gap-y-8 border-t border-line pt-9 pb-12 text-small leading-normal"
+  data-testid="footer"
+>
+  <div class="flex-contact">
+    <p class="m-0 font-mono text-sm leading-normal text-muted">
+      <span class="text-accent">$</span> {t.footer.contact}
+    </p>
+    <ul
+      aria-label={t.footer.profilesLabel}
+      class="m-0 flex list-none flex-wrap gap-x-6 p-0 font-mono text-sm"
+    >
+      {profiles.map((profile) => (
+        <li>
+          <a
+            href={profile.href}
+            target="_blank"
+            rel="noopener"
+            class={control}
+            data-testid={`profile-${profile.id}`}
+          >
+            {t.footer.profiles[profile.id]} <span class="sr-only">{t.footer.newTab}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  {appLegal.map((app) => (
+    <div class="flex-legal">
+      <p class="m-0 mb-1 font-mono text-caption leading-normal text-muted">
+        {t.footer.apps[app.words].folder}
+      </p>
+      <ul
+        aria-label={t.footer.legalLabel(t.footer.apps[app.words].name)}
+        class="m-0 flex list-none flex-wrap gap-x-4.5 p-0"
+      >
+        {app.links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener"
+              class={control}
+              data-testid={`legal-${app.id}-${link.kind}`}
+            >
+              {t.footer[link.kind]} <span class="sr-only">{t.footer.newTab}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <p
+    class="m-0 mt-2 basis-full font-mono text-caption leading-normal text-muted"
+    data-testid="copyright"
+  >
+    {t.footer.copyright}
+  </p>
+</footer>

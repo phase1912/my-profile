@@ -1,0 +1,32 @@
+---
+/**
+ * The body of the one 404 page (MP-SHELL-21), in both languages: what happened and a way to
+ * each language's home. Each home link carries its language's marker, so the choice made
+ * there wins over a stored one. Cloudflare Pages serves `404.html` with status 404 for any
+ * unknown address; a Ukrainian twin under `/uk/` would rely on a Cloudflare-only lookup the
+ * local preview cannot reproduce, so one page speaks both languages.
+ */
+import { homeOf, locales, wordsFor } from '../i18n';
+import { markedHref } from '../scripts/storage';
+---
+
+<section class="py-18" data-testid="not-found">
+  <h1 class="m-0 font-mono text-lg leading-normal font-normal text-accent">
+    {wordsFor('en').notFound.code}
+  </h1>
+  {locales.map((locale) => (
+    <div lang={locale} class="mt-7" data-testid={`not-found-${locale}`}>
+      <h2 class="m-0 text-4xl leading-normal font-semibold">{wordsFor(locale).notFound.heading}</h2>
+      <p class="mt-3.5 mb-0 max-w-intro text-lg leading-relaxed text-muted">
+        {wordsFor(locale).notFound.message}
+      </p>
+      <a
+        href={markedHref(homeOf(locale), locale)}
+        class="mt-5.5 inline-flex min-h-12 items-center justify-center rounded-lg border border-solid border-line-strong px-5.5 font-mono text-small leading-normal font-medium no-underline"
+        data-testid={`not-found-home-${locale}`}
+      >
+        {wordsFor(locale).notFound.home}
+      </a>
+    </div>
+  ))}
+</section>

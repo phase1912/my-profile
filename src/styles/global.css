@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+
+/* Self-hosted fonts, only the subsets English and Ukrainian need (no requests to Google). */
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-400.css';
+@import '@fontsource/ibm-plex-sans/cyrillic-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-500.css';
+@import '@fontsource/ibm-plex-sans/cyrillic-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-600.css';
+@import '@fontsource/ibm-plex-sans/cyrillic-600.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-ext-400.css';
+@import '@fontsource/jetbrains-mono/cyrillic-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-ext-500.css';
+@import '@fontsource/jetbrains-mono/cyrillic-500.css';
+@import '@fontsource/jetbrains-mono/latin-700.css';
+@import '@fontsource/jetbrains-mono/latin-ext-700.css';
+@import '@fontsource/jetbrains-mono/cyrillic-700.css';
+
+/* Only the tokens below exist as colours: Tailwind's own palette is switched off. */
+@theme {
+  --color-*: initial;
+}
+
+/* The theme switches at run time, so utilities read the variables rather than copy them. */
+@theme inline {
+  --color-ground: var(--mp-ground);
+  --color-surface: var(--mp-surface);
+  --color-line: var(--mp-line);
+  --color-line-strong: var(--mp-line-strong);
+  --color-text: var(--mp-text);
+  --color-text-soft: var(--mp-text-soft);
+  --color-muted: var(--mp-muted);
+  --color-faint: var(--mp-faint);
+  --color-accent: var(--mp-accent);
+}
+
+/* Type, spacing and radii the boards use that Tailwind's scale lacks. */
+@theme {
+  --text-caption: 0.8125rem;
+  --text-small: 0.9375rem;
+  --text-display: clamp(2.75rem, 6vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --spacing-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --container-page: 75rem;
+  --container-intro: 35rem;
+  --radius-avatar: 1.25rem;
+  /* The boards set no line height: `leading-normal` is the browser's normal, not 1.5. */
+  --leading-normal: normal;
+  --leading-relaxed: 1.6;
+  --spacing-icon: 1.125rem;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* The footer's columns as the board lays them out: contact 2 1 280px, each app 1 1 200px. */
+@utility flex-contact {
+  flex: 2 1 17.5rem;
+}
+
+@utility flex-legal {
+  flex: 1 1 12.5rem;
+}
+
+/*
+ * A 44 x 44 px touch target around a link drawn narrower (MP-SHELL-17): the box keeps the
+ * board's spacing and an invisible centred ::after takes the taps.
+ */
+@utility hit-area {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ground);
+    color: var(--color-text);
+    line-height: normal;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-ground);
+    color: var(--color-text);
+  }
+
+  a {
+    color: var(--color-text);
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* The theme button shows the theme it will switch to: sun while dark, moon while light. */
+  [data-theme='light'] .theme-icon-sun,
+  :root:not([data-theme='light']) .theme-icon-moon {
+    display: none;
+  }
+}

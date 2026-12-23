@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import NotFound from '../components/NotFound.astro';
+import { wordsFor } from '../i18n';
+---
+
+<Base locale="en" twin={null} self={null} title={wordsFor('en').notFound.title} noindex>
+  <NotFound locale="en" />
+</Base>

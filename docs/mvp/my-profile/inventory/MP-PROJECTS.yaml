@@ -1,0 +1,14 @@
+id: MP-PROJECTS
+board: "not drawn (linked from MP-SHELL-03, MP-HOME-08, MP-PROJECT-09)"
+route: "/projects"
+epic: home-projects-legal
+items:
+  - id: MP-PROJECTS-01
+    kind: block
+    what: "Projects index"
+    does: "a list of all projects as on the home page"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "like the home page's project list; drawn on the canvas before the build"

@@ -1,0 +1,83 @@
+# Site shell
+
+The frame every page shares: header, footer, themes, languages and the 404 page (feature f1,
+inventory `MP-SHELL`).
+
+## Layout
+
+- The content column is 1200 px wide with the gutter (20–40 px) outside it, so at 1280 px the
+  content starts 40 px from each edge (`max-w-page`, `box-content`, `px-gutter`).
+- A page tells `Base.astro` its language and its twin in the other language (`twin: null`
+  when it has none). The twin feeds the language links, the hreflang alternates and the
+  stored-language redirect.
+
+## Header
+
+- **Phone (below 768 px, MP-SHELL-20):** one row — the logo `~/bohdan-razhyk`, a link to the
+  other language only (muted, 44 × 44) and a borderless theme icon button. f4 adds the menu
+  button to the same row.
+- **From 768 px:** the logo, the nav, `en | укр` (the current one accent-coloured with
+  `aria-current="page"`) and the bordered theme button.
+- The logo opens the home page of the current language (MP-SHELL-02).
+- Nav: the sections in `src/config/nav.ts` (`projects/`, `now/`, `writing/`, `cv/`). A section
+  shows only when its `ready` flag is true, which the feature that builds its page sets; while
+  none is ready the nav is not rendered, so no link leads nowhere.
+- Theme button (MP-SHELL-09): sun while dark, moon while light; its `aria-label` says what it will
+  do. A click flips `data-theme` on `<html>` and stores `theme`. A page restored by Back
+  re-reads the stored theme.
+- Every control takes taps over at least 44 × 44 px. Links drawn narrower (`en`, `укр`, footer
+  links such as `Terms`) keep the board's spacing (10 px around `|`, 16 px to the theme button,
+  18 px between legal links) and get an invisible centred hit area (`hit-area` utility).
+
+## Themes
+
+- Bordered buttons use `line-strong` (dark `#3A424E`, light `#D0D7DE`), as the boards draw them.
+- Tokens in `src/styles/tokens.css` under `[data-theme="dark"]` (from the B-home board) and
+  `[data-theme="light"]` (from B-cv-desktop); only tokens a component uses exist, in both themes.
+  Tailwind reads them through `@theme inline` in `global.css`.
+- Every page is served with `data-theme="dark"` (MP-SHELL-10). `<head>` inlines the tokens with
+  the page ground, so the first paint is already dark (or light) before the stylesheet arrives,
+  then the head script (`src/scripts/head-boot.js`, inlined by `src/scripts/head.ts`) applies a
+  stored `light` and the matching `color-scheme` before the body is parsed.
+
+## Languages
+
+- English at `/`, Ukrainian at `/uk/`; words in `src/i18n/en.ts`, and `uk.ts` is typed as the
+  same shape, so a missing key fails `astro check`. Terminal-style words (`whoami`, `contact`,
+  paths, `github`) are in both dictionaries with the same text.
+- Language links carry a marker (`?lang=en`, `?lang=uk`). The head script stores it and removes
+  it from the address, so a choice made in a new tab is kept too.
+- On an English page that has a twin, the head script opens the Ukrainian twin when the stored
+  `lang` is `uk`, keeping the query and the anchor (the twin is in `data-uk-href`). A page
+  without a twin is never redirected. Nothing is chosen by the browser's language.
+- The storage keys live in `STORAGE_KEYS` (`src/scripts/storage.ts`) and are baked into the
+  head script at build time.
+- `hreflang` alternates (both languages and `x-default` = English) on pages with a twin, and a
+  `canonical` link (the page's own path, no query) on every page but the 404; both absolute when
+  `SITE_URL` is set at build time, root-relative until then.
+
+## Blocked storage
+
+Reading and writing `localStorage` is wrapped: when the browser blocks it, the site shows dark
+and English, the toggle still works for the open page, and no error is thrown.
+
+## Footer (the same on every page)
+
+- `$ contact` with GitHub and LinkedIn (MP-SHELL-14); the e-mail joins in f2 (MP-SHELL-13).
+- Legal links per app (MP-SHELL-15), from `src/config/links.ts`: Budget Planner
+  budget.gaurastudio.com `/privacy`, `/terms`, `/help`; Life Planner family.gaurastudio.com
+  `/privacy`, `/terms`, `/support`. Columns as drawn: contact `2 1 280px`, each app `1 1 200px`;
+  the links never break inside a word.
+- Every footer link opens in a new tab with `rel="noopener"`.
+- Copyright line (MP-SHELL-18).
+- A page's own extra line ("updated", "rss", "← all projects") goes at the end of its content,
+  above the footer.
+
+## 404 (MP-SHELL-21)
+
+- One page, `src/pages/404.astro` → `dist/404.html`, which Cloudflare Pages serves with status
+  404 for any unknown address. It speaks both languages (a heading, a sentence and a link to each
+  language's home), because a separate Ukrainian page under `/uk/` would depend on a lookup the
+  local preview cannot reproduce. It has no twin, no hreflang, no canonical and `noindex`; neither
+  language link is marked current. Its home links carry the language marker (`/?lang=en`,
+  `/uk/?lang=uk`), so the choice made there wins over a stored one.

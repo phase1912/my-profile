@@ -1,0 +1,68 @@
+id: MP-LEGAL
+board: "B-legal"
+route: "/legal"
+epic: home-projects-legal
+items:
+  - id: MP-LEGAL-01
+    kind: block
+    what: "Title and intro"
+    does: "top of the page"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-LEGAL-02
+    kind: block
+    what: "Budget Planner card: privacy, terms, help, delete my account and data"
+    does: "links open budget.gaurastudio.com pages"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "'delete my account and data' opens budget.gaurastudio.com/help"
+  - id: MP-LEGAL-03
+    kind: block
+    what: "Life Planner card: privacy, terms, support, delete my account and data"
+    does: "links open family.gaurastudio.com /privacy /terms /support /delete-account"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-LEGAL-04
+    kind: block
+    what: "Accounts card: how your account is kept, download my data, delete my account"
+    does: "would open the accounts service's pages"
+    data: missing
+    decision: cut
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "the accounts service has no public pages; its rules live in each app's policy"
+  - id: MP-LEGAL-05
+    kind: block
+    what: "Contact card and developer facts"
+    does: "developer, country, languages"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-LEGAL-06
+    kind: control
+    what: "E-mail in the contact card"
+    does: "opens the mail app"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "hello@gaurastudio.com"
+  - id: MP-LEGAL-07
+    kind: control
+    what: "Footer link: status"
+    does: "opens the status page"
+    data: missing
+    decision: later
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "status page is later"

@@ -1,0 +1,207 @@
+id: MP-SHELL
+board: "B-home, B-cv-phone, B-cv-desktop, B-project, B-tasks, B-post, B-legal, B-status"
+route: "every page"
+epic: foundation-cv
+review: {at: 2026-12-23, differences: 0}   # f1 items; Ukrainian 768 footer wrap and the bilingual 404 accepted as decided
+items:
+  - id: MP-SHELL-01
+    kind: block
+    what: "Header bar: logo, nav, language switch, theme toggle"
+    does: "shown on every page; wraps on a phone"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/shell.spec.ts
+    note: ""
+  - id: MP-SHELL-02
+    kind: control
+    what: "Logo ~/bohdan-razhyk"
+    does: "opens the home page"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/shell.spec.ts
+    note: ""
+  - id: MP-SHELL-03
+    kind: control
+    what: "Nav projects/"
+    does: "opens the projects index"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: "index page is not drawn: see MP-PROJECTS"
+  - id: MP-SHELL-04
+    kind: control
+    what: "Nav now/"
+    does: "opens the tasks and bugs page"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-SHELL-05
+    kind: control
+    what: "Nav writing/"
+    does: "opens the writing index"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: "index page MP-WRITING; the nav item is hidden while there are no posts"
+  - id: MP-SHELL-06
+    kind: control
+    what: "Nav cv/"
+    does: "opens the CV page"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-SHELL-07
+    kind: state
+    what: "Current section highlighted in the nav"
+    does: "the open section is accent-coloured and marked aria-current"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-SHELL-08
+    kind: control
+    what: "Language switch en | укр"
+    does: "opens the same page in the other language; the choice is kept on later visits"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/shell.spec.ts
+    note: ""
+  - id: MP-SHELL-09
+    kind: control
+    what: "Theme toggle (sun / moon)"
+    does: "switches dark and light; the choice survives a reload"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/shell.spec.ts
+    note: ""
+  - id: MP-SHELL-10
+    kind: rule
+    what: "Default theme"
+    does: "first visit shows the dark theme unless decided otherwise"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/shell.spec.ts
+    note: "dark until the visitor switches; the choice is remembered (owner 2026-12-23)"
+  - id: MP-SHELL-11
+    kind: control
+    what: "Phone menu button"
+    does: "opens a menu with the four sections; closes on choice or Escape"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: "the menu itself is not drawn: I draw it in the build from the header's items"
+  - id: MP-SHELL-12
+    kind: block
+    what: "Footer: contact, GitHub, LinkedIn, legal links per app, copyright"
+    does: "shown on every page"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/shell.spec.ts
+    note: "full footer on every page; a page's extra line sits above it (owner 2026-12-23)"
+  - id: MP-SHELL-13
+    kind: control
+    what: "Footer e-mail hello@gaurastudio.com"
+    does: "opens the mail app addressed to the site's e-mail"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "hello@gaurastudio.com via Cloudflare Email Routing to the owner's mail; the owner turns it on"
+  - id: MP-SHELL-14
+    kind: control
+    what: "Footer GitHub and LinkedIn links"
+    does: "open github.com/phase1912 and the LinkedIn profile in a new tab"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/shell.spec.ts
+    note: ""
+  - id: MP-SHELL-15
+    kind: control
+    what: "Footer legal links (Budget Planner, Life Planner)"
+    does: "open each app's privacy, terms and support pages"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/shell.spec.ts
+    note: "BP: budget.gaurastudio.com/privacy, /terms, /help; LP: family.gaurastudio.com/privacy, /terms, /support"
+  - id: MP-SHELL-16
+    kind: rule
+    what: "Two languages"
+    does: "every word on every page exists in English and Ukrainian"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "I translate, the owner reads; the build fails when a text lacks a language"
+  - id: MP-SHELL-17
+    kind: rule
+    what: "Works on a phone"
+    does: "no sideways scroll at 375 px, touch targets 44 px, checked at 375 / 768 / 1280"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/shell.spec.ts
+    note: ""
+  - id: MP-SHELL-18
+    kind: text
+    what: "Copyright line © 2026 Bohdan Razhyk · gaurastudio.com"
+    does: "shown in the footer"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/shell.spec.ts
+    note: ""
+  - id: MP-SHELL-19
+    kind: rule
+    what: "Visit analytics"
+    does: "Cloudflare Web Analytics counts visits; no cookies and no banner"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "not in the design; owner chose it 2026-12-23"
+  - id: MP-SHELL-20
+    kind: block
+    what: "Phone header: one row with ~/bohdan-razhyk, a link to the other language, a borderless theme icon, the menu"
+    does: "below 768 px the header is one row; the menu button arrives with f4"
+    data: have
+    decision: build
+    decided: "owner 2026-12-23"
+    status: verified
+    test: e2e/shell.spec.ts
+    note: "drawn on B-cv-phone; owner chose it 2026-12-23"
+  - id: MP-SHELL-21
+    kind: state
+    what: "Page not found, in both languages"
+    does: "an unknown address shows a 404 page with a way home, with status 404"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/shell.spec.ts
+    note: "not drawn; added after the f1 code review (Cloudflare Pages would serve the home page with 200)"

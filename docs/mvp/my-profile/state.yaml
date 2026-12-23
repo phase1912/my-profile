@@ -1,0 +1,50 @@
+# My Profile — Bohdan Razhyk's developer site. Updated at every status change.
+name: my-profile
+repo: phase1912/my-profile # public, created 2026-12-23 on the owner's word
+hosting: Cloudflare Pages (temporary pages.dev address; final address decided later)
+design: https://claude.ai/artifact/Nu8PKrnPMgexmuDL1iZMay
+progress_page: https://claude.ai/artifact/3m7ABqAhhDSfiBuVoVoJhG
+epics:
+  - n: 1
+    name: foundation-cv
+    title: Foundation and CV
+    screens: [MP-SHELL, MP-CV, MP-PDF]
+    branch: feature/my-profile-foundation-cv
+    issue: 1
+    pr: ""
+    status: building
+    features:
+      - { id: f1-site-shell, title: "Site shell: layout, themes, two languages", status: done }
+      - { id: f2-ci-deploy, title: "Checks, CI and deploy to Cloudflare Pages, analytics", status: todo }
+      - { id: f3-cv-data, title: "CV data in English and Ukrainian", status: todo }
+      - { id: f4-cv-page, title: "CV page, phone and desktop, print styles", status: todo }
+      - { id: f5-cv-pdf, title: "CV as PDF built at build time, private copy with the phone", status: todo }
+  - n: 2
+    name: home-projects-legal
+    title: Home, projects and legal
+    screens: [MP-HOME, MP-PROJECT, MP-PROJECTS, MP-LEGAL]
+    branch: feature/my-profile-home-projects-legal
+    pr: ""
+    status: todo
+    features:
+      - { id: f6-data-feed, title: "Nightly data feed from the monorepo (counts, commit grid, public tasks)", status: todo }
+      - { id: f7-home, title: "Home: hero, projects with screenshots, activity, open tasks", status: todo }
+      - { id: f8-project-pages, title: "Project pages and the projects index", status: todo }
+      - { id: f9-legal, title: "Legal and support", status: todo }
+  - n: 3
+    name: now-writing
+    title: Tasks and writing
+    screens: [MP-TASKS, MP-WRITING, MP-POST]
+    branch: feature/my-profile-now-writing
+    pr: ""
+    status: todo
+    features:
+      - { id: f10-tasks, title: "Tasks and bugs board with filters", status: todo }
+      - { id: f11-writing, title: "Post template, writing index, RSS (hidden until the first post)", status: todo }
+later:
+  - { what: "Status page (MP-STATUS)", why: "no monitoring yet", decided: "owner 2026-12-23" }
+  - { what: "Report a bug (MP-TASKS-02)", why: "needs a back end", decided: "owner 2026-12-23" }
+  - { what: "First post text (MP-POST-11)", why: "the owner writes it", decided: "owner 2026-12-23" }
+  - { what: "Final address (root or profile.gaurastudio.com)", why: "after the work; root redirect untouched", decided: "owner 2026-12-23" }
+cut:
+  - { what: "Accounts card on the legal page (MP-LEGAL-04)", decided: "owner 2026-12-23" }

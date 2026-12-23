@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Profile — progress</title>
+<meta name="claude:search" content="Progress page of the My Profile developer site build: three epics, their features with status, each feature's acceptance criteria, end-to-end scenarios and the owner's decisions. Looks like a transit board: a deep green header with the key counts, then one band per epic with expandable feature rows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#0f1f1b,#e9f1ee);--soft:light-dark(#4b5b56,#a9bab4);--line:light-dark(#d8e2de,#26332f);--card:light-dark(#f4f8f6,#16201d);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--green);color:#fff;padding:32px 16px 36px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,52px)/1.05 'Inter Tight',sans-serif;margin:0}
+header p{margin:10px 0 0;color:var(--lime);max-width:62ch}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:15px}
+.links a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:24px;border-top:1px solid rgba(230,245,200,.35);padding-top:18px}
+.figs b{display:block;font:700 34px/1.1 'Inter Tight',sans-serif;color:#fff}
+.figs span{color:var(--lime);font-size:14px}
+main{padding:8px 16px 48px}
+section{border-bottom:1px solid var(--line);padding:28px 0}
+h2{font:700 28px/1.1 'Inter Tight',sans-serif;margin:0}
+.meta{color:var(--soft);font-size:14px;margin-top:6px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.pill.building,.pill.planned{background:var(--lime);color:#0f1f1b;border-color:transparent}
+.pill.done{background:var(--green);color:#fff;border-color:transparent}
+.pill.blocked{background:var(--coral);color:#fff;border-color:transparent}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:10px}
+summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:52px;padding:10px 16px;cursor:pointer;font-weight:600}
+summary span.t{flex:1 1 260px}
+.body{padding:0 16px 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:600}
+.scen li{margin:6px 0}
+ul.plain{margin:8px 0 0;padding-left:18px}
+.empty{color:var(--soft);font-size:15px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>My Profile — progress</h1>
+<p>Bohdan Razhyk's developer site, built epic by epic from the approved Console design. Updated at every status change.</p>
+<div class="links" id="links"></div>
+<div class="figs" id="figs"></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<script id="data" type="application/json">
+{
+ "updated": "2026-12-23",
+ "links": [
+  ["Design canvas", "https://claude.ai/artifact/Nu8PKrnPMgexmuDL1iZMay"],
+  ["Repository", "https://github.com/phase1912/my-profile"],
+  ["Epic 1 issue #1", "https://github.com/phase1912/my-profile/issues/1"]
+ ],
+ "next": "f1 · Site shell",
+ "epics": [
+  {"n": 1, "title": "Foundation and CV", "status": "building", "pr": "", "scenarios": [
+    ["A recruiter on a 375 px phone opens the CV and downloads the English PDF: name and all five employers, no phone number", "open"],
+    ["A Ukrainian reader switches to укр on the CV; the choice survives a reload; the PDF is Ukrainian", "open"],
+    ["The light theme is remembered across pages and reloads; a fresh browser opens dark", "open"],
+    ["The CV prints light, one column, without header, footer or buttons", "open"],
+    ["Every page of the epic, both languages and themes, at 375 / 768 / 1280: no sideways scroll, no missing text, no stop word", "open"]],
+   "features": [
+    {"id": "f1", "title": "Site shell: layout, themes, two languages", "status": "verifying", "criteria": [
+      ["the built site", "/ opens at 1280 px", "header: logo, en | укр, theme button; footer: GitHub, LinkedIn, both apps' legal links, copyright; no section in the nav", "MP-SHELL-01, 12, 18", "open"],
+      ["any page in either language", "the logo is clicked", "the home page of the same language opens", "MP-SHELL-02", "open"],
+      ["a fresh browser", "any page opens", "dark from the first paint, no light flash", "MP-SHELL-10", "open"],
+      ["the dark theme", "the theme button is pressed", "the page turns light; still light after a reload and on another page", "MP-SHELL-09", "open"],
+      ["/ in English", "укр is clicked", "/uk/ opens in Ukrainian with lang=uk; укр marked current", "MP-SHELL-08", "open"],
+      ["Ukrainian chosen earlier", "/ is opened again", "/uk/ opens; clicking en stores English and / stays English", "MP-SHELL-08", "open"],
+      ["the footer", "its links are checked", "each points at its address and opens in a new tab with noopener", "MP-SHELL-14, 15", "open"],
+      ["both themes and languages", "/ and /uk/ open at 375, 768, 1280 px", "no sideways scroll; header and footer controls at least 44 px", "MP-SHELL-17", "open"],
+      ["the temporary home", "it opens in each language", "photo, $ whoami, name, role and paragraph in that language; no dead link", "MP-SHELL-02", "open"],
+      ["the repository", "lint, types, unit and browser tests run", "all pass with no warnings", "—", "open"]]},
+    {"id": "f2", "title": "CI and deploy: checks, GitHub Actions, Cloudflare Pages, e-mail, analytics", "status": "todo"},
+    {"id": "f3", "title": "CV data in English and Ukrainian", "status": "todo"},
+    {"id": "f4", "title": "CV page, phone and desktop, print; the nav's cv/ and phone menu", "status": "todo"},
+    {"id": "f5", "title": "CV as PDF at build time; private copy with the phone", "status": "todo"}]},
+  {"n": 2, "title": "Home, projects and legal", "status": "todo", "pr": "", "scenarios": [], "features": [
+    {"id": "f6", "title": "Nightly data feed from the monorepo", "status": "todo"},
+    {"id": "f7", "title": "Home: hero, projects with screenshots, activity, open tasks", "status": "todo"},
+    {"id": "f8", "title": "Project pages and the projects index", "status": "todo"},
+    {"id": "f9", "title": "Legal and support", "status": "todo"}]},
+  {"n": 3, "title": "Tasks and writing", "status": "todo", "pr": "", "scenarios": [], "features": [
+    {"id": "f10", "title": "Tasks and bugs board with filters", "status": "todo"},
+    {"id": "f11", "title": "Post template, writing index, RSS (hidden until the first post)", "status": "todo"}]}
+ ],
+ "owner": [
+  "Later: status page — no monitoring yet (2026-12-23)",
+  "Later: report a bug — needs a back end (2026-12-23)",
+  "Later: first post — written by the owner (2026-12-23)",
+  "Later: final address, root or a subdomain (2026-12-23)",
+  "Cut: Accounts card on the legal page (2026-12-23)"
+ ],
+ "mine": [
+  "The nav shows only sections whose page exists, so no link is dead",
+  "Until epic 2 the home page is a short hero leading to the CV",
+  "The stack: Astro, TypeScript strict, Tailwind, Vitest, Playwright, GitHub Actions",
+  "Licence: code under MIT; texts, CV, photos and screenshots all rights reserved"
+ ],
+ "open": []
+}
+</script>
+<script>
+{
+  const d = JSON.parse(document.getElementById('data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const feats = d.epics.flatMap((e) => e.features);
+  const done = (xs) => xs.filter((x) => x.status === 'done').length;
+  document.getElementById('links').innerHTML = d.links.map(([t, u]) => `<a href="${esc(u)}">${esc(t)} ↗</a>`).join('');
+  document.getElementById('figs').innerHTML = [
+    [`${done(d.epics)} / ${d.epics.length}`, 'epics done'],
+    [`${done(feats)} / ${feats.length}`, 'features done'],
+    [esc(d.next), 'next feature'],
+    [esc(d.updated), 'updated']].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  const crit = (c) => `<table class="stack"><thead><tr><th>Given</th><th>When</th><th>Then</th><th>Items</th><th>State</th></tr></thead><tbody>${
+    c.map((r) => `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const feat = (f) => `<details><summary><span class="pill ${esc(f.status)}">${esc(f.status)}</span><span class="t">${esc(f.id)} · ${esc(f.title)}</span></summary><div class="body">${
+    f.criteria ? crit(f.criteria) : '<p class="empty">Its acceptance criteria are written when the feature is planned.</p>'}</div></details>`;
+  const epic = (e) => `<section><h2>Epic ${e.n} · ${esc(e.title)}</h2><p class="meta"><span class="pill ${esc(e.status)}">${esc(e.status)}</span> · ${e.pr ? `<a href="${esc(e.pr)}">pull request</a>` : 'no pull request yet'}</p>${
+    e.scenarios.length ? `<p class="meta">End-to-end scenarios</p><ol class="scen">${e.scenarios.map(([t, s]) => `<li>${esc(t)} — <span class="pill">${esc(s)}</span></li>`).join('')}</ol>` : '<p class="empty">Scenarios are written when the epic starts.</p>'}${e.features.map(feat).join('')}</section>`;
+  const list = (h, xs) => `<section><h2>${h}</h2>${xs.length ? `<ul class="plain">${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="empty">None.</p>'}</section>`;
+  document.getElementById('main').innerHTML = d.epics.map(epic).join('') + list('Decided by the owner', d.owner) + list('Decided by me — to revisit', d.mine) + list('Open questions', d.open);
+}
+</script>
+</body>
+</html>
