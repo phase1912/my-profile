@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { checkContent, classify, compareTrees, describeGap } from '../scripts/lib/i18n-check';
 import { folderWith, runScript, removeTempFolders } from './cli';
 
@@ -79,5 +80,105 @@ describe('npm run check:i18n', () => {
     const run = runScript('scripts/check-i18n.ts', root);
     expect(run.status).toBe(1);
     expect(run.output).toContain('src/content/cv/uk/skills.md: (the whole entry) is missing');
+  });
+});
+
+// Criterion 2 of docs/mvp/my-profile/plans/f3-cv-data.md (MP-CV-16, MP-SHELL-16).
+
+const read = (path: string): string => readFileSync(path, 'utf8');
+const CV_FILES = ['src/content/cv/en.json', 'src/content/cv/uk.json'] as const;
+const DIFFERENT = 'differs from English (it must be the same in every language)';
+type CvFile = {
+  work: {
+    startDate: string;
+    x: { projects: { id: string; technologies: string[]; highlights: string[] }[] };
+  }[];
+  skills: { name: string; keywords: string[] }[];
+  languages: object[];
+  meta: object;
+};
+
+/** The real CV pair with `change` applied, run through the content check. */
+function checkChanged(change: (en: CvFile, uk: CvFile) => void): string[] {
+  const en = JSON.parse(read(CV_FILES[0])) as CvFile;
+  const uk = JSON.parse(read(CV_FILES[1])) as CvFile;
+  change(en, uk);
+  const texts: Record<string, string> = {
+    [CV_FILES[0]]: JSON.stringify(en),
+    [CV_FILES[1]]: JSON.stringify(uk),
+  };
+  return checkContent(Object.keys(texts), (path) => texts[path] ?? '').gaps.map(describeGap);
+}
+
+describe('criterion 2 · MP-CV-16, MP-SHELL-16 · the CV pair is compared item by item', () => {
+  it('finds no gap in the real pair', () => {
+    expect(checkContent([...CV_FILES], read)).toEqual({ gaps: [], neutral: [] });
+  });
+
+  it('names items in another order by their ids', () => {
+    const gaps = checkChanged((_, uk) => uk.work[0]?.x.projects.reverse());
+    expect(gaps.filter((gap) => gap.includes(DIFFERENT))).toContain(
+      `src/content/cv/uk.json: work.0.x.projects.0.id ${DIFFERENT}`,
+    );
+    expect(gaps).toContain('src/content/cv/uk.json: work.0.x.projects.0.highlights.6 is missing');
+  });
+
+  it('names languages in another order by their codes', () => {
+    const gaps = checkChanged((_, uk) => uk.languages.reverse());
+    expect(gaps).toEqual([
+      `src/content/cv/uk.json: languages.0.x.code ${DIFFERENT}`,
+      `src/content/cv/uk.json: languages.1.x.code ${DIFFERENT}`,
+      `src/content/cv/uk.json: languages.2.x.code ${DIFFERENT}`,
+      `src/content/cv/uk.json: languages.3.x.code ${DIFFERENT}`,
+    ]);
+  });
+
+  it('names a changed technology and a changed skill keyword', () => {
+    const gaps = checkChanged((_, uk) => {
+      const platform = uk.work[1]?.x.projects[3];
+      if (platform) platform.technologies[0] = 'Go';
+      if (uk.skills[1]) uk.skills[1].keywords[0] = 'Rust';
+    });
+    expect(gaps).toEqual([
+      `src/content/cv/uk.json: work.1.x.projects.3.technologies.0 ${DIFFERENT}`,
+      `src/content/cv/uk.json: skills.1.keywords.0 ${DIFFERENT}`,
+    ]);
+  });
+
+  it('names a missing point, an extra keyword, a changed date and an empty text', () => {
+    const gaps = checkChanged((en, uk) => {
+      uk.work[1]?.x.projects[0]?.highlights.pop();
+      uk.skills[0]?.keywords.push('Go');
+      if (uk.work[2]) uk.work[2].startDate = '2022-09';
+      if (en.skills[1]) en.skills[1].name = ' ';
+    });
+    expect(gaps).toEqual([
+      'src/content/cv/en.json: skills.1.name is empty',
+      'src/content/cv/uk.json: work.1.x.projects.0.highlights.2 is missing',
+      `src/content/cv/uk.json: work.2.startDate ${DIFFERENT}`,
+      'src/content/cv/uk.json: skills.0.keywords.4 is not in English',
+    ]);
+  });
+});
+
+describe('criterion 2 · the must-be-equal fields and the command', () => {
+  it('apply to the CV only: another entry may have a different url or id', () => {
+    const texts: Record<string, string> = {
+      'src/content/links/home.en.json': '{"id":"home","url":"https://example.com/"}',
+      'src/content/links/home.uk.json': '{"id":"dim","url":"https://example.com/uk/"}',
+    };
+    expect(checkContent(Object.keys(texts), (path) => texts[path] ?? '').gaps).toEqual([]);
+  });
+
+  it('npm run check:i18n fails on the pair, naming the file and the key', () => {
+    const uk = JSON.parse(read(CV_FILES[1])) as CvFile;
+    uk.meta = { lastModified: '2026-12-24' };
+    const root = folderWith({
+      'src/content/cv/en.json': read(CV_FILES[0]),
+      'src/content/cv/uk.json': JSON.stringify(uk),
+    });
+    const run = runScript('scripts/check-i18n.ts', root);
+    expect(run.status).toBe(1);
+    expect(run.output).toContain(`src/content/cv/uk.json: meta.lastModified ${DIFFERENT}`);
   });
 });

@@ -19,8 +19,8 @@ Pages on every merge. Until epic 2, the home page is a short hero that leads to 
 |---|---|---|---|---|
 | 1 | Site shell: Astro, tokens for both themes, header, footer, theme toggle, `/` and `/uk/`, a short temporary home, lint and tests | MP-SHELL-01, 02, 08, 09, 10, 12, 14, 15, 17, 18, 20, 21 | `plans/f1-site-shell.md` | done |
 | 2 | CI and deploy: i18n and content checks, GitHub Actions, Cloudflare Pages, e-mail link, analytics | MP-SHELL-13, 16, 19 | `plans/f2-ci-deploy.md` | committed; 7–10 wait for Cloudflare setup |
-| 3 | CV data: one JSON Resume-like file per language with a schema; the banned-words check | MP-CV-05..10, 12, 16; MP-SHELL-16 | `plans/f3-cv-data.md` | todo |
-| 4 | CV page: phone and desktop, both themes, buttons, print styles; the nav's first section cv/ and the phone menu | MP-CV-01..04, 11, 13..15; MP-SHELL-06, 07, 11 | `plans/f4-cv-page.md` | todo |
+| 3 | CV data: one JSON Resume-like file per language with a schema; the banned-words check | MP-CV-05..10, 12, 16; MP-SHELL-16 | `plans/f3-cv-data.md` | done |
+| 4 | CV page: phone and desktop, both themes, buttons, print styles; the nav's first section cv/ and the phone menu | MP-CV-01..04, 11, 13..15; MP-SHELL-06, 07, 11 | `plans/f4-cv-page.md` | building |
 | 5 | CV as PDF: the A4 template in the original layout, Playwright print at build time in `en` and `uk`, the private copy with the phone | MP-PDF-01..08; MP-CV-02 | `plans/f5-cv-pdf.md` | todo |
 
 Order: the shell and the checks first (every later feature lands on them), the data before the

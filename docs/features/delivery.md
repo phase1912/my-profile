@@ -101,9 +101,14 @@ through `env`, never inside the script text.
   Ukrainian or a value of another shape fails, naming the file and the key path.
 - Every file under `src/content/` carries its language in a folder (`cv/uk/jobs.md`), its name
   (`cv/uk.json`) or the last part before the extension (`posts/hello.uk.md`). Each entry must
-  exist in `en` and `uk` and must not be empty; JSON entries are also compared key by key. A
-  file with no language marker is listed as language-neutral data and not compared. Content
-  schemas (zod) arrive with the content itself in f3.
+  exist in `en` and `uk` and must not be empty; JSON entries are also compared key by key and
+  item by item (an array item missing or extra is named by its index). For the CV
+  (`src/content/cv/*.json`, `SAME_FIELDS` in `scripts/lib/i18n-check.ts`) the data and name
+  fields — `id`, language `code`, dates, `period`, addresses, `email`, `network`, `username`,
+  `countryCode`, `careerStart`, `lastModified`, every `technologies` and `keywords` item — must
+  be equal in both, so items stay in the same order; other content has no such fields yet. A file with no
+  language marker is listed as language-neutral data and not compared. The CV's own schema is
+  in `cv.md`.
 
 ## Stop-list check (`npm run check:content`)
 

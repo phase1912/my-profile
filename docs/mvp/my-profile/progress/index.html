@@ -69,15 +69,19 @@ pre,.scroll{overflow-x:auto}
   [
    "Epic 1 issue #1",
    "https://github.com/phase1912/my-profile/issues/1"
+  ],
+  [
+   "Epic 1 pull request #2 (draft)",
+   "https://github.com/phase1912/my-profile/pull/2"
   ]
  ],
- "next": "f2 · CI and deploy (building)",
+ "next": "f3 · CV data (f2's live deploy waits for Cloudflare setup)",
  "epics": [
   {
    "n": 1,
    "title": "Foundation and CV",
    "status": "building",
-   "pr": "",
+   "pr": "https://github.com/phase1912/my-profile/pull/2",
    "scenarios": [
     [
      "A recruiter on a 375 px phone opens the CV and downloads the English PDF: name and all five employers, no phone number",
@@ -196,49 +200,49 @@ pre,.scroll{overflow-x:auto}
     {
      "id": "f2",
      "title": "CI and deploy: checks, GitHub Actions, Cloudflare Pages, e-mail, analytics",
-     "status": "building",
+     "status": "blocked",
      "criteria": [
       [
        "the footer in either language",
        "it is shown",
        "hello@gaurastudio.com is a mailto link with the address as text, 44 × 44 touch area",
        "MP-SHELL-13",
-       "open"
+       "proven"
       ],
       [
        "a key or content entry in one language only",
        "check:i18n runs",
        "it fails naming the key and file",
        "MP-SHELL-16",
-       "open"
+       "proven"
       ],
       [
        "a built page with a stop-list entry",
        "check:content runs",
        "it fails with the entry's number, file and line — never the word",
        "MP-SHELL-16",
-       "open"
+       "proven"
       ],
       [
        "CI without the stop list",
        "the content check runs",
        "it fails with 'stop list missing'",
        "—",
-       "open"
+       "proven"
       ],
       [
        "a deploy build without SITE_URL",
        "it builds",
        "it fails; with it, canonical and hreflang are absolute",
        "—",
-       "open"
+       "proven"
       ],
       [
        "a pull request",
        "CI runs",
        "all checks run, any failure fails, deploy only after all pass",
        "—",
-       "open"
+       "proven"
       ],
       [
        "a push to main",
@@ -273,9 +277,10 @@ pre,.scroll{overflow-x:auto}
        "all checks run",
        "they pass; CI green on the branch",
        "—",
-       "open"
+       "proven"
       ]
-     ]
+     ],
+     "review": "Design: no differences. Code: 5 major fixed; re-check found 2 new major (history-aware scan, an always-run CI result job) — fixed and checked by me. Criteria 7–10 wait for the owner's Cloudflare setup."
     },
     {
      "id": "f3",
@@ -359,10 +364,12 @@ pre,.scroll{overflow-x:auto}
   "Licence: code under MIT; texts, CV, photos and screenshots all rights reserved",
   "The desktop language switch keeps the drawn spacing with an invisible 44 × 44 touch area",
   "In Ukrainian at 768 px the footer's 'Підтримка' may wrap to a second row",
-  "One bilingual 404 page in the English frame"
+  "One bilingual 404 page in the English frame",
+  "Each epic's pull request opens early as a draft so every push runs CI",
+  "Secrets stay repository-wide: PR previews need the token, forks never get secrets"
  ],
  "open": [
-  "Owner: Cloudflare token and account id as repository secrets, the STOP_WORDS secret, Email Routing for hello@, Web Analytics in the Pages project (steps in docs/setup.md)"
+  "Owner: add the STOP_WORDS_B64 secret (also as a Dependabot secret), CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, Email Routing for hello@, then Web Analytics; protect main requiring 'CI result' (docs/setup.md)"
  ]
 }
 </script>

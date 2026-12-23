@@ -8,7 +8,42 @@ export type Language = (typeof LANGUAGES)[number];
 export interface Gap {
   file: string;
   key: string;
-  problem: 'missing' | 'empty' | 'extra' | 'different shape';
+  problem: 'missing' | 'empty' | 'extra' | 'different shape' | 'different value';
+}
+
+/**
+ * The CV's fields that are data or names, not words: equal in every language. An `id` or a
+ * language `code` that differs means items are in another order (or another item stands
+ * there); a date, period, address, technology or skill keyword that differs means the two
+ * CVs tell different facts. A list's name (`technologies`) covers every item in it.
+ */
+export const CV_SAME_FIELDS: ReadonlySet<string> = new Set([
+  'id',
+  'code',
+  'technologies',
+  'keywords',
+  'startDate',
+  'endDate',
+  'period',
+  'careerStart',
+  'lastModified',
+  'countryCode',
+  'email',
+  'url',
+  'network',
+  'username',
+]);
+
+/** Must-be-equal fields per content entry (`*` = the language); other entries have none. */
+export const SAME_FIELDS: Readonly<Record<string, ReadonlySet<string>>> = {
+  'src/content/cv/*.json': CV_SAME_FIELDS,
+};
+
+/** Whether a leaf's key path is one of `same`: its own name, or the name of its list. */
+function isFixed(key: string, same: ReadonlySet<string>): boolean {
+  const parts = key.split('.');
+  const last = parts.at(-1) ?? '';
+  return same.has(last) || (/^\d+$/.test(last) && same.has(parts.at(-2) ?? ''));
 }
 
 type Tree = Record<string, unknown>;
@@ -22,11 +57,24 @@ const isBlank = (value: unknown): boolean => typeof value === 'string' && value.
  * Compares a translation with the reference, key by key (MP-SHELL-16): a key of the
  * reference the translation lacks, an empty string in the translation, a key only it
  * has, and a value of another kind (text where the reference has a group) are gaps. Arrays
- * are compared item by item; functions count as present. `file` names the translation.
- * Comparing the reference with itself finds its own empty strings.
+ * are compared item by item, so a missing or extra item is named by its index; functions
+ * count as present. A leaf whose key (or whose list's key) is in `same` must equal the
+ * reference's value (ids keep items in the same order). `file` names the translation. Comparing the reference with
+ * itself finds its own empty strings.
  */
-export function compareTrees(reference: unknown, translation: unknown, file: string): Gap[] {
+export function compareTrees(
+  reference: unknown,
+  translation: unknown,
+  file: string,
+  same: ReadonlySet<string> = new Set(),
+): Gap[] {
   const gaps: Gap[] = [];
+  const compareLeaf = (ref: unknown, other: unknown, key: string): void => {
+    if (typeof ref !== typeof other) gaps.push({ file, key, problem: 'different shape' });
+    else if (ref !== other && isFixed(key, same)) {
+      gaps.push({ file, key, problem: 'different value' });
+    }
+  };
   const walk = (ref: unknown, other: unknown, key: string): void => {
     if (other === undefined) return void gaps.push({ file, key, problem: 'missing' });
     if (isBlank(other)) return void gaps.push({ file, key, problem: 'empty' });
@@ -44,7 +92,7 @@ export function compareTrees(reference: unknown, translation: unknown, file: str
       }
       return;
     }
-    if (typeof ref !== typeof other) gaps.push({ file, key, problem: 'different shape' });
+    compareLeaf(ref, other, key);
   };
   walk(reference, translation, '');
   return gaps;
@@ -85,10 +133,15 @@ export interface ContentReport {
 
 /**
  * Checks every entry under the content folder (MP-SHELL-16): each exists in every language
- * and none is empty; JSON entries are compared key by key with the English one. `read`
- * returns a file's text (tests pass fixtures through the same reader).
+ * and none is empty; JSON entries are compared key by key and item by item with the English
+ * one, and the fields `sameFields` names for the entry (the CV's ids, dates, names) must be
+ * equal. `read` returns a file's text (tests pass fixtures through the same reader).
  */
-export function checkContent(files: string[], read: (path: string) => string): ContentReport {
+export function checkContent(
+  files: string[],
+  read: (path: string) => string,
+  sameFields: Readonly<Record<string, ReadonlySet<string>>> = SAME_FIELDS,
+): ContentReport {
   const classified = files.map(classify);
   const gaps: Gap[] = [];
   const byEntry = new Map<string, Map<Language, string>>();
@@ -111,13 +164,20 @@ export function checkContent(files: string[], read: (path: string) => string): C
         gaps.push({ file: path, key: '(the whole entry)', problem: 'empty' });
       }
     }
-    gaps.push(...compareJson(versions, read));
+    gaps.push(...compareJson(versions, read, sameFields[entry] ?? new Set()));
   }
   return { gaps, neutral: classified.filter((f) => f.language === null).map((f) => f.path) };
 }
 
-/** Key-by-key comparison of a JSON entry's translations with its English version. */
-function compareJson(versions: Map<Language, string>, read: (path: string) => string): Gap[] {
+/**
+ * Key-by-key, item-by-item comparison of a JSON entry's translations with its English
+ * version; the entry's fields in `same` must match exactly.
+ */
+function compareJson(
+  versions: Map<Language, string>,
+  read: (path: string) => string,
+  same: ReadonlySet<string>,
+): Gap[] {
   const reference = versions.get('en');
   if (reference === undefined || !reference.endsWith('.json')) return [];
   const parse = (path: string): unknown => {
@@ -131,7 +191,7 @@ function compareJson(versions: Map<Language, string>, read: (path: string) => st
     const translation = path === undefined ? undefined : parse(path);
     return path === undefined || translation === undefined
       ? []
-      : compareTrees(english, translation, path);
+      : compareTrees(english, translation, path, same);
   });
 }
 
@@ -143,6 +203,7 @@ const PHRASES: Record<Gap['problem'], string> = {
   empty: 'is empty',
   extra: 'is not in English',
   'different shape': 'has a different shape than in English',
+  'different value': 'differs from English (it must be the same in every language)',
 };
 
 /** One line of the report for a gap, e.g. `src/i18n/uk.ts: footer.email is missing`. */

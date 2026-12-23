@@ -46,7 +46,7 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: built
     note: "source: owner's CV of 2026-03 plus the owner's words of 2026-12-23"
   - id: MP-CV-06
     kind: rule
@@ -55,7 +55,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: tests/cv-rules.test.ts
     note: "owner 2026-12-23"
   - id: MP-CV-07
     kind: rule
@@ -64,7 +65,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: tests/cv-rules.test.ts
     note: "owner 2026-12-23"
   - id: MP-CV-08
     kind: block
@@ -73,7 +75,7 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: built
     note: ""
   - id: MP-CV-09
     kind: block
@@ -82,7 +84,7 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: built
     note: ""
   - id: MP-CV-10
     kind: block
@@ -91,7 +93,7 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: built
     note: ""
   - id: MP-CV-11
     kind: text
@@ -109,7 +111,7 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: built
     note: ""
   - id: MP-CV-13
     kind: state
@@ -145,5 +147,6 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: tests/cv-schema.test.ts
     note: ""
