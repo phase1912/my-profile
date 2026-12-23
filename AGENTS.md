@@ -20,6 +20,10 @@ both copies in one commit.
 | `src/scripts/`           | The only client code: theme, language memory                             |
 | `e2e/`                   | Playwright, one test per acceptance criterion, named by its inventory id |
 | `tests/`                 | Vitest for helpers and scripts                                           |
+| `scripts/`               | The checks (`check:i18n`, `check:content`), the smoke test, build steps  |
+| `tools/deploy/`          | The deploy job's own locked wrangler; nothing else installs it           |
+| `.githooks/`             | Local stop-list guards on commit messages and pushes                     |
+| `public/_headers`        | Security headers for Cloudflare Pages; the build fills in the CSP hashes |
 | `docs/mvp/my-profile/`   | Inventory, decisions, plans, progress                                    |
 | `docs/features/`         | How each area works today                                                |
 
@@ -29,7 +33,16 @@ both copies in one commit.
 - `npm run dev` — port 4330. `npm run preview` — serves `dist/` on port 4331. Never use 5173
   or 4321, and never stop a process you did not start.
 - Before a commit, with no warnings left:
-  `npm run format:write && npm run lint && npm run check && npm test && npm run build && npm run test:e2e`.
+  `npm run format:write && npm run lint && npm run check && npm test && npm run check:i18n && npm run build && npm run test:e2e && npm run check:content && npm audit`.
+- `npm run check:content` reads the owner's stop list from `private/stop-words.txt`
+  (git-ignored) and checks the build, the committed files, every line the branch's commits
+  add and their messages.
+  Never print, copy or commit that list; the check reports entry numbers only. The git hooks
+  in `.githooks` (turned on by `npm install`) run it on commit messages and before a push.
+- CI (`.github/workflows/ci.yml`) runs the same checks and deploys to Cloudflare Pages; how
+  it works is in `docs/features/delivery.md`, the owner's one-time setup in `docs/setup.md`.
+  The Cloudflare token and the stop list stay out of every step that runs the site's npm
+  dependencies; branch protection requires only the `CI result` check.
 
 ## Rules
 

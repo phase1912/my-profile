@@ -17,7 +17,9 @@ Cloudflare Pages. Proposed 2026-12-23; the owner sees it with the plan.
 - `npm run check:i18n` — every text and every CV field exists in `en` and `uk`; fails otherwise.
 - `npm run check:content` — the content files match their schemas (zod), and no word from the
   owner's private stop list appears in public text. The list never lives in this public
-  repository: CI reads it from a secret, a local run from `private/stop-words.txt` (git-ignored).
+  repository: CI reads it from the one-line base64 secret `STOP_WORDS_B64`, a local run from
+  `private/stop-words.txt` (git-ignored). It scans the build, every tracked file and the branch's commit messages;
+  `.githooks/pre-push` and `commit-msg` run it before anything leaves the machine.
 - `npm test` — Vitest for data, schemas and helpers.
 - Files stay under 400 lines; functions under 60.
 

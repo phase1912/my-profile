@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stops a commit whose message carries a word from the owner's private stop list; commit
+# messages of this public repository are public once pushed. Prints entry numbers only.
+exec node scripts/check-content.ts --message-file "$1"

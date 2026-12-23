@@ -24,8 +24,15 @@ npm run preview    # serves dist/ at http://localhost:4331
 npm run format:write && npm run lint && npm run check   # Prettier, ESLint, astro check
 npm test                                                # Vitest
 npx playwright install chromium webkit                  # once
+npm run check:i18n                                      # every text in both languages
 npm run build && npm run test:e2e                       # Playwright against the built site
+npm run check:content                                   # the private stop list (see below)
 ```
+
+`check:content` needs the owner's stop list in `private/stop-words.txt` (git-ignored) or in
+`STOP_WORDS_B64`; without it the check fails. `npm install` also turns on the git hooks in
+`.githooks`, which run the same check on commit messages and before a push. CI and deploys:
+`docs/features/delivery.md`.
 
 ## Licence
 

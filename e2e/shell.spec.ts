@@ -15,6 +15,9 @@ const WIDTHS = [375, 768, 1280];
 const THEMES = ['dark', 'light'];
 const PATHS = ['/', '/uk/'];
 const UNKNOWN = ['/no-such-page/', '/uk/no-such-page/'];
+// A deploy build (CI on a run that deploys) has absolute canonical links on SITE_URL.
+const SITE =
+  process.env['DEPLOY'] === 'true' ? (process.env['SITE_URL'] ?? '').replace(/\/$/, '') : '';
 
 // One test per acceptance criterion of docs/mvp/my-profile/plans/f1-site-shell.md; each runs
 // in Chromium and in WebKit on an iPhone-sized screen.
@@ -32,6 +35,7 @@ test('MP-SHELL-01 header and footer show the shell at 1280 px (criterion 1)', as
   const footer = page.getByTestId('footer');
   for (const id of Object.keys(FOOTER_LINKS)) await expect(footer.getByTestId(id)).toBeVisible();
   await expect(footer).toContainText('$ contact');
+  await expect(footer.getByTestId('contact-email')).toHaveText('hello@gaurastudio.com');
   await expect(footer).toContainText('budget-planner/');
   await expect(footer).toContainText('life-planner/');
   await expect(footer.getByTestId('copyright')).toHaveText(
@@ -185,6 +189,25 @@ test('MP-SHELL-08 a language link opened in a new tab stores the choice; the red
   expect(await page.evaluate(() => window.localStorage.getItem('lang'))).toBe('en');
 });
 
+test('MP-SHELL-13 the footer e-mail is a mailto link showing the address (f2 criterion 1)', async ({
+  page,
+}) => {
+  for (const path of [...PATHS, UNKNOWN[1] ?? '/']) {
+    await page.goto(path);
+    const email = page.getByTestId('contact-email');
+    await expect(email).toHaveText('hello@gaurastudio.com');
+    await expect(email).toHaveAttribute('href', 'mailto:hello@gaurastudio.com');
+    await expect(email).not.toHaveAttribute('target');
+    await expect(email).toHaveCSS('font-size', '20px');
+    await expect(email).toHaveCSS('font-weight', '500');
+    const box = await email.boundingBox();
+    expect(box?.height ?? 0, 'at least 44 px tall').toBeGreaterThanOrEqual(44);
+    const contact = page.getByTestId('footer').getByText('contact', { exact: false }).first();
+    const prompt = await contact.boundingBox();
+    expect(box?.y ?? 0, 'under the $ contact prompt').toBeGreaterThan(prompt?.y ?? 0);
+  }
+});
+
 test('MP-SHELL-14 MP-SHELL-15 footer links point at their pages in a new tab (criterion 7)', async ({
   page,
 }) => {
@@ -232,7 +255,10 @@ test('MP-SHELL-02 the temporary home shows the hero in each language (criterion 
     expect(await portrait.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     const box = await portrait.boundingBox();
     expect(Math.round(box?.width ?? 0)).toBe(98);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', words.path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      `${SITE}${words.path}`,
+    );
     await expect(page.getByTestId('prompt')).toHaveText('$ whoami');
     await expect(page.locator('h1')).toHaveText(words.name);
     await expect(page.getByTestId('role')).toHaveText(words.role);
@@ -241,7 +267,7 @@ test('MP-SHELL-02 the temporary home shows the hero in each language (criterion 
       .locator('a')
       .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
     for (const href of hrefs) {
-      expect(href, 'a link that leads nowhere').toMatch(/^(\/|https:\/\/)/);
+      expect(href, 'a link that leads nowhere').toMatch(/^(\/|https:\/\/|mailto:hello@)/);
       if (href.startsWith('/')) expect((await request.get(href)).status(), href).toBe(200);
     }
   }

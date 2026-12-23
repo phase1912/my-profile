@@ -1,0 +1,297 @@
+# Checks every pull request and every push to main; deploys to Cloudflare Pages once they pass.
+# main → production; a pull request from this repository → a preview address.
+# The owner's one-time setup is in docs/setup.md. Until the Cloudflare secrets exist the
+# deploy is skipped with a notice; the STOP_WORDS_B64 secret is needed for the run to pass.
+#
+# Jobs: site (Cloudflare address) → checks (build once, test) → content (stop list, no npm)
+# → deploy; `CI result` is the one check branch protection requires.
+# Secrets stay apart from the site's npm code: the token only in the `site` curl step and the
+# locked wrangler step of `deploy`; the stop list only in the `content` job, which installs
+# no npm package.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref_name }}
+  # A newer push replaces an older run; a run on main is never cut short mid-deploy.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  PROJECT: bohdan-razhyk
+
+jobs:
+  site:
+    name: Site address
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      deploy: ${{ steps.gate.outputs.deploy }}
+      site_url: ${{ steps.project.outputs.site_url }}
+    steps:
+      - name: Decide whether this run deploys
+        id: gate
+        env:
+          WANTS_DEPLOY: >-
+            ${{ (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
+            (github.event_name == 'pull_request' &&
+            github.event.pull_request.head.repo.full_name == github.repository) }}
+          DEPENDABOT: ${{ github.actor == 'dependabot[bot]' }}
+          HAS_SECRETS: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          DEPLOY_ENABLED: ${{ vars.DEPLOY_ENABLED }}
+        run: |
+          if [ "$DEPENDABOT" = "true" ]; then
+            echo "::notice title=Deploy skipped::Dependabot runs never deploy."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          elif [ "$WANTS_DEPLOY" != "true" ]; then
+            echo "::notice title=Deploy skipped::Only main and pull requests from this repository deploy."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          elif [ "$HAS_SECRETS" != "true" ]; then
+            if [ "$DEPLOY_ENABLED" = "true" ]; then
+              echo "::error::DEPLOY_ENABLED is true but CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is missing."
+              exit 1
+            fi
+            echo "::notice title=Deploy skipped::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is not set. Follow docs/setup.md to turn on deploys."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Read or create the Pages project
+        id: project
+        if: steps.gate.outputs.deploy == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # A repository variable SITE_URL (a custom domain, later) wins over the pages.dev address.
+          CUSTOM_SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          set -euo pipefail
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects"
+          out="$RUNNER_TEMP/project.json"
+          call() {
+            curl -sS -o "$out" -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$@"
+          }
+          status=$(call "$api/$PROJECT")
+          if [ "$status" = "404" ]; then
+            echo "Creating the Pages project $PROJECT (production branch main)"
+            status=$(call -X POST -H 'Content-Type: application/json' \
+              --data "{\"name\":\"$PROJECT\",\"production_branch\":\"main\"}" "$api")
+          fi
+          if [ "$status" != "200" ]; then
+            echo "::error::Cloudflare answered HTTP $status for the Pages project $PROJECT: $(jq -r '[.errors[]?.message] | join("; ")' "$out" 2>/dev/null || true). Check the token's permission (Account · Cloudflare Pages · Edit) and the account id."
+            exit 1
+          fi
+          branch=$(jq -r '.result.production_branch // empty' "$out")
+          subdomain=$(jq -r '.result.subdomain // empty' "$out")
+          if [ "$branch" != "main" ]; then
+            echo "::error::The Pages project $PROJECT has production branch '$branch', not main: main would deploy as a preview."
+            exit 1
+          fi
+          if ! printf '%s' "$subdomain" | grep -Eq '^[a-z0-9-]+\.pages\.dev$'; then
+            echo "::error::The Pages project $PROJECT reported no usable *.pages.dev address."
+            exit 1
+          fi
+          url="https://$subdomain"
+          if [ -n "$CUSTOM_SITE_URL" ]; then
+            if ! printf '%s' "$CUSTOM_SITE_URL" | grep -Eq '^https://[a-z0-9.-]+$'; then
+              echo "::error::The repository variable SITE_URL must be https://host with nothing after it."
+              exit 1
+            fi
+            url="$CUSTOM_SITE_URL"
+          fi
+          echo "site_url=$url" >> "$GITHUB_OUTPUT"
+          echo "Site address: $url"
+
+  checks:
+    name: Checks
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # A run that deploys builds once, for the real address; the same dist/ is tested and shipped.
+      DEPLOY: ${{ needs.site.outputs.deploy }}
+      SITE_URL: ${{ needs.site.outputs.site_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm audit --audit-level=low
+      - run: npm audit --audit-level=low --prefix tools/deploy
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run check
+      - run: npm test
+      - run: npm run check:i18n
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:e2e
+
+      - name: Keep the tested site for the content check and the deploy
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-dist
+          path: dist/
+          retention-days: 1
+          include-hidden-files: true
+          if-no-files-found: error
+
+      - name: Keep browser traces of failed tests
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  content:
+    name: Content
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The whole history: the check reads every line the branch's commits add.
+          fetch-depth: 0
+
+      # No cache and no npm install: this job runs no package code next to the stop list.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-dist
+          path: dist
+
+      - name: Stop-list check (site, committed files, added lines, messages, branch, PR)
+        env:
+          # One base64 line: a multi-line secret would be masked line by line in public logs.
+          # Missing (a fork, Dependabot without its own copy) fails the check: it never skips.
+          STOP_WORDS_B64: ${{ secrets.STOP_WORDS_B64 }}
+          CHECK_BRANCH: ${{ github.head_ref || github.ref_name }}
+          CHECK_PR_TITLE: ${{ github.event.pull_request.title }}
+          CHECK_PR_BODY: ${{ github.event.pull_request.body }}
+        run: node scripts/check-content.ts
+
+  deploy:
+    name: Deploy
+    needs: [site, checks, content]
+    if: needs.site.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: ${{ needs.site.outputs.site_url }}
+      BRANCH: ${{ github.head_ref || 'main' }}
+      COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: tools/deploy/package-lock.json
+
+      - name: Install the locked deploy tools only
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix tools/deploy
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-dist
+          path: dist
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.json
+        run: |
+          set -euo pipefail
+          # A static site: server code in the artifact would only come from a compromised build.
+          for server_code in dist/_worker.js dist/_routes.json dist/functions; do
+            if [ -e "$server_code" ]; then
+              echo "::error::$server_code is in the built site; this site ships no server code."
+              exit 1
+            fi
+          done
+          tools/deploy/node_modules/.bin/wrangler pages deploy dist --project-name "$PROJECT" \
+            --branch "$BRANCH" --commit-hash "$COMMIT" --commit-dirty=true
+          detail='select(.type == "pages-deploy-detailed")'
+          url=$(jq -r "$detail | .url // empty" "$WRANGLER_OUTPUT_FILE_PATH" | tail -n 1)
+          alias=$(jq -r "$detail | .alias // empty" "$WRANGLER_OUTPUT_FILE_PATH" | tail -n 1)
+          if ! printf '%s' "$url" | grep -Eq '^https://[a-z0-9.-]+\.pages\.dev$'; then
+            echo "::error::wrangler did not report a pages.dev deployment address"
+            exit 1
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Deployed $BRANCH"
+            echo "- Deployment: $url"
+            if [ -n "$alias" ]; then echo "- Branch address: $alias"; fi
+            echo "- Site address: $SITE_URL"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Smoke test the deployment
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.url }}
+          # Set the repository variable ANALYTICS_ON=true once Web Analytics is switched on.
+          ANALYTICS_ON: ${{ vars.ANALYTICS_ON }}
+        run: node scripts/smoke.mjs "$DEPLOYMENT_URL"
+
+      - name: Smoke test the site address
+        if: github.event_name != 'pull_request'
+        env:
+          ANALYTICS_ON: ${{ vars.ANALYTICS_ON }}
+        run: node scripts/smoke.mjs "$SITE_URL"
+
+  result:
+    name: CI result
+    if: always()
+    needs: [site, checks, content, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every check, and the deploy when this run deploys
+        env:
+          SITE: ${{ needs.site.result }}
+          CHECKS: ${{ needs.checks.result }}
+          CONTENT: ${{ needs.content.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+          DEPLOYS: ${{ needs.site.outputs.deploy }}
+        run: |
+          echo "site=$SITE checks=$CHECKS content=$CONTENT deploy=$DEPLOY (deploys: ${DEPLOYS:-false})"
+          failed=0
+          for pair in "Site address:$SITE" "Checks:$CHECKS" "Content:$CONTENT"; do
+            if [ "${pair##*:}" != "success" ]; then
+              echo "::error::${pair%%:*} did not succeed (${pair##*:})"
+              failed=1
+            fi
+          done
+          if [ "$DEPLOYS" = "true" ]; then expected=success; else expected=skipped; fi
+          if [ "$DEPLOY" != "$expected" ]; then
+            echo "::error::Deploy was $DEPLOY, expected $expected"
+            failed=1
+          fi
+          exit "$failed"

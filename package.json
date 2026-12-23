@@ -17,7 +17,11 @@
     "format:write": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:i18n": "node scripts/check-i18n.ts",
+    "check:content": "node scripts/check-content.ts",
+    "smoke": "node scripts/smoke.mjs",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^5.3.1",

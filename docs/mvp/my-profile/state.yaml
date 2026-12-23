@@ -15,7 +15,7 @@ epics:
     status: building
     features:
       - { id: f1-site-shell, title: "Site shell: layout, themes, two languages", status: done }
-      - { id: f2-ci-deploy, title: "Checks, CI and deploy to Cloudflare Pages, analytics", status: todo }
+      - { id: f2-ci-deploy, title: "CI and deploy to Cloudflare Pages, e-mail, analytics", status: "blocked: criteria 7-10 wait for the owner's Cloudflare setup" }
       - { id: f3-cv-data, title: "CV data in English and Ukrainian", status: todo }
       - { id: f4-cv-page, title: "CV page, phone and desktop, print styles", status: todo }
       - { id: f5-cv-pdf, title: "CV as PDF built at build time, private copy with the phone", status: todo }

@@ -54,7 +54,8 @@ inventory `MP-SHELL`).
   head script at build time.
 - `hreflang` alternates (both languages and `x-default` = English) on pages with a twin, and a
   `canonical` link (the page's own path, no query) on every page but the 404; both absolute when
-  `SITE_URL` is set at build time, root-relative until then.
+  `SITE_URL` is set at build time, root-relative until then. A deploy build requires it
+  (`docs/features/delivery.md`).
 
 ## Blocked storage
 
@@ -63,12 +64,16 @@ and English, the toggle still works for the open page, and no error is thrown.
 
 ## Footer (the same on every page)
 
-- `$ contact` with GitHub and LinkedIn (MP-SHELL-14); the e-mail joins in f2 (MP-SHELL-13).
+- `$ contact`, then the e-mail `hello@gaurastudio.com` on a row of its own (MP-SHELL-13): a
+  `mailto:` link showing the address, 20 px, weight 500, underlined as the board draws it,
+  44 px tall with the `hit-area` utility; the address lives in `contactEmail`
+  (`src/config/links.ts`) and is the same in both languages. Cloudflare Email Routing forwards
+  it to the owner (`docs/setup.md`). Then GitHub and LinkedIn (MP-SHELL-14).
 - Legal links per app (MP-SHELL-15), from `src/config/links.ts`: Budget Planner
   budget.gaurastudio.com `/privacy`, `/terms`, `/help`; Life Planner family.gaurastudio.com
   `/privacy`, `/terms`, `/support`. Columns as drawn: contact `2 1 280px`, each app `1 1 200px`;
   the links never break inside a word.
-- Every footer link opens in a new tab with `rel="noopener"`.
+- Every footer link but the e-mail opens in a new tab with `rel="noopener"`.
 - Copyright line (MP-SHELL-18).
 - A page's own extra line ("updated", "rss", "← all projects") goes at the end of its content,
   above the footer.
@@ -81,3 +86,17 @@ and English, the toggle still works for the open page, and no error is thrown.
   local preview cannot reproduce. It has no twin, no hreflang, no canonical and `noindex`; neither
   language link is marked current. Its home links carry the language marker (`/?lang=en`,
   `/uk/?lang=uk`), so the choice made there wins over a stored one.
+
+## Analytics (MP-SHELL-19)
+
+Cloudflare Web Analytics, switched on by the owner in the Pages project (`docs/setup.md`).
+Cloudflare adds its beacon to every page; the site carries no analytics code of its own. No
+cookie is set, so there is no banner.
+
+## Security headers
+
+Every page is served with a Content-Security-Policy that allows only the site's own files, the
+inline head script and style by their hashes, and the analytics beacon; plus `nosniff`, no
+framing, a strict referrer policy and camera, microphone and geolocation off. How the hashes
+are made and checked: `docs/features/delivery.md`. A component must not use `style="…"` or
+`on…=` attributes: the build fails on them.

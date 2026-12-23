@@ -125,7 +125,8 @@ items:
     data: missing
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/shell.spec.ts
     note: "hello@gaurastudio.com via Cloudflare Email Routing to the owner's mail; the owner turns it on"
   - id: MP-SHELL-14
     kind: control
@@ -154,7 +155,8 @@ items:
     data: missing
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: tests/i18n-check.test.ts
     note: "I translate, the owner reads; the build fails when a text lacks a language"
   - id: MP-SHELL-17
     kind: rule
@@ -183,8 +185,8 @@ items:
     data: missing
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
-    note: "not in the design; owner chose it 2026-12-23"
+    status: built
+    note: "beacon, CSP and no-cookie proven locally (e2e/security-headers.spec.ts); on the host it waits for the owner to switch Web Analytics on"
   - id: MP-SHELL-20
     kind: block
     what: "Phone header: one row with ~/bohdan-razhyk, a link to the other language, a borderless theme icon, the menu"

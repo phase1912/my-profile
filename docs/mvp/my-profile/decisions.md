@@ -113,3 +113,13 @@ Decided by me after the f1 re-checks (2026-12-23), to revisit:
 - In Ukrainian at 768 px, "Підтримка" may wrap to a second row in the footer (the drawn column cannot hold it).
 - An unknown address under `/uk/` shows the one bilingual 404 in the English frame.
 - The light footer, hero, phone header and 404 are not drawn; they follow the light palette of `B-cv-desktop`.
+
+Decided by me during f2 (2026-12-23), to revisit:
+- CI runs on pushes to `main` and on pull requests only; each epic's pull request is opened early as a draft, so
+  every push runs CI and gets a preview address. (Changes "the PR at the end of the epic" to "a draft PR from the
+  start, marked ready at the end".)
+- The Cloudflare and stop-list secrets stay repository-wide: pull-request previews need the token, and pull
+  requests from forks never receive secrets.
+- The stop list lives only in the one-line base64 secret `STOP_WORDS_B64` and the git-ignored local file; the
+  check covers the build, every tracked file, every added line of the pushed commits and their messages.
+- Branch protection (the owner's setting) should require only the final "CI result" job.

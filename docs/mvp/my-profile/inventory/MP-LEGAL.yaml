@@ -56,7 +56,7 @@ items:
     decision: build
     decided: "owner 2026-12-23"
     status: todo
-    note: "hello@gaurastudio.com"
+    note: "hello@gaurastudio.com; its contact block follows B-legal (13 px prompt, 6 px gap), not the footer (f2 design review)"
   - id: MP-LEGAL-07
     kind: control
     what: "Footer link: status"

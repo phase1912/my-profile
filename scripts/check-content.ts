@@ -1,0 +1,99 @@
+/**
+ * `npm run check:content`: no word from the owner's private stop list in anything this
+ * public repository publishes — the built site (`dist/`), the files as committed, every line
+ * the branch's commits add, their messages, and in CI the branch name and the pull request's
+ * title and body. The list comes from `STOP_WORDS_B64` (the CI secret, one base64 line) or,
+ * locally, from the git-ignored `private/stop-words.txt`; without it the check fails. A match
+ * is reported as entry number, place and line only: CI logs of this public repository are
+ * public, so no entry is ever printed. Needs no npm package (CI runs it without `npm ci`).
+ *
+ * Options:
+ * - (none) the site, the files of HEAD, uncommitted changes on disk, and the commits of
+ *   `origin/main..HEAD` (the last commit when there are none);
+ * - `--repo --tip <sha> --commits "<revs>"` what a push sends (pre-push): the tip's files
+ *   and the given commits, without `dist/` or the disk;
+ * - `--message-file <path>` one commit message (commit-msg).
+ * Exits 1 on any finding.
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import {
+  scanHistory,
+  scanMessageFile,
+  scanSite,
+  scanTexts,
+  scanTree,
+  scanUncommitted,
+  type Scan,
+} from './lib/content-scan.ts';
+import { defaultRevisions, isRepository, refExists } from './lib/repo-text.ts';
+import { describeMatch, loadStopList, StopListMissing, type StopEntry } from './lib/stop-list.ts';
+
+const LOCAL_LIST = 'private/stop-words.txt';
+
+/** The value after a command-line option, if given. */
+function option(argv: string[], name: string): string | undefined {
+  const index = argv.indexOf(name);
+  return index === -1 ? undefined : argv[index + 1];
+}
+
+/** Reads the list without ever printing it. */
+function stopList(): StopEntry[] {
+  return loadStopList({
+    encoded: process.env['STOP_WORDS_B64'],
+    ci: process.env['CI'] === 'true',
+    localPath: LOCAL_LIST,
+    readLocal: () => (existsSync(LOCAL_LIST) ? readFileSync(LOCAL_LIST, 'utf8') : null),
+  });
+}
+
+/** Reads the repository part: the tip's files, the commits, and (locally) the disk. */
+function scanRepository(scan: Scan, argv: string[]): void {
+  const cwd = process.cwd();
+  if (!isRepository(cwd)) {
+    scan.problems.push('not a git repository: the committed files and history cannot be read');
+    return;
+  }
+  const pushing = argv.includes('--repo');
+  const tip = option(argv, '--tip') ?? 'HEAD';
+  const given = option(argv, '--commits')?.split(/\s+/).filter(Boolean);
+  const revisions = given ?? defaultRevisions(cwd);
+  if (refExists(cwd, tip)) scanTree(scan, tip);
+  if (!pushing) scanUncommitted(scan);
+  if (revisions) scanHistory(scan, revisions);
+  scanTexts(scan, {
+    'branch name': process.env['CHECK_BRANCH'],
+    'pull request title': process.env['CHECK_PR_TITLE'],
+    'pull request body': process.env['CHECK_PR_BODY'],
+  });
+}
+
+function main(argv: string[]): number {
+  let entries: StopEntry[];
+  try {
+    entries = stopList();
+  } catch (error) {
+    if (!(error instanceof StopListMissing)) throw error;
+    console.error(`check:content failed: ${error.message}`);
+    return 1;
+  }
+  const scan: Scan = { entries, matches: [], problems: [], count: 0 };
+  const messageFile = option(argv, '--message-file');
+  if (messageFile) {
+    scanMessageFile(scan, messageFile);
+  } else {
+    if (!argv.includes('--repo')) scanSite(scan);
+    scanRepository(scan, argv);
+  }
+  for (const match of scan.matches) console.error(describeMatch(match));
+  for (const problem of scan.problems) console.error(problem);
+  if (scan.matches.length > 0 || scan.problems.length > 0) {
+    console.error(
+      `check:content failed: ${scan.matches.length} stop-list match(es), ${scan.problems.length} problem(s).`,
+    );
+    return 1;
+  }
+  console.log(`check:content passed: ${scan.count} public text(s), no stop-list entry found.`);
+  return 0;
+}
+
+process.exit(main(process.argv.slice(2)));
