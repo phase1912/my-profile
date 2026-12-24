@@ -25,8 +25,6 @@ function clone(): {
   gitIn(root, ['init', '-q', '-b', 'work']);
   gitIn(root, ['config', 'core.hooksPath', '.githooks']);
   gitIn(root, ['remote', 'add', 'origin', origin]);
-  gitIn(root, ['add', '-A']);
-  gitIn(root, ['commit', '-q', '-m', 'Initial commit']);
   const git = (args: string[]) => {
     const env = { ...process.env };
     delete env['CI'];
@@ -46,6 +44,10 @@ function clone(): {
     );
     return { status: run.status, output: `${run.stdout}${run.stderr}` };
   };
+  // The first commit already runs the hooks, so it too must see the test list, not CI's secret.
+  git(['add', '-A']);
+  const first = git(['commit', '-q', '-m', 'Initial commit']);
+  if (first.status !== 0) throw new Error(`the first commit failed: ${first.output}`);
   return { root, git };
 }
 

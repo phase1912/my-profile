@@ -56,7 +56,7 @@ pre,.scroll{overflow-x:auto}
 <main class="wrap" id="main"></main>
 <script id="data" type="application/json">
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "links": [
   [
    "Design canvas",
@@ -75,7 +75,7 @@ pre,.scroll{overflow-x:auto}
    "https://github.com/phase1912/my-profile/pull/2"
   ]
  ],
- "next": "f5 · CV as PDF (building)",
+ "next": "Epic 1 end-to-end scenarios, then PR #2 ready for review",
  "epics": [
   {
    "n": 1,
@@ -455,7 +455,80 @@ pre,.scroll{overflow-x:auto}
     {
      "id": "f5",
      "title": "CV as PDF at build time; private copy with the phone",
-     "status": "building"
+     "status": "done",
+     "criteria": [
+      [
+       "npm run build",
+       "it finishes",
+       "cv-bohdan-razhyk-en.pdf and -uk.pdf exist, A4, selectable text, only approved embedded fonts; the print templates are gone",
+       "MP-PDF-04, 07",
+       "proven"
+      ],
+      [
+       "the English PDF",
+       "its text is read",
+       "name, title, contacts as links (site address only when known), no phone; five sections in order; all five employers with their projects",
+       "MP-PDF-02, 03",
+       "proven"
+      ],
+      [
+       "the PDFs",
+       "compared with the original CV",
+       "its layout: 14 pt tracked name, serif title, centred heads, 1 pt rules, justified points, dates on the right; 5 pages",
+       "MP-PDF-01",
+       "proven"
+      ],
+      [
+       "a long project near a page end",
+       "the PDF is printed",
+       "a project, a school and the languages block are never split; no heading ends a page; no lone '·'",
+       "MP-PDF-06",
+       "proven"
+      ],
+      [
+       "the Ukrainian PDF",
+       "its text is read",
+       "the same structure in Ukrainian, Cyrillic in the embedded fonts",
+       "MP-PDF-08",
+       "proven"
+      ],
+      [
+       "private/contact.json with a phone",
+       "npm run pdf:private runs locally",
+       "both PDFs with the phone in private/out/ only; refused in CI and outside private/",
+       "MP-PDF-05",
+       "proven (made-up phone; the owner's run waits for his file)"
+      ],
+      [
+       "the CV page, either language, phone and desktop",
+       "↓ cv.pdf is pressed",
+       "that language's PDF downloads",
+       "MP-CV-02",
+       "proven"
+      ],
+      [
+       "the built PDFs",
+       "check:content runs",
+       "their text, links and bookmarks are scanned with the stop list; any PDF in git fails",
+       "MP-PDF-02",
+       "proven"
+      ],
+      [
+       "CI",
+       "the Checks job runs",
+       "Chromium installed before the build; the PDFs ship in the tested artifact",
+       "MP-PDF-04",
+       "proven locally; first CI run on Linux in progress"
+      ],
+      [
+       "the repository",
+       "all checks run",
+       "pass with no warnings, Chromium and WebKit",
+       "—",
+       "proven"
+      ]
+     ],
+     "review": "Code: 1 likely blocking (the arrow fell back to a system font), 3 major (private copy could be written anywhere, committed PDFs unscanned, private layout unchecked) — fixed. Design: projects split across pages, type off the original CV — fixed, the original CV wins. Re-checks: 1 blocking (trailing slash would fail every deploying CI run) and polish (name weight, justification, rules, bullets) — fixed; each new test fails without its fix."
     }
    ]
   },
