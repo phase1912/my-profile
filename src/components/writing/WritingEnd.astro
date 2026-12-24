@@ -1,0 +1,41 @@
+---
+/**
+ * The line at the end of a writing page, above the shared footer, in `BackLine`'s drawing: a
+ * rule 56 px under the last block, then (optionally) `← home` at the left and `rss` at the
+ * right, as B-writing's short footer row has them (MP-WRITING-01, MP-POST-08). Both are muted
+ * mono, underlined, 44 x 44 px targets.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import { rssPath } from '../../lib/post-list';
+
+interface Props {
+  locale: Locale;
+  /** The back link (`← home`); the post page has its own `← all posts` in the article. */
+  back?: { href: string; text: string; testId: string } | undefined;
+  /** Whether the language has a feed: `rss` is drawn only then. */
+  rss: boolean;
+}
+
+const { locale, back, rss } = Astro.props;
+const t = wordsFor(locale).writing;
+const link = 'hit-area text-muted underline hover:text-accent';
+---
+
+<p
+  class="mt-14 mb-0 flex flex-wrap items-center justify-between gap-x-8 border-t border-line pt-6 pb-6 font-mono text-caption leading-normal text-muted"
+  data-testid="writing-end"
+>
+  {back ? (
+    <a href={back.href} class={link} data-testid={back.testId}>
+      <span aria-hidden="true">← </span>
+      {back.text}
+    </a>
+  ) : (
+    <span></span>
+  )}
+  {rss && (
+    <a href={rssPath(locale)} class={link} aria-label={t.rssLabel} data-testid="rss">
+      {t.rss}
+    </a>
+  )}
+</p>

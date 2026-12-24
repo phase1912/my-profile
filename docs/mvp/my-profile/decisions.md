@@ -214,3 +214,16 @@ Decided by me for f10 (2026-12-24), to revisit:
   page's; light-theme values of the new `well`, `chip-on` and `lilac` tokens are mine.
 - The intro keeps the board's "Found a bug? Tell me — it will show up here once I pick it up." with no button: the
   footer e-mail is the way to tell (report a bug stays later).
+- The writing index was drawn on the canvas (2026-12-24, version `1798132783-d895`, board `B-writing`) from the
+  B-projects frame, B-home's writing rows and B-post's meta line; its dates, read times and tags are sample values on
+  the board only — the site shows only real posts.
+
+Decided by me for f11 (2026-12-24), to revisit:
+- Writing exists only with a built post: no `/writing/`, post pages, `rss.xml`, `writing/` item or home section
+  before the owner's first post; test posts live under `tests/` and a deploy build refuses them.
+- Code in posts is highlighted quietly: keywords and types as `B-post` draws them, strings in the accent, comments
+  muted; posts may hold plain HTML but never `<script>` or `<iframe>`.
+- The home's writing rows show the post's date (the board's "soon" was for posts not yet written) and end with
+  `all posts →`, like `ls projects/ →`; on a phone "on this page" sits before the body.
+- A post in one language is listed in the other with «лише англійською» / "only in Ukrainian"; each language's RSS
+  holds its own posts only.

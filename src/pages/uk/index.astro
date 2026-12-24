@@ -2,8 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import Home from '../../components/home/Home.astro';
 import { getFeed } from '../../lib/feed';
+import { getPosts } from '../../lib/posts';
 ---
 
 <Base locale="uk" twin="/">
-  <Home locale="uk" feed={getFeed()} />
+  <Home locale="uk" feed={getFeed()} posts={await getPosts()} />
 </Base>

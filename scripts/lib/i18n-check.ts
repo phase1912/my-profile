@@ -139,6 +139,13 @@ export function compareTrees(
   return gaps;
 }
 
+/**
+ * Content that may exist in one language only: a post (MP-POST-10) is listed in both languages
+ * and opens in its own, so a post file without a twin is no gap. Each file is still checked
+ * for being empty.
+ */
+export const ONE_LANGUAGE_ENTRIES: readonly string[] = ['src/content/posts/'];
+
 /** A content file and the entry it belongs to once its language marker is taken out. */
 export interface ContentFile {
   path: string;
@@ -176,12 +183,14 @@ export interface ContentReport {
  * Checks every entry under the content folder (MP-SHELL-16): each exists in every language
  * and none is empty; JSON entries are compared key by key and item by item with the English
  * one, and the fields `sameFields` names for the entry (the CV's ids, dates, names) must be
- * equal. `read` returns a file's text (tests pass fixtures through the same reader).
+ * equal. Entries under a `oneLanguage` prefix (the posts) need no twin. `read` returns a
+ * file's text (tests pass fixtures through the same reader).
  */
 export function checkContent(
   files: string[],
   read: (path: string) => string,
   sameFields: Readonly<Record<string, ReadonlySet<string>>> = SAME_FIELDS,
+  oneLanguage: readonly string[] = ONE_LANGUAGE_ENTRIES,
 ): ContentReport {
   const classified = files.map(classify);
   const gaps: Gap[] = [];
@@ -196,6 +205,7 @@ export function checkContent(
     for (const language of LANGUAGES) {
       const path = versions.get(language);
       if (path === undefined) {
+        if (oneLanguage.some((prefix) => entry.startsWith(prefix))) continue;
         gaps.push({
           file: entry.replace('*', language),
           key: '(the whole entry)',

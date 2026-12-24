@@ -6,11 +6,13 @@
  * accent-coloured with `aria-current="page"`), `en | укр` and the bordered theme button.
  * Only `ready` sections are linked, so the nav never leads nowhere. Desktop links keep the
  * drawn spacing; an invisible hit area gives each a 44 x 44 px target. Language links carry
- * the marker that stores the choice; a page without a twin links the other language's home.
+ * the marker that stores the choice; a page without a twin links the other language's home
+ * (a one-language post: its writing index).
  */
 import { homeOf, locales, pathIn, wordsFor, type Locale } from '../i18n';
 import { isCurrentSection, navSections, readySections } from '../config/nav';
 import { getFeed } from '../lib/feed';
+import { hasPosts } from '../lib/posts';
 import { markedHref } from '../scripts/storage';
 import PhoneMenu from './PhoneMenu.astro';
 
@@ -19,14 +21,19 @@ interface Props {
   /** This page's address; null on a page with none (the 404), whose links go to each home. */
   self: string | null;
   twin: string | null;
+  /**
+   * Where the other-language link leads when the page has no twin: a one-language post leads
+   * to the other language's writing index (MP-POST-10), any other page to its home.
+   */
+  switchTo?: string | null;
 }
 
-const { locale, self, twin } = Astro.props;
+const { locale, self, twin, switchTo = null } = Astro.props;
 const t = wordsFor(locale);
-const sections = readySections(navSections, getFeed() !== null);
+const sections = readySections(navSections, getFeed() !== null, await hasPosts());
 const other: Locale = locale === 'en' ? 'uk' : 'en';
 const hrefFor = (code: Locale): string =>
-  markedHref((code === locale ? self : twin) ?? homeOf(code), code);
+  markedHref((code === locale ? self : (twin ?? switchTo)) ?? homeOf(code), code);
 const isCurrent = (code: Locale): boolean => code === locale && self !== null;
 const control = 'inline-flex min-h-11 items-center leading-normal no-underline';
 ---

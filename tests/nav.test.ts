@@ -21,6 +21,24 @@ describe('nav', () => {
     expect(readySections().map((section) => section.id)).not.toContain('now');
   });
 
+  it('MP-SHELL-05 shows writing/ exactly when the build has a post, between now/ and cv/', () => {
+    expect(readySections(navSections, true, true).map((section) => section.id)).toEqual([
+      'projects',
+      'now',
+      'writing',
+      'cv',
+    ]);
+    expect(readySections(navSections, false, true).map((section) => section.id)).toEqual([
+      'projects',
+      'writing',
+      'cv',
+    ]);
+    expect(readySections(navSections, true, false).map((section) => section.id)).not.toContain(
+      'writing',
+    );
+    expect(readySections().map((section) => section.id)).not.toContain('writing');
+  });
+
   it('shows only ready sections, in order', () => {
     const sections = navSections.map((section) => ({
       ...section,

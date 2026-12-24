@@ -147,7 +147,9 @@ export const uk: Dictionary = {
     sections: {
       projects: 'Проєкти',
       activity: 'Активність і плани',
+      writing: 'Дописи',
     },
+    allPosts: 'усі дописи →',
     activity: {
       prompt: (since: string): string => `git log --since ${since}`,
       weekdays: WEEKDAYS,
@@ -279,6 +281,39 @@ export const uk: Dictionary = {
     caption:
       'Задачі беруться з мого трекера: тут з’являються лише ті, які я позначив як публічні, а сторінка перебудовується разом із сайтом.',
     updated: (date: string): string => `оновлено ${date}`,
+  },
+  writing: {
+    title: 'Дописи — Богдан Ражик',
+    description:
+      'Нотатки Богдана Ражика про створення своїх застосунків: архітектура, стек і що він дізнався, випускаючи їх.',
+    prompt: 'ls writing/',
+    heading: 'writing',
+    intro:
+      'Нотатки про створення моїх застосунків: архітектура, стек і що я дізнався, випускаючи їх.',
+    listLabel: 'Дописи',
+    readTime: (minutes: number): string => `${minutes} хв читання`,
+    only: { en: 'лише англійською', uk: 'лише українською' },
+    draft: 'чернетка',
+    rss: 'rss',
+    rssLabel: 'RSS-стрічка дописів',
+    home: 'на головну',
+    feedTitle: 'Дописи — Богдан Ражик',
+    post: {
+      title: (title: string): string => `${title} — Богдан Ражик`,
+      breadcrumbLabel: 'Навігаційний ланцюжок',
+      breadcrumbRoot: '~/writing',
+      authorRole: 'full-stack розробник',
+      contentsLabel: 'На цій сторінці',
+      contents: 'на цій сторінці',
+      share: 'поділитися',
+      linkedin: 'linkedin',
+      linkedinLabel: 'Поділитися в LinkedIn (відкриється в новій вкладці)',
+      copy: 'копіювати посилання',
+      copied: 'скопійовано',
+      copyFailed: 'не вдалося скопіювати',
+      back: 'усі дописи',
+      next: 'наступний допис',
+    },
   },
   notFound: {
     title: 'Сторінку не знайдено — Богдан Ражик',

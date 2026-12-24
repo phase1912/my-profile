@@ -139,7 +139,10 @@ export const en = {
     sections: {
       projects: 'Projects',
       activity: 'Activity & now',
+      writing: 'Writing',
     },
+    /** The writing section's link to the index (MP-HOME-15), drawn only when there are posts. */
+    allPosts: 'all posts →',
     activity: {
       prompt: (since: string): string => `git log --since ${since}`,
       /** The heatmap's row and column names: Mon, Wed and Fri are shown, as drawn. */
@@ -301,6 +304,48 @@ export const en = {
     caption:
       'Tasks come from my tracker: only the ones I mark as public appear here, and the page rebuilds with the site.',
     updated: (date: string): string => `updated ${date}`,
+  },
+  /**
+   * Writing (MP-WRITING-01, MP-POST-01..10): the index and the post pages. `prompt`, `heading`
+   * and `breadcrumbRoot` are paths and commands, the same in both languages; a post's own
+   * words are in its file.
+   */
+  writing: {
+    title: 'Writing — Bohdan Razhyk',
+    description:
+      'Notes by Bohdan Razhyk on building his apps: architecture, the stack and what he learned shipping them.',
+    prompt: 'ls writing/',
+    heading: 'writing',
+    intro: 'Notes on building my apps: architecture, the stack and what I learned shipping them.',
+    listLabel: 'Posts',
+    /** The read time as the list and the post's meta line say it. */
+    readTime: (minutes: number): string => `${minutes} min read`,
+    /** The note on a post that exists in one language only (MP-POST-10). */
+    only: { en: 'only in English', uk: 'only in Ukrainian' },
+    /** Where a post's day would be in `npm run dev`, for a draft (MP-POST-02). */
+    draft: 'draft',
+    rss: 'rss',
+    rssLabel: 'RSS feed of the posts',
+    /** The index's own line above the footer: `← home`. */
+    home: 'home',
+    /** The feed's own title, and the post pages' words. */
+    feedTitle: 'Writing — Bohdan Razhyk',
+    post: {
+      title: (title: string): string => `${title} — Bohdan Razhyk`,
+      breadcrumbLabel: 'Breadcrumb',
+      breadcrumbRoot: '~/writing',
+      authorRole: 'full-stack developer',
+      contentsLabel: 'On this page',
+      contents: 'on this page',
+      share: 'share',
+      linkedin: 'linkedin',
+      linkedinLabel: 'Share on LinkedIn (opens in a new tab)',
+      copy: 'copy link',
+      copied: 'copied',
+      copyFailed: "couldn't copy",
+      back: 'all posts',
+      next: 'next post',
+    },
   },
   notFound: {
     title: 'Page not found — Bohdan Razhyk',

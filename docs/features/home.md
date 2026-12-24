@@ -18,9 +18,9 @@ none was pulled. `Home` draws, in order, each a component in `src/components/hom
 3. `HomeActivity` — `02 Activity & now`, only with a feed; inside it `HomeHeatmap` and
    `HomeTasks`.
 
-The writing section (MP-HOME-15, -16) is not drawn while there are no posts, and the header's
-`writing/` stays hidden (`ready: false` in `src/config/nav.ts`); both arrive with the first post
-(f11).
+4. `HomeWriting` — `Writing` (MP-HOME-15), only with a post (below).
+
+With no post (MP-HOME-16) the section is not drawn and the header's `writing/` is hidden.
 
 ## The hero (MP-HOME-01..07)
 
@@ -118,6 +118,15 @@ or tasks, never zeros or sample data — and the page ends with the projects.
   of the `$ issues --open` prompt, a 44 px target in the page's language (`/now/` or `/uk/now/`,
   `docs/features/tasks.md`): the card exists only with a feed and so does the board, so the link
   never leads to the 404 page.
+
+## Writing (f11, MP-HOME-15, -16)
+
+`HomeWriting` shows the latest three posts of the page's language (`rowsFor(posts, locale)`,
+`src/lib/post-list.ts`; the pages pass `await getPosts()`), as B-home draws the rows: the title at
+the left (20 px, 500), the day at the right, hairlines between. A post that exists only in the
+other language is listed too, with its note (`only in English` / «лише англійською») under the
+title, and opens in its own language. `all posts →` leads to the index. The number is `03` after the
+activity section and `02` when there is no feed. Details: `writing.md`.
 
 ## Words
 

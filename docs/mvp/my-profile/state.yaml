@@ -42,7 +42,7 @@ epics:
     status: building
     features:
       - { id: f10-tasks, title: "Tasks and bugs board with filters", status: done }
-      - { id: f11-writing, title: "Post template, writing index, RSS (hidden until the first post)", status: todo }
+      - { id: f11-writing, title: "Post template, writing index, RSS (hidden until the first post)", status: done }
 later:
   - { what: "Status page (MP-STATUS)", why: "no monitoring yet", decided: "owner 2026-12-23" }
   - { what: "Report a bug (MP-TASKS-02)", why: "needs a back end", decided: "owner 2026-12-23" }

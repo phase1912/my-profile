@@ -15,8 +15,14 @@ export const HOME_SITES_DIR = 'HOME_SITES_DIR';
 /** The fixture: the board's own day counts and made-up tasks (test data, never deployed). */
 export const HOME_FIXTURE = 'tests/fixtures/feed-home.json';
 
-/** The builds, by name: the fixture, none, 40 and 60 weeks. */
-export const SITES = ['feed', 'none', 'weeks40', 'weeks60'] as const;
+/** The test posts (f11): made-up, in both languages, never deployed; the real folder is empty. */
+export const POSTS_FIXTURE = 'tests/fixtures/posts';
+
+/**
+ * The builds, by name: the fixture, none, 40 and 60 weeks, and `posts` — the fixture feed plus
+ * the test posts (`POSTS_FIXTURE`), the one build that has a writing section.
+ */
+export const SITES = ['feed', 'none', 'weeks40', 'weeks60', 'posts'] as const;
 export type SiteName = (typeof SITES)[number];
 
 /** The folder of one build of this run; fails outside a run that set the folder up. */
@@ -54,10 +60,14 @@ export function longFeed(weeks: number, base: Feed = homeFixture()): Feed {
 /**
  * Builds the site into `outDir` with `FEED_FILE` = `feed`, printing no PDF (no Chromium needed;
  * the print templates stay in the copy, which only these tests open), as a local build (no
- * `SITE_URL`). A build that hangs is stopped after four minutes.
+ * `SITE_URL`), with `POSTS_DIR` = `posts` when given. A build that hangs is stopped after four
+ * minutes.
  */
-function buildSite(outDir: string, feed: string): void {
+function buildSite(outDir: string, feed: string, posts?: string): void {
   const env: NodeJS.ProcessEnv = { ...process.env, FEED_FILE: feed, CV_PDF_TEMPLATES_ONLY: 'true' };
+  // Every build but `posts` has none: a `POSTS_DIR` left in the shell must not leak into them.
+  delete env['POSTS_DIR'];
+  if (posts) env['POSTS_DIR'] = posts;
   delete env['SITE_URL'];
   delete env['DEPLOY'];
   // A plain log, so a failure reads cleanly.
@@ -81,8 +91,11 @@ export function buildHomeSites(root: string): void {
     none: join(root, 'no-such-feed.json'),
     weeks40: join(root, 'feed-40.json'),
     weeks60: join(root, 'feed-60.json'),
+    posts: resolve(HOME_FIXTURE),
   };
   writeFileSync(feeds.weeks40, JSON.stringify(longFeed(40)));
   writeFileSync(feeds.weeks60, JSON.stringify(longFeed(60)));
-  for (const name of SITES) buildSite(join(root, name), feeds[name]);
+  for (const name of SITES) {
+    buildSite(join(root, name), feeds[name], name === 'posts' ? POSTS_FIXTURE : undefined);
+  }
 }

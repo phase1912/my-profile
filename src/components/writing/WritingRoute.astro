@@ -1,0 +1,48 @@
+---
+/**
+ * One address of the writing section in one language (MP-WRITING-01, MP-POST-01..10): the index
+ * when `slug` is absent, else the post. The pages `writing/[...slug].astro` and its `uk/` twin
+ * only name the language and list their paths (`writingPaths`), so the two are one code path.
+ * A post in both languages has its twin; one in a single language has none — no hreflang, no
+ * stored-language redirect — and its language switch leads to the other language's index.
+ */
+import Base from '../../layouts/Base.astro';
+import { wordsFor, type Locale } from '../../i18n';
+import { getPosts, twinPath, writingPath } from '../../lib/posts';
+import PostPage from './PostPage.astro';
+import WritingIndex from './WritingIndex.astro';
+
+interface Props {
+  locale: Locale;
+  slug: string | undefined;
+}
+
+const { locale, slug } = Astro.props;
+const other: Locale = locale === 'en' ? 'uk' : 'en';
+const t = wordsFor(locale);
+const posts = await getPosts();
+const post =
+  slug === undefined ? undefined : posts.find((p) => p.locale === locale && p.slug === slug);
+if (slug !== undefined && !post) throw new Error(`no ${locale} post ${slug}`);
+---
+
+{post ? (
+  <Base
+    locale={locale}
+    twin={twinPath(posts, post)}
+    switchTo={writingPath(other)}
+    title={t.writing.post.title(post.title)}
+    description={post.lead}
+  >
+    <PostPage locale={locale} post={post} posts={posts} />
+  </Base>
+) : (
+  <Base
+    locale={locale}
+    twin={writingPath(other)}
+    title={t.writing.title}
+    description={t.writing.description}
+  >
+    <WritingIndex locale={locale} posts={posts} />
+  </Base>
+)}

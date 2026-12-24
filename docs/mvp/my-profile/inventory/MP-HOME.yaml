@@ -151,7 +151,8 @@ items:
     data: missing
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/writing-more.spec.ts
     note: "no posts at launch: the section is hidden while there are none"
   - id: MP-HOME-16
     kind: state

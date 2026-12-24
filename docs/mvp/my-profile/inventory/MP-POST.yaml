@@ -2,6 +2,7 @@ id: MP-POST
 board: "B-post"
 route: "/writing/<slug>"
 epic: now-writing
+review: {at: 2026-12-24, differences: 0}   # design 2 (quiet highlighting, underlined end links) and code 1 major (flaky test) fixed; narrow re-check
 items:
   - id: MP-POST-01
     kind: control
@@ -10,7 +11,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/writing.spec.ts
     note: ""
   - id: MP-POST-02
     kind: text
@@ -19,7 +21,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/writing.spec.ts
     note: ""
   - id: MP-POST-03
     kind: block
@@ -28,7 +31,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/writing.spec.ts
     note: ""
   - id: MP-POST-04
     kind: block
@@ -37,7 +41,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/writing.spec.ts
     note: ""
   - id: MP-POST-05
     kind: control
@@ -46,7 +51,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/writing-post.spec.ts
     note: ""
   - id: MP-POST-06
     kind: block
@@ -55,7 +61,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/writing-post.spec.ts
     note: ""
   - id: MP-POST-07
     kind: control
@@ -64,7 +71,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/writing-post.spec.ts
     note: ""
   - id: MP-POST-08
     kind: control
@@ -73,7 +81,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/writing-more.spec.ts
     note: ""
   - id: MP-POST-09
     kind: rule
@@ -82,16 +91,18 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: tests/posts-build.test.ts
     note: ""
   - id: MP-POST-10
     kind: state
     what: "A post in one language only"
     does: "what the other language shows"
-    data: missing
+    data: have
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/writing-more.spec.ts
     note: "listed in both languages, opens in its own language with a note such as 'only in English'"
   - id: MP-POST-11
     kind: text

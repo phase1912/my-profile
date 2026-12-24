@@ -21,7 +21,7 @@ then nothing about writing is shown.
 | # | Feature | Source ids | Plan | Status |
 |---|---|---|---|---|
 | 10 | Tasks and bugs board with filters | MP-TASKS-01, 03..11; MP-SHELL `now/`; MP-HOME-14 (`all tasks →`) | `plans/f10-tasks.md` | done |
-| 11 | Post template, writing index, RSS (hidden until the first post; the index drawn on the canvas first) | MP-POST-01..10, MP-WRITING-01, MP-SHELL `writing/`, MP-HOME-15/16 | `plans/f11-writing.md` | todo |
+| 11 | Post template, writing index, RSS (hidden until the first post; the index drawn on the canvas first) | MP-POST-01..10, MP-WRITING-01, MP-SHELL `writing/`, MP-HOME-15/16 | `plans/f11-writing.md` | done |
 
 Order: the board first (its data exists and it fills the last nav gap the feed can fill); writing second, since
 nothing of it is visible before the owner's first post.

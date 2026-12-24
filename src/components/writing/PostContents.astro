@@ -1,0 +1,43 @@
+---
+/**
+ * The `on this page` card (MP-POST-06), as B-post draws it: a link to each `h2`. The links work
+ * without JavaScript; the contents script marks the current one with `aria-current`. It sits in
+ * the DOM right after the author row and before the body, so a phone's reading, keyboard and
+ * screen-reader order is the visual one; from 960 px the page grid moves it into the side column.
+ * Every link is a 44 px target (the board's 40 px, raised to the site's rule). Nothing is drawn
+ * for a post with no `h2`.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+  headings: { slug: string; text: string }[];
+}
+
+const { locale, headings } = Astro.props;
+const w = wordsFor(locale).writing.post;
+---
+
+{headings.length > 0 && (
+  <nav
+    aria-label={w.contentsLabel}
+    class="mt-6 rounded-xl border border-line bg-surface p-5 min-[960px]:col-start-2 min-[960px]:row-start-1 min-[960px]:mt-0 min-[960px]:mb-5 min-[960px]:self-start"
+    data-contents
+    data-testid="post-contents"
+  >
+    <p class="m-0 mb-2.5 font-mono text-xs leading-normal text-muted">{w.contents}</p>
+    <ul class="m-0 list-none p-0 text-small">
+      {headings.map((heading) => (
+        <li>
+          <a
+            href={`#${heading.slug}`}
+            class="flex min-h-11 items-center no-underline aria-[current=true]:text-accent"
+            data-contents-link
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

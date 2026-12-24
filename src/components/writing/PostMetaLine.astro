@@ -1,0 +1,54 @@
+---
+/**
+ * A post's mono meta line, as B-writing and B-post draw it: `2026-12-22 · .net · architecture`
+ * (the tags in the accent), with the read time after the day on the post page (`readTime`) and,
+ * for a post that exists in one language only, its note (MP-POST-10). Under `npm run dev` a draft
+ * shows `draft` where the day would be (MP-POST-02).
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import { dayOf, type PostMeta } from '../../lib/post-list';
+
+interface Props {
+  locale: Locale;
+  post: PostMeta & { entry?: { data: { draft: boolean } } };
+  /** Show the read time in the line (the post page); the index puts it at the row's end. */
+  readTime?: boolean;
+  /** The only language the post exists in, when that is not the page's own. */
+  only?: Locale | null;
+  class?: string;
+}
+
+const { locale, post, readTime = false, only = null, class: extra } = Astro.props;
+const t = wordsFor(locale).writing;
+const day = post.entry?.data.draft ? t.draft : dayOf(post);
+const parts = [
+  { text: day, tag: false },
+  ...(readTime ? [{ text: t.readTime(post.minutes), tag: false }] : []),
+  ...post.tags.map((tag) => ({ text: tag, tag: true })),
+];
+---
+
+<p
+  class:list={['m-0 font-mono text-caption leading-normal text-muted', extra]}
+  data-testid="post-meta"
+>
+  {parts.map((part, index) => (
+    <>
+      {index > 0 && ' · '}
+      <span
+        class:list={{ 'text-accent': part.tag }}
+        data-testid={part.tag ? 'post-tag' : undefined}
+      >
+        {part.text}
+      </span>
+    </>
+  ))}
+  {only && (
+    <>
+      {' · '}
+      <span class="text-progress" data-testid="post-only">
+        {t.only[only]}
+      </span>
+    </>
+  )}
+</p>

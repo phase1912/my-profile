@@ -51,7 +51,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/writing.spec.ts
     note: "index page MP-WRITING; the nav item is hidden while there are no posts"
   - id: MP-SHELL-06
     kind: control

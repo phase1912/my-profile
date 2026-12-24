@@ -7,24 +7,30 @@
  * -16) is not drawn while there are no posts; it arrives with the first one (f11).
  */
 import type { Locale } from '../../i18n';
+import { rowsFor, type PostMeta } from '../../lib/post-list';
 import { getCv, yearsOfExperience } from '../../lib/cv';
 import type { Feed } from '../../lib/feed';
 import { getProjects } from '../../lib/projects';
 import HomeActivity from './HomeActivity.astro';
 import HomeHero from './HomeHero.astro';
 import HomeProjects from './HomeProjects.astro';
+import HomeWriting from './HomeWriting.astro';
 
 interface Props {
   locale: Locale;
   feed: Feed | null;
+  /** The built posts of both languages (none while the site has no post, MP-HOME-16). */
+  posts?: PostMeta[];
   /** The build date: decides the years of experience. */
   today?: Date;
 }
 
-const { locale, feed, today = new Date() } = Astro.props;
+const { locale, feed, posts = [], today = new Date() } = Astro.props;
+const latest = rowsFor(posts, locale).slice(0, 3);
 const years = yearsOfExperience(getCv(locale, today), today);
 ---
 
 <HomeHero locale={locale} years={years} />
 <HomeProjects locale={locale} projects={getProjects(locale)} />
 {feed && <HomeActivity locale={locale} feed={feed} />}
+{latest.length > 0 && <HomeWriting locale={locale} rows={latest} number={feed ? '03' : '02'} />}

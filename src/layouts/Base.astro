@@ -5,13 +5,14 @@
  * hreflang alternates, the header and the footer (its app columns read from the project files,
  * like the legal page). A page names its language and its twin in the other language
  * (`twin: null` when it has none); only an English page with a twin is ever redirected to
- * Ukrainian by a stored choice.
+ * Ukrainian by a stored choice. With a post built, the head also names the language's RSS feed.
  */
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { alternatesFor, canonicalFor, wordsFor, type Locale } from '../i18n';
 import { footerApps } from '../lib/legal';
+import { hasOwnPosts, rssPath } from '../lib/posts';
 import { getProjects } from '../lib/projects';
 import { criticalStyle, headBootScript } from '../scripts/head';
 
@@ -28,15 +29,23 @@ interface Props {
   description?: string;
   /** True for pages search engines should not list (the 404 pages). */
   noindex?: boolean;
+  /**
+   * Where the header's other-language link leads when `twin` is null: a post that exists in
+   * one language only leads to the other language's writing index (MP-POST-10). No hreflang.
+   */
+  switchTo?: string | null;
 }
 
-const { locale, twin, noindex = false } = Astro.props;
+const { locale, twin, noindex = false, switchTo = null } = Astro.props;
 const self = Astro.props.self === undefined ? Astro.url.pathname : Astro.props.self;
 const t = wordsFor(locale);
 const title = Astro.props.title ?? t.meta.title;
 const description = Astro.props.description ?? t.meta.description;
 const alternates = self === null ? [] : alternatesFor(locale, self, twin, Astro.site);
 const canonical = self === null || noindex ? null : canonicalFor(self, Astro.site);
+// With a post of its own language, every page names that language's feed for feed discovery
+// (MP-POST-08); a language with none has no feed.
+const feed = (await hasOwnPosts(locale)) ? canonicalFor(rssPath(locale), Astro.site) : null;
 ---
 
 <!doctype html>
@@ -56,13 +65,16 @@ const canonical = self === null || noindex ? null : canonicalFor(self, Astro.sit
     {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {feed && (
+      <link rel="alternate" type="application/rss+xml" title={t.writing.feedTitle} href={feed} />
+    )}
     {alternates.map((alt) => (
       <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
     ))}
   </head>
   <body class="min-h-screen bg-ground font-sans text-text">
     <div class="mx-auto box-content max-w-page px-gutter">
-      <Header locale={locale} self={self} twin={twin} />
+      <Header locale={locale} self={self} twin={twin} switchTo={switchTo} />
       <main>
         <slot />
       </main>
