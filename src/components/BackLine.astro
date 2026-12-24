@@ -1,0 +1,26 @@
+---
+/**
+ * A page's own line at the end of its content, above the shared footer (owner's card 5):
+ * `← all projects`, `← home`. As the boards' short footer draws it: a 1 px rule 56 px under
+ * the last block, the link 24 px under the rule, muted mono and underlined; the full footer
+ * follows. The arrow is decoration, and an invisible hit area makes the link a 44 x 44 px
+ * target.
+ */
+interface Props {
+  href: string;
+  text: string;
+  testId: string;
+}
+
+const { href, text, testId } = Astro.props;
+---
+
+<p
+  class="mt-14 mb-0 border-t border-line pt-6 pb-6 font-mono text-caption leading-normal text-muted"
+  data-testid={`${testId}-line`}
+>
+  <a href={href} class="hit-area text-muted underline hover:text-accent" data-testid={testId}>
+    <span aria-hidden="true">← </span>
+    {text}
+  </a>
+</p>

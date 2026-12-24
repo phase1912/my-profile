@@ -1,0 +1,64 @@
+---
+/**
+ * The top of a project page (MP-PROJECT-02), as B-project draws it: the status, the name, the
+ * line under it and, at the right, the stores — a listed store is an accent button that opens
+ * its page in a new tab (`google play ↗`), one not listed yet a dashed label (`app store —
+ * soon`), never a link. A project with no store (Accounts) shows none. On a phone the stores
+ * wrap under the text.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { Project } from '../../lib/projects';
+import { typeset } from '../../lib/typeset';
+import ProjectStatus from './ProjectStatus.astro';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+
+const { locale, project } = Astro.props;
+const t = wordsFor(locale);
+---
+
+<section
+  class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pt-7 pb-9"
+  data-testid="project-hero"
+>
+  <div class="min-w-0 flex-hero">
+    <ProjectStatus tone={project.tone} text={project.status.long} testId="project-status" />
+    <h1 class="mt-3.5 mb-0 text-project font-semibold">{typeset(project.name)}</h1>
+    <p
+      class="mt-3.5 mb-0 max-w-tagline text-tagline leading-compact text-text-soft"
+      data-testid="project-tagline"
+    >
+      {typeset(project.tagline)}
+    </p>
+  </div>
+  {project.stores.length > 0 && (
+    <div class="flex flex-wrap gap-2.5 font-mono text-sm leading-normal">
+      {project.stores.map((store) =>
+        store.url ? (
+          <a
+            href={store.url}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-12 items-center rounded-lg bg-accent px-5 font-bold text-on-accent no-underline [&:hover]:text-on-accent"
+            data-testid={`store-${store.id}`}
+          >
+            <span>
+              {t.project.stores[store.id]} <span aria-hidden="true">↗</span>
+              <span class="sr-only">{t.footer.newTab}</span>
+            </span>
+          </a>
+        ) : (
+          <span
+            class="box-content inline-flex min-h-12 items-center rounded-lg border border-dashed border-line-strong px-4.5 text-muted"
+            data-testid={`store-${store.id}`}
+          >
+            {typeset(t.project.soon(t.project.stores[store.id]))}
+          </span>
+        ),
+      )}
+    </div>
+  )}
+</section>

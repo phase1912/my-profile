@@ -11,8 +11,8 @@ epics:
     screens: [MP-SHELL, MP-CV, MP-PDF]
     branch: feature/my-profile-foundation-cv
     issue: 1
-    pr: https://github.com/phase1912/my-profile/pull/2   # draft
-    status: verifying   # scenarios green; f2 criteria 7-10 wait for the owner's secrets
+    pr: https://github.com/phase1912/my-profile/pull/2   # merged 2026-12-24 (cb29db2)
+    status: done   # f2 criteria 7-10 (live deploy) still wait for the owner's Cloudflare secrets
     features:
       - { id: f1-site-shell, title: "Site shell: layout, themes, two languages", status: done }
       - { id: f2-ci-deploy, title: "CI and deploy to Cloudflare Pages, e-mail, analytics", status: "blocked: criteria 7-10 wait for the owner's Cloudflare setup" }
@@ -23,15 +23,15 @@ epics:
     name: home-projects-legal
     title: Home, projects and legal
     screens: [MP-HOME, MP-PROJECT, MP-PROJECTS, MP-LEGAL]
-    branch: feature/my-profile-home-projects-legal   # cut from epic 1's branch; PR based on it until #2 merges
+    branch: feature/my-profile-home-projects-legal   # PR on main since epic 1 merged
     issue: 3
     pr: https://github.com/phase1912/my-profile/pull/4   # draft
     status: building
     features:
       - { id: f6-data-feed, title: "Nightly data feed from the monorepo (counts, commit grid, public tasks)", status: done }   # monorepo PR phase1912/budget-planner#2151 merges on the owner's word
-      - { id: f7-project-pages, title: "Project pages and the projects index", status: todo }
-      - { id: f8-home, title: "Home: hero, projects with screenshots, activity, open tasks", status: todo }
-      - { id: f9-legal, title: "Legal and support", status: todo }
+      - { id: f7-project-pages, title: "Project pages and the projects index", status: done }
+      - { id: f8-home, title: "Home: hero, projects with screenshots, activity, open tasks", status: planned }
+      - { id: f9-legal, title: "Legal and support", status: planned }
   - n: 3
     name: now-writing
     title: Tasks and writing

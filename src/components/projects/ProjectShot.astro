@@ -1,0 +1,57 @@
+---
+/**
+ * One phone screenshot through Astro's image pipeline (AVIF, WebP for older browsers), sized
+ * for its slot, in the picture's own phone shape — 9 : 16 for Budget Planner's Google Play
+ * images, 9 : 19.5 for the App Store images and Life Planner's screens — so it fills its slot
+ * with no empty band (`phoneShape`). `card`: B-projects' frame, a hairline outside the picture
+ * (the board's content-box image) and 24 px corners; `page`: B-project's frame, 18 px corners,
+ * at least 180 px wide from 768 px and free to shrink on a phone. Lazy unless `eager`.
+ */
+import { Picture } from 'astro:assets';
+import { phoneShape, pictureOf, type ProjectShot } from '../../lib/projects';
+
+interface Props {
+  shot: ProjectShot;
+  frame: 'card' | 'page';
+  eager?: boolean;
+  /** The page's most important picture: fetched first. */
+  priority?: boolean;
+}
+
+const { shot, frame, eager = false, priority = false } = Astro.props;
+const picture = pictureOf(shot.image);
+const ASPECT = { '9/16': 'aspect-9/16', '9/19.5': 'aspect-18/39' } as const;
+const FRAMES = {
+  card: {
+    slot: 'flex-card-shot min-w-0 overflow-hidden rounded-3xl border border-line',
+    corners: '',
+    widths: [140, 208, 280, 416],
+    sizes: '(min-width: 768px) 208px, 40vw',
+  },
+  page: {
+    slot: 'flex-shot min-w-0 md:min-w-45',
+    corners: 'rounded-shot',
+    widths: [180, 270, 346, 540, 692],
+    sizes: '(min-width: 768px) 346px, 42vw',
+  },
+} as const;
+const look = FRAMES[frame];
+const shape = phoneShape(picture);
+const imageClass = ['block w-full object-cover', shape ? ASPECT[shape] : 'h-auto', look.corners]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<Picture
+  src={picture}
+  alt={shot.alt}
+  formats={['avif']}
+  fallbackFormat="webp"
+  widths={[...look.widths]}
+  sizes={look.sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+  pictureAttributes={{ class: `block ${look.slot}` }}
+  class={imageClass}
+  data-testid={`shot-${shot.image.replace(/\.[a-z]+$/, '')}`}
+/>

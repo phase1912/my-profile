@@ -90,6 +90,50 @@ export const en = {
       degree: (studyType: string, area: string): string => `${studyType} in ${area}`,
     },
   },
+  /** The projects index (MP-PROJECTS-01); `prompt` and `heading` are paths, the same in both. */
+  projects: {
+    title: 'Projects — Bohdan Razhyk',
+    description:
+      "Bohdan Razhyk's own apps: what each one does and how it is built, from the database to the store.",
+    prompt: 'ls projects/',
+    heading: 'projects',
+    intro:
+      'My own apps, designed, built and shipped in my own time — from the database to the store.',
+    /** A card's link to its project page, before the arrow. */
+    more: "how it's built",
+    /** The same link as a screen reader names it, so three cards' links differ. */
+    moreLabel: (name: string): string => `how it's built: ${name}`,
+    /** The index's own line above the footer: `← home`. */
+    home: 'home',
+  },
+  /** A project page (MP-PROJECT-01..10); the project's own words are in its content file. */
+  project: {
+    title: (name: string): string => `${name} — Bohdan Razhyk`,
+    breadcrumbLabel: 'Breadcrumb',
+    breadcrumbRoot: '~/projects',
+    /** The page's own line above the footer: `← all projects`. */
+    back: 'all projects',
+    stores: { 'google-play': 'google play', 'app-store': 'app store' },
+    /** A store without a listing yet: `app store — soon`. */
+    soon: (store: string): string => `${store} — soon`,
+    screenshotsLabel: 'Screenshots',
+    factsPrompt: 'cat facts.yaml',
+    diagramPrompt: 'cat flow.txt',
+    sections: {
+      features: 'What it does',
+      built: "How it's built",
+      milestones: 'Milestones',
+    },
+    stackLabel: 'Stack',
+    treePrompt: (slug: string): string => `tree ${slug} -L 1`,
+    /** A project whose folders are not shown lists its parts instead of a `tree`. */
+    partsPrompt: 'cat parts.txt',
+    /** The milestone still ahead. */
+    next: 'next',
+    legalPrompt: (slug: string): string => `legal --app ${slug}`,
+    /** The legal row's list for a service with no pages of its own (Accounts). */
+    policiesLabel: "The apps' privacy policies",
+  },
   notFound: {
     title: 'Page not found — Bohdan Razhyk',
     code: '404',

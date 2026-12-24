@@ -3,6 +3,8 @@
  * boards, light from B-cv-desktop. Inlined into <head> (src/scripts/head.ts) so the first
  * paint has them; global.css maps them to Tailwind names (bg-ground, text-muted, border-line…).
  * Only tokens a component uses are defined; a feature that needs another adds it in both themes.
+ * `progress` marks a project in development: dark #F2B84B from B-projects; the light value is not
+ * drawn and is GitHub's attention colour, which keeps 4.5:1 on the light ground and cards.
  */
 :root,
 [data-theme='dark'] {
@@ -19,6 +21,7 @@
   --mp-accent: #5ee0a0;
   --mp-on-accent: #0d1117;
   --mp-tech: #79b8ff;
+  --mp-progress: #f2b84b;
 }
 
 [data-theme='light'] {
@@ -35,6 +38,7 @@
   --mp-accent: #1a7f37;
   --mp-on-accent: #ffffff;
   --mp-tech: #0969da;
+  --mp-progress: #9a6700;
 }
 
 /* Paper is always light (MP-CV-15): the light theme's values, word for word (a test compares). */
@@ -54,5 +58,6 @@
     --mp-accent: #1a7f37;
     --mp-on-accent: #ffffff;
     --mp-tech: #0969da;
+    --mp-progress: #9a6700;
   }
 }

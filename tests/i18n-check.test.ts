@@ -1,7 +1,10 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { checkContent, classify, compareTrees, describeGap } from '../scripts/lib/i18n-check';
+import { listFiles } from '../scripts/lib/files';
+import type { ProjectData } from '../src/lib/project-schema';
 import { folderWith, runScript, removeTempFolders } from './cli';
+import { EXTRA_SLUG, extraFiles, itemAt, realSlugs } from './projects-helpers';
 
 afterAll(removeTempFolders);
 
@@ -162,7 +165,7 @@ describe('criterion 2 · MP-CV-16, MP-SHELL-16 · the CV pair is compared item b
 });
 
 describe('criterion 2 · the must-be-equal fields and the command', () => {
-  it('apply to the CV only: another entry may have a different url or id', () => {
+  it('apply to the CV and the projects only: another entry may have a different url or id', () => {
     const texts: Record<string, string> = {
       'src/content/links/home.en.json': '{"id":"home","url":"https://example.com/"}',
       'src/content/links/home.uk.json': '{"id":"dim","url":"https://example.com/uk/"}',
@@ -180,5 +183,74 @@ describe('criterion 2 · the must-be-equal fields and the command', () => {
     const run = runScript('scripts/check-i18n.ts', root);
     expect(run.status).toBe(1);
     expect(run.output).toContain(`src/content/cv/uk.json: meta.lastModified ${DIFFERENT}`);
+  });
+});
+
+// Criterion 8 of docs/mvp/my-profile/plans/f7-project-pages.md (MP-PROJECT-11, MP-SHELL-16):
+// a project's two files hold the same structure, links, dates and stack.
+
+type ProjectFile = ProjectData;
+
+/** Budget Planner's pair with `change` applied, run through the content check. */
+function projectGaps(change: (en: ProjectFile, uk: ProjectFile) => void): string[] {
+  const paths = [0, 1].map((i) => `src/content/projects/${['en', 'uk'][i]}/budget-planner.json`);
+  const [en, uk] = paths.map((path) => JSON.parse(read(path)) as ProjectFile);
+  if (!en || !uk) throw new Error('fixture: Budget Planner is missing');
+  change(en, uk);
+  const texts: Record<string, string> = {
+    [paths[0] ?? '']: JSON.stringify(en),
+    [paths[1] ?? '']: JSON.stringify(uk),
+  };
+  return checkContent(Object.keys(texts), (path) => texts[path] ?? '').gaps.map(describeGap);
+}
+
+describe('criterion 8 · MP-PROJECT-11 · each project pair is compared item by item', () => {
+  const UK = 'src/content/projects/uk/budget-planner.json';
+
+  it('finds no gap in the real files, two per project', () => {
+    const files = listFiles('src/content/projects', process.cwd());
+    expect(files).toHaveLength(realSlugs().length * 2);
+    expect(checkContent(files, read)).toEqual({ gaps: [], neutral: [] });
+  });
+
+  it('names a changed order, link, picture, date, stack item and folder', () => {
+    const gaps = projectGaps((_, uk) => {
+      uk.order = 2;
+      itemAt(uk.legal.links, 0).url = 'https://example.com/privacy';
+      itemAt(uk.card.shots, 0).image = 'other.png';
+      itemAt(uk.milestones, 0).date = '2026-09';
+      uk.built.stack[0] = '.NET 9';
+      uk.card.stack[1] = 'Go';
+      itemAt(uk.built.tree, 0).path = 'mobile/';
+    });
+    expect(gaps).toEqual([
+      `${UK}: order ${DIFFERENT}`,
+      `${UK}: card.stack.1 ${DIFFERENT}`,
+      `${UK}: card.shots.0.image ${DIFFERENT}`,
+      `${UK}: built.stack.0 ${DIFFERENT}`,
+      `${UK}: built.tree.0.path ${DIFFERENT}`,
+      `${UK}: milestones.0.date ${DIFFERENT}`,
+      `${UK}: legal.links.0.url ${DIFFERENT}`,
+    ]);
+  });
+
+  it('names a store link missing in one language and a missing feature', () => {
+    const gaps = projectGaps((_, uk) => {
+      delete itemAt(uk.stores, 0).url;
+      uk.features.pop();
+    });
+    expect(gaps).toEqual([`${UK}: stores.0.url is missing`, `${UK}: features.5 is missing`]);
+  });
+
+  it('npm run check:i18n fails on a project file in English only, naming the missing file', () => {
+    const files = Object.fromEntries(
+      listFiles('src/content/projects', process.cwd()).map((path) => [path, read(path)]),
+    );
+    const root = folderWith({ ...files, ...extraFiles(['en']) });
+    const run = runScript('scripts/check-i18n.ts', root);
+    expect(run.status).toBe(1);
+    expect(run.output).toContain(
+      `src/content/projects/uk/${EXTRA_SLUG}.json: (the whole entry) is missing`,
+    );
   });
 });

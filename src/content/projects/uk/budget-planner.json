@@ -1,0 +1,199 @@
+{
+  "order": 1,
+  "name": "Budget Planner",
+  "tone": "live",
+  "status": {
+    "short": "доступний у Google Play",
+    "long": "доступний у Google Play · iOS на перевірці в App Store"
+  },
+  "summary": "Бюджет із фото чеків. Сфотографуйте чек — застосунок прочитає його, розкладе кожен рядок за категоріями й оновить сімейний бюджет. Плани, ліміти й скарбнички, а ще асистент, який відповідає на запитання про ваші гроші.",
+  "tagline": "Бюджет із фото чеків — для окремих людей і для сімей. У магазинах застосунків він називається Budget Agent.",
+  "stores": [
+    {
+      "id": "google-play",
+      "url": "https://play.google.com/store/apps/details?id=app.budgetagent"
+    },
+    {
+      "id": "app-store"
+    }
+  ],
+  "card": {
+    "stack": [".NET", "Python", "React", "MobX", "PostgreSQL", "Capacitor"],
+    "shots": [
+      {
+        "image": "budget-agent-app-store-en-01-home.jpg",
+        "alt": "Головний екран Budget Planner"
+      },
+      {
+        "image": "budget-agent-app-store-en-02-receipt.jpg",
+        "alt": "Budget Planner читає чек"
+      }
+    ]
+  },
+  "media": {
+    "kind": "screenshots",
+    "shots": [
+      {
+        "image": "budget-agent-google-play-en-01-home.jpg",
+        "alt": "Budget Planner: скільки можна безпечно витратити сьогодні"
+      },
+      {
+        "image": "budget-agent-google-play-en-02-receipt.jpg",
+        "alt": "Budget Planner: кожна позиція відсканованого чека"
+      }
+    ]
+  },
+  "facts": [
+    {
+      "id": "started",
+      "label": "початок",
+      "value": "Серпень 2026"
+    },
+    {
+      "id": "android",
+      "label": "android",
+      "value": "У Google Play з 16 листопада 2026"
+    },
+    {
+      "id": "ios",
+      "label": "ios",
+      "value": "На перевірці в App Store"
+    },
+    {
+      "id": "languages",
+      "label": "мови",
+      "value": "Англійська, українська, польська, російська"
+    },
+    {
+      "id": "price",
+      "label": "ціна",
+      "value": "Безкоштовно; підписка Plus і пакети кредитів"
+    },
+    {
+      "id": "built-by",
+      "label": "хто створив",
+      "value": "Я сам, від початку до кінця"
+    }
+  ],
+  "features": [
+    {
+      "id": "receipts",
+      "title": "Сфотографуйте чек",
+      "text": "Кожен рядок чека прочитано й розкладено за категоріями; магазин і дата підтягуються разом із ним."
+    },
+    {
+      "id": "family",
+      "title": "Бюджет для сім’ї",
+      "text": "Один спільний бюджет на всю сім’ю, а особисті витрати кожного лишаються особистими."
+    },
+    {
+      "id": "plans",
+      "title": "Плани й ліміти",
+      "text": "Місячні ліміти за категоріями, рахунки й плани; головний екран показує, скільки можна безпечно витратити сьогодні."
+    },
+    {
+      "id": "piggy-banks",
+      "title": "Скарбнички",
+      "text": "Відкладайте на цілі й бачте, як кожен місяць наближає вас до них."
+    },
+    {
+      "id": "assistant",
+      "title": "Асистент",
+      "text": "Питайте про власні витрати звичайними словами — текстом або голосом."
+    },
+    {
+      "id": "garden",
+      "title": "Сад, що росте",
+      "text": "Chekki, паросток асистента, росте, коли ви тримаєтеся бюджету й виконуєте челенджі."
+    }
+  ],
+  "built": {
+    "text": "Одна кодова база обслуговує веб і обидві мобільні платформи. Бекенд переходить із Python на .NET екран за екраном, а застосунок тим часом працює. Budget Planner ділить облікові записи, сім’ї та дизайн із Life Planner через спільні пакети в одному монорепозиторії, і кожна зміна проходить через запит на злиття із зеленими перевірками.",
+    "stack": [
+      ".NET 10",
+      "Python · FastAPI",
+      "React",
+      "MobX",
+      "TypeScript",
+      "Capacitor",
+      "PostgreSQL",
+      "Google Cloud",
+      "Terraform",
+      "GitHub Actions"
+    ],
+    "listing": "parts",
+    "column": 12,
+    "tree": [
+      {
+        "path": "phone/",
+        "note": "React · MobX · Capacitor → iOS, Android"
+      },
+      {
+        "path": "web/",
+        "note": "той самий React-застосунок у браузері"
+      },
+      {
+        "path": "api/",
+        "note": ".NET 10, перехід із Python (FastAPI)"
+      },
+      {
+        "path": "reading/",
+        "note": "фото чека → рядки за категоріями"
+      },
+      {
+        "path": "assistant/",
+        "note": "відповіді за власними даними користувача"
+      },
+      {
+        "path": "data/",
+        "note": "PostgreSQL"
+      },
+      {
+        "path": "cloud/",
+        "note": "Google Cloud · Terraform"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "date": "2026-08",
+      "title": "Перший коміт"
+    },
+    {
+      "date": "2026-11-16",
+      "title": "Android 1.0 у Google Play"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Початок переходу на .NET"
+    },
+    {
+      "date": null,
+      "title": "iOS в App Store"
+    }
+  ],
+  "legal": {
+    "links": [
+      {
+        "id": "privacy",
+        "label": "Політика конфіденційності",
+        "url": "https://budget.gaurastudio.com/privacy"
+      },
+      {
+        "id": "terms",
+        "label": "Умови використання",
+        "url": "https://budget.gaurastudio.com/terms"
+      },
+      {
+        "id": "support",
+        "label": "Підтримка",
+        "url": "https://budget.gaurastudio.com/help"
+      },
+      {
+        "id": "delete",
+        "label": "Видалити мої дані",
+        "url": "https://budget.gaurastudio.com/help"
+      }
+    ]
+  }
+}

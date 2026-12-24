@@ -34,10 +34,51 @@ export const CV_SAME_FIELDS: ReadonlySet<string> = new Set([
   'username',
 ]);
 
-/** Must-be-equal fields per content entry (`*` = the language); other entries have none. */
+/**
+ * A project's fields that are data or names (MP-PROJECT-11): its place in the index, name,
+ * status tone, ids, links, pictures, milestone dates, both stack lists, the tree's kind,
+ * folders and column, the media's kind and a diagram's segment colours. Words (status, texts,
+ * labels, notes, alt texts) are translated; everything here must be the same in both files.
+ */
+export const PROJECT_SAME_FIELDS: ReadonlySet<string> = new Set([
+  'order',
+  'name',
+  'tone',
+  'id',
+  'url',
+  'image',
+  'date',
+  'stack',
+  'listing',
+  'column',
+  'path',
+  'kind',
+]);
+
+/**
+ * Must-be-equal fields per content entry; other entries have none. In a key, `*` stands for
+ * one path segment: the language, or a project's file name.
+ */
 export const SAME_FIELDS: Readonly<Record<string, ReadonlySet<string>>> = {
   'src/content/cv/*.json': CV_SAME_FIELDS,
+  'src/content/projects/*/*.json': PROJECT_SAME_FIELDS,
 };
+
+/**
+ * The must-be-equal fields of an entry: those of the first key that matches it, else none.
+ * Keys hold only letters, dots, dashes, slashes and `*`.
+ */
+export function sameFieldsFor(
+  entry: string,
+  table: Readonly<Record<string, ReadonlySet<string>>>,
+): ReadonlySet<string> {
+  const matches = (pattern: string): boolean => {
+    const parts = pattern.split('*').map((part) => part.replaceAll('.', '\\.'));
+    return new RegExp(`^${parts.join('[^/]+')}$`).test(entry);
+  };
+  const found = Object.keys(table).find(matches);
+  return found === undefined ? new Set() : (table[found] ?? new Set());
+}
 
 /** Whether a leaf's key path is one of `same`: its own name, or the name of its list. */
 function isFixed(key: string, same: ReadonlySet<string>): boolean {
@@ -164,7 +205,7 @@ export function checkContent(
         gaps.push({ file: path, key: '(the whole entry)', problem: 'empty' });
       }
     }
-    gaps.push(...compareJson(versions, read, sameFields[entry] ?? new Set()));
+    gaps.push(...compareJson(versions, read, sameFieldsFor(entry, sameFields)));
   }
   return { gaps, neutral: classified.filter((f) => f.language === null).map((f) => f.path) };
 }

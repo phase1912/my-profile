@@ -71,7 +71,7 @@ pre,.scroll{overflow-x:auto}
    "https://github.com/phase1912/my-profile/issues/1"
   ],
   [
-   "Epic 1 pull request #2 (draft)",
+   "Epic 1 pull request #2 (merged)",
    "https://github.com/phase1912/my-profile/pull/2"
   ],
   [
@@ -83,12 +83,12 @@ pre,.scroll{overflow-x:auto}
    "https://github.com/phase1912/my-profile/pull/4"
   ]
  ],
- "next": "f6 · nightly data feed (building: site side + monorepo PR)",
+ "next": "f7 · project pages and the projects index (building); owner: create phase1912/my-profile-data and the key (docs/setup.md §8)",
  "epics": [
   {
    "n": 1,
    "title": "Foundation and CV",
-   "status": "verifying",
+   "status": "done",
    "pr": "https://github.com/phase1912/my-profile/pull/2",
    "scenarios": [
     [
@@ -575,12 +575,71 @@ pre,.scroll{overflow-x:auto}
     {
      "id": "f6",
      "title": "Nightly data feed from the monorepo",
-     "status": "building"
+     "status": "done",
+     "criteria": [
+      [
+       "a valid feed.json in the data repository",
+       "feed:pull and build run",
+       "getFeed() returns it unchanged; the build passes",
+       "MP-HOME-12, 13, 14",
+       "proven"
+      ],
+      [
+       "no data repository, an empty one, or no file",
+       "the same runs",
+       "'no feed yet'; the build passes; nothing is drawn",
+       "MP-HOME-12",
+       "proven"
+      ],
+      [
+       "a feed breaking a rule",
+       "the build runs",
+       "it fails naming the field; nothing is deployed",
+       "MP-HOME-13, MP-TASKS-06",
+       "proven"
+      ],
+      [
+       "the CI workflow",
+       "it is read by a test",
+       "the feed is pulled before the build; a nightly build deploys main",
+       "MP-TASKS-10",
+       "proven"
+      ],
+      [
+       "a title with a stop-list entry",
+       "check-content --files runs",
+       "exit 1, entry number only",
+       "MP-TASKS-09",
+       "proven"
+      ],
+      [
+       "fixture history and issues",
+       "the producer runs",
+       "Warsaw days, no merges or bots, labels mapped, nothing personal leaves",
+       "MP-HOME-12, 13, MP-TASKS-05, 06, 09",
+       "proven (monorepo PR #2151)"
+      ],
+      [
+       "the producer's workflow",
+       "it is read by a test",
+       "build → check (no key) → push (only the key, hash checked), only to the data repository",
+       "MP-TASKS-09",
+       "proven (monorepo PR #2151)"
+      ],
+      [
+       "the repository",
+       "all checks run",
+       "pass with no warnings",
+       "—",
+       "proven"
+      ]
+     ],
+     "review": "Code: 5 major (producer could publish texts the site rejects; site code on the runner with the key; the owner's keys folder in public docs; two criteria untested) — fixed. Before review: a write deploy key on the site could run workflows with its secrets → the feed moved to a separate public data repository with no secrets. Re-check: majors fixed; both sides agree on 20,375 random texts."
     },
     {
      "id": "f7",
      "title": "Project pages and the projects index",
-     "status": "todo"
+     "status": "building"
     },
     {
      "id": "f8",

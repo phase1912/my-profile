@@ -1,6 +1,6 @@
 # Epic · Foundation and CV
 
-**Level:** epic (1 of 3) · **Status:** verifying (scenarios green; f2 criteria 7–10 wait for the owner's Cloudflare setup) · **Issue:** phase1912/my-profile#1 ·
+**Level:** epic (1 of 3) · **Status:** done (merged 2026-12-24, cb29db2; f2 criteria 7–10 wait for the owner's Cloudflare setup) · **Issue:** phase1912/my-profile#1 ·
 **Branch:** `feature/my-profile-foundation-cv` · **PR:** — · **Progress page:** https://claude.ai/artifact/3m7ABqAhhDSfiBuVoVoJhG
 
 ## What a person gets

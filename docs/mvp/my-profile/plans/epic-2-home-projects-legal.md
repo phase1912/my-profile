@@ -1,8 +1,8 @@
 # Epic · Home, projects and legal
 
 **Level:** epic (2 of 3) · **Status:** building · **Issue:** phase1912/my-profile#3 ·
-**Branch:** `feature/my-profile-home-projects-legal` (cut from epic 1's branch; its PR is based on it until
-PR #2 merges) · **PR:** phase1912/my-profile#4 (draft) ·
+**Branch:** `feature/my-profile-home-projects-legal` (cut from epic 1's branch; its PR targets `main` since epic 1
+merged on 2026-12-24) · **PR:** phase1912/my-profile#4 (draft) ·
 **Progress page:** https://claude.ai/artifact/3m7ABqAhhDSfiBuVoVoJhG
 
 ## What a person gets
@@ -22,9 +22,9 @@ repository. Anyone looking for an app's privacy policy, terms or support finds t
 | # | Feature | Source ids | Plan | Status |
 |---|---|---|---|---|
 | 6 | Nightly data feed from the monorepo: commit grid, counts, public tasks | MP-HOME-12, 13, 14 (data); MP-TASKS-05, 06, 09, 10, 11 (data) | `plans/f6-data-feed.md` | done |
-| 7 | Project pages and the projects index (the index, Life Planner and Accounts pages drawn on the canvas first) | MP-PROJECT-01..11, MP-PROJECTS-01, MP-SHELL-03 | `plans/f7-project-pages.md` | todo |
-| 8 | Home: hero, projects with screenshots, activity, open tasks | MP-HOME-01..18 | `plans/f8-home.md` | todo |
-| 9 | Legal and support | MP-LEGAL-01..06 | `plans/f9-legal.md` | todo |
+| 7 | Project pages and the projects index (the index, Life Planner and Accounts pages drawn on the canvas first) | MP-PROJECT-01..11, MP-PROJECTS-01, MP-SHELL-03 | `plans/f7-project-pages.md` | done |
+| 8 | Home: hero, projects with screenshots, activity, open tasks | MP-HOME-01..18 | `plans/f8-home.md` | planned |
+| 9 | Legal and support | MP-LEGAL-01..06 | `plans/f9-legal.md` | planned |
 
 Order: the feed's shape first (the home page and, in epic 3, the tasks page read it); the project pages before
 the home page, whose `how it's built →` and `ls projects/ →` link to them (no dead links); legal last (it only

@@ -17,7 +17,9 @@ both copies in one commit.
 | `src/i18n/`              | Interface words (`en.ts`, `uk.ts` typed as `en`) and path helpers        |
 | `src/config/`            | Nav sections (`ready` flag) and outside links                            |
 | `src/content/cv/`        | The CV, one JSON file per language (`docs/features/cv.md`)               |
-| `src/lib/`               | Data loaders, schemas and wording (`getCv`, `getFeed`, `cv-format`)      |
+| `src/content/projects/`  | One JSON file per project and language (`docs/features/projects.md`)     |
+| `src/assets/projects/`   | Project screenshots: 720 px JPEGs, no metadata, under 250 KB             |
+| `src/lib/`               | Loaders, schemas, wording (`getCv`, `getFeed`, `getProjects`, `typeset`) |
 | `src/data/`              | Git-ignored: the nightly data feed `npm run feed:pull` writes            |
 | `src/styles/tokens.css`  | Colour tokens for both themes, mapped into Tailwind in `global.css`      |
 | `src/scripts/`           | The only client code: theme, language memory, phone menu                 |
@@ -28,7 +30,7 @@ both copies in one commit.
 | `.githooks/`             | Local stop-list guards on commit messages and pushes                     |
 | `public/_headers`        | Security headers for Cloudflare Pages; the build fills in the CSP hashes |
 | `docs/mvp/my-profile/`   | Inventory, decisions, plans, progress                                    |
-| `docs/features/`         | How each area works today                                                |
+| `docs/features/`         | How each area works today (`projects.md`: the projects pages)            |
 
 ## Commands
 

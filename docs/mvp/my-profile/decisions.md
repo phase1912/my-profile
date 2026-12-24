@@ -158,3 +158,24 @@ Decided by me during f6 (2026-12-24), to revisit:
   open to outside testers yet; "built by me, alone" — not confirmed for the two new pages). Life Planner is "in
   development" with store labels "soon"; Accounts is "in production" and names its security only in general words.
 - Life Planner's sub-line says it is made for families living in Poland (its planned store name); the owner may drop it.
+
+Decided by me after the f7 reviews (2026-12-24), to revisit:
+- Non-current nav items are muted everywhere, the phone menu included (the canvas showed them in the text colour only
+  because of an accidental global link rule).
+- The page's own back line (`← all projects`, `← home`) keeps the boards' 1 px rule above it, then the full footer.
+- Budget Planner's and Accounts' "how it's built" blocks are lists of parts (`$ cat parts.txt`), not `tree` output:
+  Budget Planner's real folders would name more of the receipt reading than the public-text rule allows, and Accounts
+  has no folder of that name (its code is split across the monorepo); Life Planner's `tree` shows its real folders.
+- Life Planner's "PL large / EN large" chips on the Lists screenshot are the app's own control ("Which name is large",
+  its locale key `big`), not test data.
+- Project screenshots enter the repository as 720-px-wide JPEGs (the pages never show them wider); Life Planner's
+  slots use the screenshots' own 9 : 19.5 ratio like Budget Planner's.
+- Accounts' diagram comment uses the `muted` token (the board's #8B949E is outside the palette); on a phone the diagram
+  scrolls inside its card with a visible cue.
+- Product names never break across lines; Ukrainian lines never start with a dash; "pull request" → «запит на злиття»,
+  "in production" → «працює».
+- Life Planner's "how it's built" text says Swift on the iPhone and Java on Android (the board said "Swift and Java
+  pieces for the iPhone"; Java does not run on an iPhone — a fact fix, both languages).
+- Accepted after the f7 re-check: Life Planner's Today screenshot shows its own translucent tab bar with the composer
+  faintly under it (that is how the app draws it); on a phone the Accounts diagram's scroll fade overlaps the right
+  edge of its keyboard focus ring.

@@ -32,7 +32,7 @@ test('MP-SHELL-01 header and footer show the shell at 1280 px (criterion 1)', as
   await expect(languages.getByRole('link', { name: 'укр', exact: true })).toBeVisible();
   await expect(header.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
   const nav = page.getByRole('navigation', { name: 'Main' });
-  await expect(nav.getByRole('link')).toHaveText(['cv/']);
+  await expect(nav.getByRole('link')).toHaveText(['projects/', 'cv/']);
   await expect(nav.getByRole('link', { name: 'cv/' })).not.toHaveAttribute('aria-current');
   const footer = page.getByTestId('footer');
   for (const id of Object.keys(FOOTER_LINKS)) await expect(footer.getByTestId(id)).toBeVisible();

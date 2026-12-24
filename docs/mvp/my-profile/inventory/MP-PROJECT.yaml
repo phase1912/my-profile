@@ -2,6 +2,7 @@ id: MP-PROJECT
 board: "B-project"
 route: "/projects/budget-planner"
 epic: home-projects-legal
+review: {at: 2026-12-24, differences: 0}   # re-check: all fixed; two accepted by decision (Today shot's translucent tab bar, focus ring under the phone fade)
 items:
   - id: MP-PROJECT-01
     kind: control
@@ -10,7 +11,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/projects.spec.ts
     note: ""
   - id: MP-PROJECT-02
     kind: block
@@ -19,7 +21,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/projects.spec.ts
     note: ""
   - id: MP-PROJECT-03
     kind: block
@@ -28,7 +31,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/projects.spec.ts
     note: ""
   - id: MP-PROJECT-04
     kind: block
@@ -37,7 +41,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/projects.spec.ts
     note: ""
   - id: MP-PROJECT-05
     kind: block
@@ -46,7 +51,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/projects.spec.ts
     note: ""
   - id: MP-PROJECT-06
     kind: block
@@ -55,7 +61,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/projects.spec.ts
     note: ""
   - id: MP-PROJECT-07
     kind: block
@@ -64,7 +71,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/projects.spec.ts
     note: ""
   - id: MP-PROJECT-08
     kind: block
@@ -73,7 +81,8 @@ items:
     data: missing
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/projects.spec.ts
     note: "'delete my data' opens budget.gaurastudio.com/help"
   - id: MP-PROJECT-09
     kind: control
@@ -82,7 +91,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/projects.spec.ts
     note: ""
   - id: MP-PROJECT-10
     kind: rule
@@ -91,7 +101,8 @@ items:
     data: missing
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/projects-detail.spec.ts
     note: "Life Planner and Accounts pages on this template; drawn on the canvas before the build"
   - id: MP-PROJECT-11
     kind: rule
@@ -100,5 +111,6 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: tests/projects-build.test.ts
     note: ""

@@ -1,0 +1,38 @@
+---
+/**
+ * The legal row's links (MP-PROJECT-08): each opens its page in a new tab, 44 px tall, 22 px
+ * apart as drawn; the list is named for what it holds (the app's legal pages, as in the
+ * footer, or the apps' privacy policies).
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { Project } from '../../lib/projects';
+import { typeset } from '../../lib/typeset';
+
+interface Props {
+  locale: Locale;
+  links: Project['legal']['links'];
+  /** The list's name for screen readers. */
+  label: string;
+  /** Extra alignment for the links' rows (Accounts: at the right from 768 px). */
+  wrap?: string;
+}
+
+const { locale, links, label, wrap } = Astro.props;
+const t = wordsFor(locale);
+---
+
+<ul aria-label={label} class:list={['m-0 flex list-none flex-wrap gap-x-5.5 p-0 text-small', wrap]}>
+  {links.map((link) => (
+    <li>
+      <a
+        href={link.url}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex min-h-11 items-center leading-normal no-underline"
+        data-testid={`project-legal-${link.id}`}
+      >
+        {typeset(link.label)} <span class="sr-only">{t.footer.newTab}</span>
+      </a>
+    </li>
+  ))}
+</ul>

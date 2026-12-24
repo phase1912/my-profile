@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { isCurrentSection, navSections, readySections } from '../src/config/nav';
 
 const cv = navSections.find((section) => section.id === 'cv');
+const projects = navSections.find((section) => section.id === 'projects');
 
 describe('nav', () => {
-  it('shows the sections whose page is built: cv/ since f4', () => {
-    expect(readySections().map((section) => section.id)).toEqual(['cv']);
+  it('shows the sections whose page is built: projects/ since f7, cv/ since f4', () => {
+    expect(readySections().map((section) => section.id)).toEqual(['projects', 'cv']);
   });
 
   it('shows only ready sections, in order', () => {
@@ -30,6 +31,18 @@ describe('isCurrentSection (MP-SHELL-07)', () => {
     ['/projects/', false],
   ] as const)('%s → %s', (self, expected) => {
     expect(cv && isCurrentSection(cv, self)).toBe(expected);
+  });
+
+  it.each([
+    ['/projects/', true],
+    ['/projects/budget-planner/', true],
+    ['/uk/projects/', true],
+    ['/uk/projects/accounts', true],
+    ['/', false],
+    ['/cv/', false],
+    ['/projectsx/', false],
+  ] as const)('MP-SHELL-03 projects/: %s → %s', (self, expected) => {
+    expect(projects && isCurrentSection(projects, self)).toBe(expected);
   });
 
   it('marks nothing on a page without an address (the 404)', () => {

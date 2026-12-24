@@ -1,0 +1,33 @@
+---
+/**
+ * One page per English project file (MP-PROJECT-11): a new `src/content/projects/en/<slug>.json`
+ * adds `/projects/<slug>/`, its twin the Ukrainian file's page.
+ */
+import Base from '../../layouts/Base.astro';
+import ProjectPage from '../../components/projects/ProjectPage.astro';
+import { wordsFor } from '../../i18n';
+import { getProjects, projectPath, type Project } from '../../lib/projects';
+
+export function getStaticPaths(): { params: { slug: string }; props: { project: Project } }[] {
+  return getProjects('en').map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const t = wordsFor('en');
+---
+
+<Base
+  locale="en"
+  twin={projectPath('uk', project.slug)}
+  title={t.project.title(project.name)}
+  description={project.tagline}
+>
+  <ProjectPage locale="en" project={project} />
+</Base>
