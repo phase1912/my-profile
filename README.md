@@ -18,12 +18,14 @@ npm run dev        # http://localhost:4330
 npm run build      # writes dist/, the CV PDFs in dist/cv/ included
 npm run preview    # serves dist/ at http://localhost:4331
 npm run pdf:private  # the CV PDFs with a phone number, into private/out/ (see below)
+npm run feed:pull  # the nightly data feed into src/data/ ("no feed yet" without one)
 ```
 
 `pdf:private` reads the phone from `private/contact.json` (`{"phone": "…"}`, git-ignored),
 never runs in CI and writes only under `private/` (`--site https://…` adds the site's
 address); the PDFs on the site carry no phone number. How the PDFs are made:
-`docs/features/cv.md`.
+`docs/features/cv.md`. Where the activity numbers and public tasks come from:
+`docs/features/feed.md`.
 
 ## Checks
 

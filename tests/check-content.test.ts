@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { sidecarContent } from '../scripts/lib/pdf-sidecar';
@@ -258,5 +258,45 @@ describe('npm run check:content: the list', () => {
     expect(runScript(SCRIPT, root).output).toContain(
       'stop-list entry #4 found in dist/index.html:1',
     );
+  });
+});
+
+// Criterion 5 of docs/mvp/my-profile/plans/f6-data-feed.md: the monorepo's publish job runs
+// `node scripts/check-content.ts --files feed.json` before the feed becomes public.
+const FEED = readFileSync('tests/fixtures/feed-valid.json', 'utf8');
+const LISTED_FEED = FEED.replace('a planned feature', 'the Zebracorp import');
+const listedLine = LISTED_FEED.split('\n').findIndex((line) => line.includes('Zebracorp')) + 1;
+const filesCheck = (root: string, files: string[]) =>
+  runScript(SCRIPT, root, { ...LIST_B64, CI: 'true' }, ['--files', ...files]);
+
+describe('check-content --files: only the named files (MP-TASKS-09)', () => {
+  it('criterion 5 · MP-TASKS-09 a listed word in a feed title fails with the entry number and line only', () => {
+    const root = folderWith({ 'feed.json': LISTED_FEED, 'dist/index.html': 'qux' });
+    const run = filesCheck(root, ['feed.json']);
+    expect(run.status).toBe(1);
+    expect(run.output).toContain(`stop-list entry #2 found in feed.json:${listedLine}`);
+    expect(run.output.toLowerCase()).not.toContain('zebracorp');
+    expect(run.output, 'the line itself is never printed').not.toContain('import');
+    expect(run.output, 'nothing but the named file is read').not.toContain('dist/');
+  });
+
+  it('MP-TASKS-09 passes a clean feed outside any git repository, and reads JSON escapes', () => {
+    const root = folderWith({ 'feed.json': FEED, 'escaped.json': '{"title":"Zebra\\u0063orp"}' });
+    const run = filesCheck(root, ['feed.json']);
+    expect(run.output).toContain('check:content passed: 1 public text(s)');
+    expect(run.status).toBe(0);
+    expect(filesCheck(root, ['feed.json', 'escaped.json']).output).toContain(
+      'stop-list entry #2 found in escaped.json:1',
+    );
+  });
+
+  it('MP-TASKS-09 fails on a missing file, on no file named and without the list', () => {
+    const root = folderWith({ 'feed.json': FEED });
+    expect(filesCheck(root, ['nothing.json']).output).toContain('nothing.json: not found');
+    expect(filesCheck(root, ['nothing.json']).status).toBe(1);
+    expect(filesCheck(root, []).output).toContain('--files needs at least one file');
+    const run = runScript(SCRIPT, root, { CI: 'true' }, ['--files', 'feed.json']);
+    expect(run.status).toBe(1);
+    expect(run.output).toContain('stop list missing');
   });
 });

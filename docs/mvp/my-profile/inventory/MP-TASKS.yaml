@@ -43,20 +43,20 @@ items:
     kind: block
     what: "Board: next, in progress, done, with counts"
     does: "three columns; stacked on a phone"
-    data: missing
+    data: have
     decision: build
     decided: "owner 2026-12-23"
     status: todo
-    note: "from the pushed JSON"
+    note: "from the pushed JSON; data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-TASKS-06
     kind: block
     what: "Task card: app, kind, title, note"
     does: "static card"
-    data: missing
+    data: have
     decision: build
     decided: "owner 2026-12-23"
     status: todo
-    note: "from the pushed JSON"
+    note: "from the pushed JSON; data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-TASKS-07
     kind: state
     what: "Empty column or empty filter"
@@ -79,26 +79,26 @@ items:
     kind: rule
     what: "Tasks come from GitHub issues labelled public"
     does: "fetched at build time from the private monorepo"
-    data: missing
+    data: have
     decision: build
     decided: "owner 2026-12-23"
     status: todo
-    note: "the monorepo workflow exports issues labelled public; the site never holds a token"
+    note: "the monorepo workflow exports issues labelled public; the site never holds a token; data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-TASKS-10
     kind: rule
     what: "Rebuild schedule"
     does: "the site rebuilds daily and on every push, so tasks stay fresh"
-    data: missing
+    data: have
     decision: build
     decided: "owner 2026-12-23"
     status: todo
-    note: "the monorepo pushes nightly; the site rebuilds on that push and on its own pushes"
+    note: "the monorepo pushes nightly; the site rebuilds on that push and on its own pushes; data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-TASKS-11
     kind: text
     what: "updated <date> at the end of the page"
     does: "the date the tasks were last refreshed, above the footer"
-    data: missing
+    data: have
     decision: build
     decided: "owner 2026-12-23"
     status: todo
-    note: "from the data feed; footer decision of 2026-12-23"
+    note: "from the data feed; footer decision of 2026-12-23; data: the nightly feed from f6 (phase1912/my-profile-data)"

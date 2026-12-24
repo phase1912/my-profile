@@ -21,13 +21,14 @@ repository. Anyone looking for an app's privacy policy, terms or support finds t
 ## Features, in order
 | # | Feature | Source ids | Plan | Status |
 |---|---|---|---|---|
-| 6 | Nightly data feed from the monorepo: commit grid, counts, public tasks | MP-HOME-12, 13, 14 (data); MP-TASKS-05, 06, 09, 10, 11 (data) | `plans/f6-data-feed.md` | planned |
-| 7 | Home: hero, projects with screenshots, activity, open tasks | MP-HOME-01..18 | `plans/f7-home.md` | todo |
-| 8 | Project pages and the projects index | MP-PROJECT-01..11, MP-PROJECTS-01, MP-SHELL-03 | `plans/f8-project-pages.md` | todo |
+| 6 | Nightly data feed from the monorepo: commit grid, counts, public tasks | MP-HOME-12, 13, 14 (data); MP-TASKS-05, 06, 09, 10, 11 (data) | `plans/f6-data-feed.md` | done |
+| 7 | Project pages and the projects index (the index, Life Planner and Accounts pages drawn on the canvas first) | MP-PROJECT-01..11, MP-PROJECTS-01, MP-SHELL-03 | `plans/f7-project-pages.md` | todo |
+| 8 | Home: hero, projects with screenshots, activity, open tasks | MP-HOME-01..18 | `plans/f8-home.md` | todo |
 | 9 | Legal and support | MP-LEGAL-01..06 | `plans/f9-legal.md` | todo |
 
-Order: the feed's shape first (the home page and, in epic 3, the tasks page read it); the home page before the
-project pages it links to; legal last (it only links out). The writing section of the home page stays hidden
+Order: the feed's shape first (the home page and, in epic 3, the tasks page read it); the project pages before
+the home page, whose `how it's built →` and `ls projects/ →` link to them (no dead links); legal last (it only
+links out). Changed on 2026-12-24: the first draft put the home page before the pages it links to. The writing section of the home page stays hidden
 while there are no posts (MP-HOME-15/16); the status link waits (MP-LEGAL-07).
 
 ## End-to-end scenarios — the epic's acceptance criteria
@@ -46,12 +47,12 @@ while there are no posts (MP-HOME-15/16); the status link waits (MP-LEGAL-07).
 | 2026-12-23 | Where the heatmap, counts and tasks come from | the monorepo's nightly workflow sends a JSON with a deploy key that writes only to this repository (owner, card 2) |
 | 2026-12-23 | Life Planner screenshots | real ones from Life Planner on demo data, never the owner's data (owner, card 2) |
 | 2026-12-23 | Undrawn pages | drawn on the canvas on the existing templates before they are built (owner, card 2) |
-| 2026-12-24 | How the feed reaches the build | it lives on the repository's `data` branch; every build fetches it; with none the dependent blocks are hidden (me — `plans/f6-data-feed.md`) |
+| 2026-12-24 | How the feed reaches the build | it lives in a separate public repository with no secrets, `phase1912/my-profile-data`; every build fetches it; with none the dependent blocks are hidden (me — `plans/f6-data-feed.md`) |
 
 ## Impact on what exists
 - The private monorepo gets one nightly workflow and a small script (no app, server or deploy changes); its PR
   is merged only on the owner's word. It runs on GitHub-hosted minutes, about a minute a night.
-- This repository gains a `data` branch written by the monorepo, a nightly scheduled build and deploy, and
+- A new public repository `phase1912/my-profile-data` holds only `feed.json`; this repository gains a nightly scheduled build and deploy, and
   new pages; epic 1's pages keep working (the header gains `projects/` once its page exists, MP-SHELL-03).
 - Released apps, their servers and the legal pages at budget.gaurastudio.com and family.gaurastudio.com are
   only linked to, never changed.

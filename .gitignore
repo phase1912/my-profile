@@ -3,6 +3,7 @@ dist/
 dist-pdf-text/
 .astro/
 private/
+src/data/
 test-results/
 playwright-report/
 .DS_Store

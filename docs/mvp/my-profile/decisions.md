@@ -145,3 +145,16 @@ Decided by me after the f4 reviews (2026-12-23), to revisit:
 - The PDFs' text sidecar may split letter-spaced lines (the name, section heads) into pieces; that is accepted: every
   word the PDFs print comes from committed files (`src/content/cv/*.json`, `src/i18n/*.ts`) that `check:content`
   scans whole, so the sidecar is a second net, not the only one.
+
+Decided by me during f6 (2026-12-24), to revisit:
+- The nightly feed is written to a separate, empty public repository `phase1912/my-profile-data`, not into this
+  repository. A deploy key with write access can push workflow files to any branch, and a workflow there runs with
+  that repository's secrets (the Cloudflare token, the stop list); the data repository has none, so a leaked key
+  gains nothing. This refines card 2 ("writes a small JSON into the site repository"): still no token to private code
+  in public, and the key still writes to one public place only.
+- The projects index and the Life Planner and Accounts pages were drawn on the canvas (2026-12-24, version
+  `1798102651-e08e`) on the Budget Planner template, with facts only from the owner's notes and the monorepo's own
+  docs; unknown or not-yet-public facts are left out (Life Planner's prices — switched off; a public web link — not
+  open to outside testers yet; "built by me, alone" — not confirmed for the two new pages). Life Planner is "in
+  development" with store labels "soon"; Accounts is "in production" and names its security only in general words.
+- Life Planner's sub-line says it is made for families living in Poland (its planned store name); the owner may drop it.

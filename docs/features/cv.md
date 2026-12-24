@@ -306,8 +306,9 @@ diploma does), `null` for "now"; the page and the PDF word them per language (`0
 **Years of experience** are never written. The summary holds the token `{years}`; `getCv`
 replaces it with `yearsOfExperience(cv, today)` — whole years since `careerStart`, counted in
 months (UTC), so it reads 7 on 2026-12-23 and 8 from 2027-12-01. `today` is the build date:
-from 1 December each build says the new number on its own. There is no scheduled build yet, so
-until epic 2's nightly data feed commits, the number changes when something deploys.
+from 1 December each build says the new number on its own. CI rebuilds and deploys `main`
+every night (04:23 UTC, `delivery.md`), so the new number is live by the first morning of
+December.
 
 Numbers in Ukrainian text use a non-breaking space (U+00A0) as the thousands separator
 (`1 786`), so they never wrap; a test refuses an ordinary space between digits.

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-24T03:47:12Z",
+  "since": "2026-08-18",
+  "timeZone": "Europe/Warsaw",
+  "activity": {
+    "days": {
+      "2026-08-18": 14,
+      "2026-08-19": 9,
+      "2026-12-24": 2
+    },
+    "commits": 25,
+    "pullRequests": 4,
+    "activeDays": 3
+  },
+  "tasks": [
+    {
+      "app": "budget-planner",
+      "kind": "bug",
+      "status": "in-progress",
+      "title": "Test fixture: a bug being fixed",
+      "note": "Test fixture: a note on that bug.",
+      "titleUk": "Тестові дані: помилка, яку виправляють",
+      "noteUk": "Тестові дані: примітка до помилки.",
+      "openedAt": "2026-12-01",
+      "updatedAt": "2026-12-20",
+      "closedAt": null
+    },
+    {
+      "app": "life-planner",
+      "kind": "feature",
+      "status": "next",
+      "title": "Test fixture: a planned feature",
+      "note": null,
+      "titleUk": null,
+      "noteUk": null,
+      "openedAt": "2026-11-02",
+      "updatedAt": "2026-11-02",
+      "closedAt": null
+    },
+    {
+      "app": "accounts",
+      "kind": "feature",
+      "status": "done",
+      "title": "Test fixture: a finished feature",
+      "note": "Test fixture: a note on that feature.",
+      "titleUk": "Тестові дані: готова функція",
+      "noteUk": null,
+      "openedAt": "2026-09-10",
+      "updatedAt": "2026-10-01",
+      "closedAt": "2026-10-01"
+    }
+  ]
+}

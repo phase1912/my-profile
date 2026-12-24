@@ -73,9 +73,17 @@ pre,.scroll{overflow-x:auto}
   [
    "Epic 1 pull request #2 (draft)",
    "https://github.com/phase1912/my-profile/pull/2"
+  ],
+  [
+   "Epic 2 issue #3",
+   "https://github.com/phase1912/my-profile/issues/3"
+  ],
+  [
+   "Epic 2 pull request #4 (draft)",
+   "https://github.com/phase1912/my-profile/pull/4"
   ]
  ],
- "next": "Owner: add the secrets so CI and the deploy go green (docs/setup.md); me: epic 2 starts (f6 data feed, f7 home)",
+ "next": "f6 · nightly data feed (building: site side + monorepo PR)",
  "epics": [
   {
    "n": 1,
@@ -535,23 +543,48 @@ pre,.scroll{overflow-x:auto}
   {
    "n": 2,
    "title": "Home, projects and legal",
-   "status": "todo",
-   "pr": "",
-   "scenarios": [],
+   "status": "building",
+   "pr": "https://github.com/phase1912/my-profile/pull/4",
+   "scenarios": [
+    [
+     "A recruiter on a 375 px phone: home → $ whoami → cd projects/ → Budget Planner's page → ← all projects: the index lists all three",
+     "open"
+    ],
+    [
+     "A Ukrainian visitor: /uk/ → projects → Life Planner → its legal links, all in Ukrainian",
+     "open"
+    ],
+    [
+     "A developer at a laptop: heatmap days and counts equal the nightly feed; the four newest open public tasks",
+     "open"
+    ],
+    [
+     "Built with no feed yet: no activity or tasks blocks — no zeros, no sample data",
+     "open"
+    ],
+    [
+     "Someone looking for a policy: footer → legal → each app's privacy, terms, support, delete-account links",
+     "open"
+    ],
+    [
+     "Every page of the epic, both languages and themes, 375 / 768 / 1280, reduced motion: no animation, no sideways scroll, no placeholder text",
+     "open"
+    ]
+   ],
    "features": [
     {
      "id": "f6",
      "title": "Nightly data feed from the monorepo",
-     "status": "todo"
+     "status": "building"
     },
     {
      "id": "f7",
-     "title": "Home: hero, projects with screenshots, activity, open tasks",
+     "title": "Project pages and the projects index",
      "status": "todo"
     },
     {
      "id": "f8",
-     "title": "Project pages and the projects index",
+     "title": "Home: hero, projects with screenshots, activity, open tasks",
      "status": "todo"
     },
     {

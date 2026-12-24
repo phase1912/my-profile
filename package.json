@@ -20,6 +20,7 @@
     "test:e2e": "playwright test",
     "check:i18n": "node scripts/check-i18n.ts",
     "check:content": "node scripts/check-content.ts",
+    "feed:pull": "node scripts/feed-pull.ts",
     "pdf:private": "node scripts/pdf-private.ts",
     "smoke": "node scripts/smoke.mjs",
     "prepare": "git config core.hooksPath .githooks || true"

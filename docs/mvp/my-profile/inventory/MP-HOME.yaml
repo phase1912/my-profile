@@ -106,29 +106,29 @@ items:
     kind: block
     what: "Commit heatmap since 2026-08-18 with day tooltips"
     does: "one cell per day, colour by commits; hovering a cell names the day and count"
-    data: missing
+    data: have
     decision: build
     decided: "owner 2026-12-23"
     status: todo
-    note: "JSON pushed nightly by a monorepo workflow (deploy key writes only to the site)"
+    note: "JSON pushed nightly by a monorepo workflow (deploy key writes only to the site); data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-HOME-13
     kind: text
     what: "Counts: commits, pull requests, active days"
     does: "numbers from the same pipeline"
-    data: missing
+    data: have
     decision: build
     decided: "owner 2026-12-23"
     status: todo
-    note: "same JSON as MP-HOME-12"
+    note: "same JSON as MP-HOME-12; data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-HOME-14
     kind: block
     what: "Open issues preview (4) and all tasks →"
     does: "shows the latest public tasks; the link opens the tasks page"
-    data: missing
+    data: have
     decision: build
     decided: "owner 2026-12-23"
     status: todo
-    note: "same JSON; issues labelled public"
+    note: "same JSON; issues labelled public; data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-HOME-15
     kind: block
     what: "Writing list (3 posts)"
