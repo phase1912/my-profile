@@ -7,8 +7,10 @@ import { checkPdfLinks, removePrintTemplates } from './dist-prune.ts';
 import { sidecarContent, sidecarDir, sidecarPath } from './pdf-sidecar.ts';
 
 /**
- * Set by `npm run pdf:private` only: its throwaway build keeps the print templates and
- * prints nothing, so the private script can print them with the phone. Refused for `dist/`.
+ * Set for a throwaway build only, never for `dist/` (refused there): the build keeps the print
+ * templates and prints nothing. `npm run pdf:private` uses it to print them with the phone;
+ * `tests/projects-build.test.ts` and the e2e home builds (`e2e/home-sites.ts`, with and without
+ * a feed) use it to build a copy of the site without Chromium.
  */
 export const TEMPLATES_ONLY = 'CV_PDF_TEMPLATES_ONLY';
 

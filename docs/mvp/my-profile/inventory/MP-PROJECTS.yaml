@@ -1,7 +1,8 @@
 id: MP-PROJECTS
-board: "not drawn (linked from MP-SHELL-03, MP-HOME-08, MP-PROJECT-09)"
+board: "B-projects (drawn 2026-12-24; linked from MP-SHELL-03, MP-HOME-08, MP-PROJECT-09)"
 route: "/projects"
 epic: home-projects-legal
+review: {at: 2026-12-24, differences: 0}   # re-check: all fixed; Life Planner's Today shot shows the app's own translucent tab bar (accepted)
 items:
   - id: MP-PROJECTS-01
     kind: block
@@ -10,5 +11,16 @@ items:
     data: missing
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/projects.spec.ts
     note: "like the home page's project list; drawn on the canvas before the build"
+  - id: MP-PROJECTS-02
+    kind: control
+    what: "← home at the end of the index"
+    does: "opens the home page in the same language"
+    data: have
+    decision: build
+    decided: "me 2026-12-24"
+    status: verified
+    test: e2e/projects.spec.ts
+    note: "the page's own back line above the full footer (card 5), like ← all projects on project pages"

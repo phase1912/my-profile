@@ -3,6 +3,7 @@ import en from '../content/cv/en.json';
 import uk from '../content/cv/uk.json';
 import { cvSchema, type Cv } from './cv-schema';
 import { yearsSince } from './cv-format';
+import { issuesOf } from './issues';
 
 export type { Cv, CvJob, CvProject } from './cv-schema';
 
@@ -27,10 +28,7 @@ export function yearsOfExperience(cv: Cv, today: Date): number {
  */
 export function parseCv(data: unknown, today: Date): Cv {
   const result = cvSchema.safeParse(data);
-  if (!result.success) {
-    const lines = result.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`);
-    throw new Error(`CV data is invalid:\n${lines.join('\n')}`);
-  }
+  if (!result.success) throw new Error(`CV data is invalid:\n${issuesOf(result.error)}`);
   const cv = result.data;
   const years = String(yearsOfExperience(cv, today));
   return {

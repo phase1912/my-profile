@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectsIndex from '../../../components/projects/ProjectsIndex.astro';
+import { wordsFor } from '../../../i18n';
+import { getProjects, projectsPath } from '../../../lib/projects';
+
+const t = wordsFor('uk');
+---
+
+<Base
+  locale="uk"
+  twin={projectsPath('en')}
+  title={t.projects.title}
+  description={t.projects.description}
+>
+  <ProjectsIndex locale="uk" projects={getProjects('uk')} />
+</Base>

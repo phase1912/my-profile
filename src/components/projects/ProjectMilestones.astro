@@ -1,0 +1,41 @@
+---
+/**
+ * `03 Milestones` (MP-PROJECT-07): dated steps on a 2 px accent rule, the one still ahead
+ * (`next`, no date) on a dashed rule, as B-project draws them; as many 220 px columns as fit.
+ * Dates come from the data and read the same in both languages (`08.2026`, `16.11.2026`).
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import { milestoneDate, type Project } from '../../lib/projects';
+import { typeset } from '../../lib/typeset';
+import ProjectSectionTitle from './ProjectSectionTitle.astro';
+
+interface Props {
+  locale: Locale;
+  milestones: Project['milestones'];
+}
+
+const { locale, milestones } = Astro.props;
+const t = wordsFor(locale);
+---
+
+<section class="pt-14" aria-labelledby="milestones" data-testid="project-milestones">
+  <ProjectSectionTitle id="milestones" number="03">
+    {t.project.sections.milestones}
+  </ProjectSectionTitle>
+  <ol class="m-0 grid-milestones list-none gap-4 p-0">
+    {milestones.map((milestone) => (
+      <li
+        class:list={[
+          'rounded-b-xl border-t-2 bg-surface p-5',
+          milestone.date === null ? 'border-dashed border-line-strong' : 'border-accent',
+        ]}
+        data-testid="milestone"
+      >
+        <p class="m-0 font-mono text-caption leading-normal text-muted">
+          {milestoneDate(milestone.date, t.project.next)}
+        </p>
+        <p class="mt-1.5 mb-0 text-lead leading-normal font-medium">{typeset(milestone.title)}</p>
+      </li>
+    ))}
+  </ol>
+</section>

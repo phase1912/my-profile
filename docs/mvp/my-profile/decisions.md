@@ -145,3 +145,62 @@ Decided by me after the f4 reviews (2026-12-23), to revisit:
 - The PDFs' text sidecar may split letter-spaced lines (the name, section heads) into pieces; that is accepted: every
   word the PDFs print comes from committed files (`src/content/cv/*.json`, `src/i18n/*.ts`) that `check:content`
   scans whole, so the sidecar is a second net, not the only one.
+
+Decided by me during f6 (2026-12-24), to revisit:
+- The nightly feed is written to a separate, empty public repository `phase1912/my-profile-data`, not into this
+  repository. A deploy key with write access can push workflow files to any branch, and a workflow there runs with
+  that repository's secrets (the Cloudflare token, the stop list); the data repository has none, so a leaked key
+  gains nothing. This refines card 2 ("writes a small JSON into the site repository"): still no token to private code
+  in public, and the key still writes to one public place only.
+- The projects index and the Life Planner and Accounts pages were drawn on the canvas (2026-12-24, version
+  `1798102651-e08e`) on the Budget Planner template, with facts only from the owner's notes and the monorepo's own
+  docs; unknown or not-yet-public facts are left out (Life Planner's prices — switched off; a public web link — not
+  open to outside testers yet; "built by me, alone" — not confirmed for the two new pages). Life Planner is "in
+  development" with store labels "soon"; Accounts is "in production" and names its security only in general words.
+- Life Planner's sub-line says it is made for families living in Poland (its planned store name); the owner may drop it.
+
+Decided by me after the f7 reviews (2026-12-24), to revisit:
+- Non-current nav items are muted everywhere, the phone menu included (the canvas showed them in the text colour only
+  because of an accidental global link rule).
+- The page's own back line (`← all projects`, `← home`) keeps the boards' 1 px rule above it, then the full footer.
+- Budget Planner's and Accounts' "how it's built" blocks are lists of parts (`$ cat parts.txt`), not `tree` output:
+  Budget Planner's real folders would name more of the receipt reading than the public-text rule allows, and Accounts
+  has no folder of that name (its code is split across the monorepo); Life Planner's `tree` shows its real folders.
+- Life Planner's "PL large / EN large" chips on the Lists screenshot are the app's own control ("Which name is large",
+  its locale key `big`), not test data.
+- Project screenshots enter the repository as 720-px-wide JPEGs (the pages never show them wider); Life Planner's
+  slots use the screenshots' own 9 : 19.5 ratio like Budget Planner's.
+- Accounts' diagram comment uses the `muted` token (the board's #8B949E is outside the palette); on a phone the diagram
+  scrolls inside its card with a visible cue.
+- Product names never break across lines; Ukrainian lines never start with a dash; "pull request" → «запит на злиття»,
+  "in production" → «працює».
+- Life Planner's "how it's built" text says Swift on the iPhone and Java on Android (the board said "Swift and Java
+  pieces for the iPhone"; Java does not run on an iPhone — a fact fix, both languages).
+- Accepted after the f7 re-check: Life Planner's Today screenshot shows its own translucent tab bar with the composer
+  faintly under it (that is how the app draws it); on a phone the Accounts diagram's scroll fade overlaps the right
+  edge of its keyboard focus ring.
+
+Decided by me for f8 (2026-12-24), to revisit:
+- With no feed the home draws no activity block and no tasks preview (no zeros, no sample data); a feed with no open or
+  closed task drops only the tasks preview.
+- The heatmap keeps the board's half-width card: from 768 px every week since 2026-08-18 (up to the latest 53), cells
+  at the board's size while they fit, shrinking when there are more; a phone shows the latest 13 weeks with their own
+  month names. Known minor, later: past ~40 weeks the first month name can touch the next at 1024 px, and 53 weeks give
+  ~5.7 px cells at 1024–1050 px.
+- The newest cell is the feed's own day (it shows that day's commits so far); 17 Aug, before `since`, is an empty slot.
+- The tasks preview marks a closed bug `✓ fixed` and any other closed task `✓ done`; the app sits on a second muted
+  line under the title.
+- `$ whoami`'s cursor blinks five times, then stays solid (WCAG 2.2.2); the board blinks forever.
+- The hero's years are counted from the CV like the `me.ts` card (words from five to fifteen, digits beyond).
+- The `me.ts` card is the same in both languages (code, marked `lang="en"`); its `// years` comment uses `muted`.
+- The counts label says «пул-реквести», as the Ukrainian CV does.
+
+Decided by me for f9 (2026-12-24), to revisit:
+- The footer's `legal & support` link sits in the copyright row at the right: `B-status` draws it at the left with the
+  copyright at the right, but B-home and every other board keep the copyright at the left, and B-home wins.
+- Every app address on the site (legal page, project pages, footer) comes from the project files; the footer's f1
+  copy is gone.
+- Budget Planner's sub-line on the legal page names its store name ("Called Budget Agent in the stores"), so it does
+  not read as "in both stores" while the iPhone version is in review.
+- The legal page's two cards stretch to half the width each (the board's grid does the same once the Accounts card is
+  cut); the full footer stays on this page too.

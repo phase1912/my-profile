@@ -1,9 +1,11 @@
 # Checks every pull request and every push to main; deploys to Cloudflare Pages once they pass.
-# main → production; a pull request from this repository → a preview address.
+# main → production; a pull request from this repository → a preview address. Every night it
+# also rebuilds, checks and deploys main, so the data feed the monorepo pushed is published.
 # The owner's one-time setup is in docs/setup.md. Until the Cloudflare secrets exist the
 # deploy is skipped with a notice; the STOP_WORDS_B64 secret is needed for the run to pass.
 #
-# Jobs: site (Cloudflare address) → checks (build once, CV PDFs included, test) → content
+# Jobs: site (Cloudflare address) → checks (pull the data feed, build once, CV PDFs included,
+# test) → content
 # (stop list, no npm; reads the PDFs through the text the build extracted) → deploy;
 # `CI result` is the one check branch protection requires.
 # Secrets stay apart from the site's npm code: the token only in the `site` curl step and the
@@ -15,6 +17,11 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Nightly, after the monorepo's site-feed job (03:47 UTC) has pushed the feed to the public
+  # repository phase1912/my-profile-data. GitHub runs schedules on the default branch only:
+  # this builds and deploys main like a push to it.
+  schedule:
+    - cron: '23 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -40,11 +47,14 @@ jobs:
       - name: Decide whether this run deploys
         id: gate
         env:
+          # main (a push, the nightly schedule or a run by hand) → production; a pull request
+          # from this repository → a preview.
           WANTS_DEPLOY: >-
             ${{ (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
             (github.event_name == 'pull_request' &&
             github.event.pull_request.head.repo.full_name == github.repository) }}
-          DEPENDABOT: ${{ github.actor == 'dependabot[bot]' }}
+          # A scheduled run builds main, whatever account last touched the workflow's schedule.
+          DEPENDABOT: ${{ github.actor == 'dependabot[bot]' && github.event_name != 'schedule' }}
           HAS_SECRETS: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
           DEPLOY_ENABLED: ${{ vars.DEPLOY_ENABLED }}
         run: |
@@ -52,7 +62,7 @@ jobs:
             echo "::notice title=Deploy skipped::Dependabot runs never deploy."
             echo "deploy=false" >> "$GITHUB_OUTPUT"
           elif [ "$WANTS_DEPLOY" != "true" ]; then
-            echo "::notice title=Deploy skipped::Only main and pull requests from this repository deploy."
+            echo "::notice title=Deploy skipped::Only main (push, schedule, by hand) and pull requests from this repository deploy."
             echo "deploy=false" >> "$GITHUB_OUTPUT"
           elif [ "$HAS_SECRETS" != "true" ]; then
             if [ "$DEPLOY_ENABLED" = "true" ]; then
@@ -141,6 +151,10 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - run: npm test
       - run: npm run check:i18n
+      # The data feed (f6): feed.json from the public repository phase1912/my-profile-data,
+      # read anonymously (no token); none yet → "no feed yet" and the build draws no feed
+      # block. A feed that breaks its schema fails the build below, so nothing is deployed.
+      - run: npm run feed:pull
       - run: npm run build
       - run: npm run test:e2e
 
@@ -291,6 +305,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # A run that deploys (a push to main, the nightly schedule, a run by hand on main, a pull
+      # request from this repository) needs Deploy to succeed; any other run needs it skipped.
       - name: Require every check, and the deploy when this run deploys
         env:
           SITE: ${{ needs.site.result }}
@@ -298,8 +314,9 @@ jobs:
           CONTENT: ${{ needs.content.result }}
           DEPLOY: ${{ needs.deploy.result }}
           DEPLOYS: ${{ needs.site.outputs.deploy }}
+          EVENT: ${{ github.event_name }}
         run: |
-          echo "site=$SITE checks=$CHECKS content=$CONTENT deploy=$DEPLOY (deploys: ${DEPLOYS:-false})"
+          echo "$EVENT: site=$SITE checks=$CHECKS content=$CONTENT deploy=$DEPLOY (deploys: ${DEPLOYS:-false})"
           failed=0
           for pair in "Site address:$SITE" "Checks:$CHECKS" "Content:$CONTENT"; do
             if [ "${pair##*:}" != "success" ]; then

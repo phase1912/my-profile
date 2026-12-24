@@ -1,0 +1,35 @@
+---
+/**
+ * `$ cat facts.yaml` (MP-PROJECT-04): the project's facts as label over value, at every width,
+ * in a card beside the screenshots (under them on a phone).
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { Project } from '../../lib/projects';
+import { typeset } from '../../lib/typeset';
+
+interface Props {
+  locale: Locale;
+  facts: Project['facts'];
+}
+
+const { locale, facts } = Astro.props;
+const t = wordsFor(locale);
+---
+
+<div
+  class="flex min-w-0 flex-facts flex-col gap-4.5 rounded-2xl border border-line bg-surface p-6"
+  data-testid="project-facts"
+>
+  <p class="m-0 font-mono text-caption leading-normal text-muted">
+    <span class="text-accent">$ </span>
+    {t.project.factsPrompt}
+  </p>
+  <dl class="m-0 flex flex-col gap-4.5">
+    {facts.map((fact) => (
+      <div data-testid={`fact-${fact.id}`}>
+        <dt class="font-mono text-xs leading-normal text-muted">{typeset(fact.label)}</dt>
+        <dd class="mt-0.5 mb-0 ml-0 text-lg leading-normal">{typeset(fact.value)}</dd>
+      </div>
+    ))}
+  </dl>
+</div>

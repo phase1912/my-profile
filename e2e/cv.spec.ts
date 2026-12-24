@@ -196,6 +196,8 @@ test('MP-CV-11 MP-CV-12 the note and the updated date sit above the footer (crit
     const [note, updated] = words[locale];
     await expect(page.getByTestId('cv-note')).toContainText(note ?? '');
     await expect(page.getByTestId('cv-updated')).toHaveText(updated ?? '');
+    // WebKit can still be reflowing for a late font; measure both boxes on the final layout.
+    await page.evaluate(() => document.fonts.ready);
     const line = await box(page, 'cv-updated');
     const footer = await box(page, 'footer');
     expect(line.y + line.h, 'the updated line ends above the footer').toBeLessThanOrEqual(footer.y);

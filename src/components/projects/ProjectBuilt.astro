@@ -1,0 +1,71 @@
+---
+/**
+ * `02 How it's built` (MP-PROJECT-06): the text and the stack chips beside the `tree` card, as
+ * B-project draws them (under each other on a phone). The card is `$ tree <slug> -L 1` when it
+ * shows the project's real top-level folders, `$ cat parts.txt` when it lists its parts. Both
+ * keep the board's drawing — branches, names in the `tech` colour, notes from the content
+ * file's column — but each note wraps in its own column, so a narrow screen never breaks it.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import { treeLines, type Project } from '../../lib/projects';
+import { typeset } from '../../lib/typeset';
+import ProjectSectionTitle from './ProjectSectionTitle.astro';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+
+const { locale, project } = Astro.props;
+const t = wordsFor(locale);
+const { built } = project;
+const prompt =
+  built.listing === 'tree' ? t.project.treePrompt(project.slug) : t.project.partsPrompt;
+---
+
+<section class="flex flex-wrap gap-6 pt-14" aria-labelledby="built" data-testid="project-built">
+  <div class="min-w-0 flex-built-text">
+    <ProjectSectionTitle id="built" number="02" gap="mb-4">
+      {t.project.sections.built}
+    </ProjectSectionTitle>
+    <p class="m-0 text-lead leading-relaxed text-muted" data-testid="built-text">
+      {typeset(built.text)}
+    </p>
+    <ul
+      aria-label={t.project.stackLabel}
+      class="m-0 mt-5 flex list-none flex-wrap gap-2 p-0 font-mono text-caption"
+      data-testid="built-stack"
+    >
+      {built.stack.map((item) => (
+        <li class="rounded-md border border-line bg-surface px-2.5 py-1.5 leading-normal">
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div
+    class="min-w-0 flex-built-tree overflow-hidden rounded-card border border-line bg-surface"
+    data-testid="built-tree"
+  >
+    <p
+      class="m-0 border-b border-line px-4 py-3 font-mono text-caption leading-normal text-muted"
+      data-testid="tree-prompt"
+    >
+      <span class="text-accent">$ </span>
+      {prompt}
+    </p>
+    <div class="grid-tree px-5 py-4.5 font-mono text-sm leading-code text-text-soft">
+      <span class="col-span-2">{project.slug}</span>
+      {treeLines(built).map((line) => (
+        <>
+          <span class="whitespace-pre" data-testid="tree-path">
+            {line.branch}
+            <span class="text-tech">{line.path}</span>
+            {line.pad}
+          </span>
+          <span data-testid="tree-note">{typeset(line.note)}</span>
+        </>
+      ))}
+    </div>
+  </div>
+</section>

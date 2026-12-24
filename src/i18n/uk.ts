@@ -1,12 +1,57 @@
+import type { CalendarDay } from '../lib/heatmap';
 import type { Dictionary } from './en';
+
+/**
+ * The form of a Ukrainian noun after `count`: `one` for 1, 21, 31… (not 11), `few` for 2–4,
+ * 22–24… (not 12–14), `many` for the rest (0, 5–20, 25…).
+ */
+export function pluralUk(count: number, one: string, few: string, many: string): string {
+  const [ones, tens] = [count % 10, count % 100];
+  if (ones === 1 && tens !== 11) return one;
+  if (ones >= 2 && ones <= 4 && (tens < 12 || tens > 14)) return few;
+  return many;
+}
 
 /** "N років досвіду" with the plural form Ukrainian needs: 1 рік, 2–4 роки, 5–20 років. */
 export function yearsOfExperienceUk(years: number): string {
-  const [ones, tens] = [years % 10, years % 100];
-  if (ones === 1 && tens !== 11) return `${years} рік досвіду`;
-  if (ones >= 2 && ones <= 4 && (tens < 12 || tens > 14)) return `${years} роки досвіду`;
-  return `${years} років досвіду`;
+  return `${years} ${pluralUk(years, 'рік', 'роки', 'років')} досвіду`;
 }
+
+/** Months as a date names them: «17 серпня». */
+const MONTHS_OF = [
+  'січня',
+  'лютого',
+  'березня',
+  'квітня',
+  'травня',
+  'червня',
+  'липня',
+  'серпня',
+  'вересня',
+  'жовтня',
+  'листопада',
+  'грудня',
+];
+const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+const number = (value: number): string => new Intl.NumberFormat('uk-UA').format(value);
+const YEARS_IN_WORDS = [
+  'П’ять',
+  'Шість',
+  'Сім',
+  'Вісім',
+  'Дев’ять',
+  'Десять',
+  'Одинадцять',
+  'Дванадцять',
+  'Тринадцять',
+  'Чотирнадцять',
+  'П’ятнадцять',
+];
+/** «Сім років»: in words from five to fifteen, in digits outside that range. */
+const yearsAtStart = (years: number): string =>
+  `${YEARS_IN_WORDS[years - 5] ?? number(years)} ${pluralUk(years, 'рік', 'роки', 'років')}`;
+const commits = (count: number): string =>
+  `${number(count)} ${pluralUk(count, 'коміт', 'коміти', 'комітів')}`;
 
 /**
  * Every word of the site in Ukrainian, typed as the English dictionary so a missing or
@@ -48,8 +93,8 @@ export const uk: Dictionary = {
   },
   hero: {
     prompt: 'whoami',
-    intro:
-      'Сім років розробки бізнесових і корпоративних застосунків. Удень — фінансова торгова платформа та кредитна аналітика на основі LLM в AllVue. У вільний час проєктую, створюю й випускаю власні застосунки — від бази даних до публікації в магазинах.',
+    intro: (years: number): string =>
+      `${yearsAtStart(years)} розробки бізнесових і корпоративних застосунків. Удень — фінансова торгова платформа та кредитна аналітика на основі LLM в AllVue. У вільний час проєктую, створюю й випускаю власні застосунки — від бази даних до публікації в магазинах.`,
   },
   cv: {
     title: 'Резюме — Богдан Ражик',
@@ -95,6 +140,115 @@ export const uk: Dictionary = {
         `${studyType} за спеціальністю «${area}»`,
     },
   },
+  home: {
+    toProjects: 'cd projects/',
+    allProjects: 'ls projects/',
+    codeFile: 'me.ts',
+    sections: {
+      projects: 'Проєкти',
+      activity: 'Активність і плани',
+    },
+    activity: {
+      prompt: (since: string): string => `git log --since ${since}`,
+      weekdays: WEEKDAYS,
+      months: ['Січ', 'Лют', 'Бер', 'Кві', 'Тра', 'Чер', 'Лип', 'Сер', 'Вер', 'Жов', 'Лис', 'Гру'],
+      day: (day: CalendarDay, count: number): string =>
+        `${WEEKDAYS[day.weekday] ?? ''} ${day.day} ${MONTHS_OF[day.month] ?? ''}: ${commits(count)}`,
+      summary: (count: number, days: number, since: CalendarDay): string =>
+        `${commits(count)} за ${number(days)} ${pluralUk(days, 'активний день', 'активні дні', 'активних днів')} з ${since.day} ${MONTHS_OF[since.month] ?? ''} ${since.year} року`,
+      less: 'менше',
+      more: 'більше',
+      number,
+      counts: {
+        commits: 'коміти',
+        pullRequests: 'пул-реквести',
+        activeDays: 'активні дні',
+      },
+      caption:
+        'Обидва застосунки й сервіс облікових записів живуть в одному приватному репозиторії: код закритий, а цифри — публічні.',
+    },
+    tasks: {
+      prompt: 'issues --open',
+      label: 'Публічні задачі',
+      status: {
+        'in-progress': 'у роботі',
+        next: 'далі',
+        done: 'готово',
+        fixed: 'виправлено',
+      },
+      apps: {
+        'budget-planner': 'budget planner',
+        'life-planner': 'life planner',
+        accounts: 'accounts',
+      },
+    },
+  },
+  projects: {
+    title: 'Проєкти — Богдан Ражик',
+    description:
+      'Власні застосунки Богдана Ражика: що вміє кожен і як він збудований — від бази даних до магазину застосунків.',
+    prompt: 'ls projects/',
+    heading: 'projects',
+    intro:
+      'Мої власні застосунки: спроєктовані, створені й випущені у вільний час — від бази даних до публікації в магазинах.',
+    more: 'як це збудовано',
+    moreLabel: (name: string): string => `як це збудовано: ${name}`,
+    home: 'на головну',
+  },
+  project: {
+    title: (name: string): string => `${name} — Богдан Ражик`,
+    breadcrumbLabel: 'Навігаційний ланцюжок',
+    breadcrumbRoot: '~/projects',
+    back: 'усі проєкти',
+    stores: { 'google-play': 'google play', 'app-store': 'app store' },
+    soon: (store: string): string => `${store} — незабаром`,
+    screenshotsLabel: 'Знімки екрана',
+    factsPrompt: 'cat facts.yaml',
+    diagramPrompt: 'cat flow.txt',
+    sections: {
+      features: 'Що вміє',
+      built: 'Як це збудовано',
+      milestones: 'Етапи',
+    },
+    stackLabel: 'Стек',
+    treePrompt: (slug: string): string => `tree ${slug} -L 1`,
+    partsPrompt: 'cat parts.txt',
+    next: 'далі',
+    legalPrompt: (slug: string): string => `legal --app ${slug}`,
+    policiesLabel: 'Політики конфіденційності застосунків',
+  },
+  legal: {
+    title: 'Правова інформація і підтримка — Богдан Ражик',
+    description:
+      'Політики конфіденційності, умови, допомога й видалення даних для кожного застосунку Богдана Ражика та як йому написати.',
+    prompt: 'ls legal/',
+    heading: 'Правова інформація і підтримка',
+    intro:
+      'Політики конфіденційності, умови й підтримка всіх моїх застосунків в одному місці. Я незалежний розробник: ви маєте справу безпосередньо зі мною.',
+    rows: {
+      privacy: 'Політика конфіденційності',
+      terms: 'Умови використання',
+      support: 'Допомога й підтримка',
+      delete: 'Видалити мій обліковий запис і дані',
+    },
+    contactText: 'Питання про конфіденційність, оплату чи ваші дані — пишіть мені напряму.',
+    facts: {
+      developer: {
+        label: 'розробник',
+        value: (name: string): string => `${name}, незалежний розробник`,
+      },
+      country: {
+        label: 'країна',
+        value: (country: string): string => `${country}, Європейський Союз`,
+      },
+      /** Inside a list only the first name keeps its capital: «Англійська, українська…». */
+      languages: {
+        label: 'мови',
+        value: (names: readonly string[]): string =>
+          names.map((name, i) => (i === 0 ? name : name.toLocaleLowerCase('uk'))).join(', '),
+      },
+    },
+  },
   notFound: {
     title: 'Сторінку не знайдено — Богдан Ражик',
     code: '404',
@@ -109,15 +263,12 @@ export const uk: Dictionary = {
       github: 'github',
       linkedin: 'linkedin',
     },
-    apps: {
-      budgetPlanner: { name: 'Budget Planner', folder: 'budget-planner/' },
-      lifePlanner: { name: 'Life Planner', folder: 'life-planner/' },
-    },
     legalLabel: (app: string): string => `${app}: правові документи`,
     privacy: 'Конфіденційність',
     terms: 'Умови',
     support: 'Підтримка',
     newTab: '(відкривається в новій вкладці)',
+    legal: 'правова інформація і підтримка',
     copyright: '© 2026 Богдан Ражик · gaurastudio.com',
   },
 };

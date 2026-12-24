@@ -1,0 +1,202 @@
+{
+  "order": 1,
+  "name": "Budget Planner",
+  "tone": "live",
+  "status": {
+    "short": "live on Google Play",
+    "long": "live on Google Play · iOS in App Store review"
+  },
+  "summary": "Budgeting from receipt photos. Snap a receipt and the app reads it, sorts every line into categories and keeps a family budget in step. Plans, limits and piggy banks, with an assistant that answers questions about your money.",
+  "tagline": "Budgeting from receipt photos — for people and for families. Listed in the stores as Budget Agent.",
+  "stores": [
+    {
+      "id": "google-play",
+      "url": "https://play.google.com/store/apps/details?id=app.budgetagent"
+    },
+    {
+      "id": "app-store"
+    }
+  ],
+  "card": {
+    "stack": [".NET", "Python", "React", "MobX", "PostgreSQL", "Capacitor"],
+    "shots": [
+      {
+        "image": "budget-agent-app-store-en-01-home.jpg",
+        "alt": "Budget Planner home screen"
+      },
+      {
+        "image": "budget-agent-app-store-en-02-receipt.jpg",
+        "alt": "Budget Planner reading a receipt"
+      }
+    ]
+  },
+  "media": {
+    "kind": "screenshots",
+    "shots": [
+      {
+        "image": "budget-agent-google-play-en-01-home.jpg",
+        "alt": "Budget Planner: what is safe to spend today"
+      },
+      {
+        "image": "budget-agent-google-play-en-02-receipt.jpg",
+        "alt": "Budget Planner: every item of a scanned receipt"
+      }
+    ]
+  },
+  "facts": [
+    {
+      "id": "started",
+      "label": "started",
+      "value": "August 2026"
+    },
+    {
+      "id": "android",
+      "label": "android",
+      "value": "On Google Play since 16 November 2026"
+    },
+    {
+      "id": "ios",
+      "label": "ios",
+      "value": "In App Store review"
+    },
+    {
+      "id": "languages",
+      "label": "languages",
+      "value": "English, Ukrainian, Polish, Russian"
+    },
+    {
+      "id": "price",
+      "label": "price",
+      "value": "Free; Plus subscription and credit packs"
+    },
+    {
+      "id": "built-by",
+      "label": "built by",
+      "value": "Me, alone, end to end"
+    }
+  ],
+  "features": [
+    {
+      "id": "receipts",
+      "title": "Snap a receipt",
+      "text": "Every line of the receipt is read and sorted into categories; the shop and the date come with it."
+    },
+    {
+      "id": "family",
+      "title": "A budget for the family",
+      "text": "One shared budget for the whole family, while each person's private spending stays private."
+    },
+    {
+      "id": "plans",
+      "title": "Plans and limits",
+      "text": "Monthly limits by category, bills and plans; Home shows what is safe to spend today."
+    },
+    {
+      "id": "piggy-banks",
+      "title": "Piggy banks",
+      "text": "Save toward goals and see how each month moves you closer."
+    },
+    {
+      "id": "assistant",
+      "title": "An assistant",
+      "text": "Ask about your own spending in plain words — by text or by voice."
+    },
+    {
+      "id": "garden",
+      "title": "A garden that grows",
+      "text": "Chekki, the assistant's sprout, grows as you keep to the budget and finish challenges."
+    }
+  ],
+  "built": {
+    "text": "One codebase serves the web and both phones. The back end is moving from Python to .NET screen by screen while the app stays live. Budget Planner shares its accounts, families and design with Life Planner through common packages in one monorepo, and every change goes through a pull request with its checks green.",
+    "stack": [
+      ".NET 10",
+      "Python · FastAPI",
+      "React",
+      "MobX",
+      "TypeScript",
+      "Capacitor",
+      "PostgreSQL",
+      "Google Cloud",
+      "Terraform",
+      "GitHub Actions"
+    ],
+    "listing": "parts",
+    "column": 12,
+    "tree": [
+      {
+        "path": "phone/",
+        "note": "React · MobX · Capacitor → iOS, Android"
+      },
+      {
+        "path": "web/",
+        "note": "the same React app in the browser"
+      },
+      {
+        "path": "api/",
+        "note": ".NET 10, moving from Python (FastAPI)"
+      },
+      {
+        "path": "reading/",
+        "note": "receipt photo → categorised lines"
+      },
+      {
+        "path": "assistant/",
+        "note": "answers over the user's own data"
+      },
+      {
+        "path": "data/",
+        "note": "PostgreSQL"
+      },
+      {
+        "path": "cloud/",
+        "note": "Google Cloud · Terraform"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "date": "2026-08",
+      "title": "First commit"
+    },
+    {
+      "date": "2026-11-16",
+      "title": "Android 1.0 on Google Play"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "The move to .NET begins"
+    },
+    {
+      "date": null,
+      "title": "iOS on the App Store"
+    }
+  ],
+  "legal": {
+    "page": {
+      "line": "Called Budget Agent in the stores"
+    },
+    "links": [
+      {
+        "id": "privacy",
+        "label": "Privacy policy",
+        "url": "https://budget.gaurastudio.com/privacy"
+      },
+      {
+        "id": "terms",
+        "label": "Terms of use",
+        "url": "https://budget.gaurastudio.com/terms"
+      },
+      {
+        "id": "support",
+        "label": "Support",
+        "url": "https://budget.gaurastudio.com/help"
+      },
+      {
+        "id": "delete",
+        "label": "Delete my data",
+        "url": "https://budget.gaurastudio.com/help"
+      }
+    ]
+  }
+}

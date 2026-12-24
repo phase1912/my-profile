@@ -1,0 +1,51 @@
+---
+/**
+ * `01 Projects` (MP-HOME-08..11), as B-home draws it: the title with `ls projects/ →` to the
+ * index at its right, then the projects' cards in the index's order — the same `ProjectCard`
+ * the index uses, under an `h3`: Budget Planner and Life Planner with their two screenshots and
+ * `how it's built →`, Accounts as the compact row without a link (MP-HOME-11). Its `#projects`
+ * is where the hero's `cd projects/` leads. Screenshots load as they near the screen.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import { projectsPath, type Project } from '../../lib/projects';
+import ProjectCard from '../projects/ProjectCard.astro';
+import HomeSectionTitle from './HomeSectionTitle.astro';
+
+interface Props {
+  locale: Locale;
+  projects: Project[];
+}
+
+const { locale, projects } = Astro.props;
+const t = wordsFor(locale);
+---
+
+<section
+  id="projects"
+  aria-labelledby="home-projects"
+  class="pt-4 pb-14"
+  data-testid="home-projects"
+>
+  <div class="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+    <HomeSectionTitle id="home-projects" number="01">
+      {t.home.sections.projects}
+    </HomeSectionTitle>
+    <a
+      href={projectsPath(locale)}
+      class="hit-area font-mono text-sm leading-normal underline"
+      data-testid="home-all-projects"
+    >
+      {t.home.allProjects} <span aria-hidden="true">→</span>
+    </a>
+  </div>
+  <div class="flex flex-col gap-4">
+    {projects.map((project) => (
+      <ProjectCard
+        locale={locale}
+        project={project}
+        level={3}
+        more={project.card.shots.length > 0}
+      />
+    ))}
+  </div>
+</section>

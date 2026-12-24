@@ -1,0 +1,43 @@
+---
+/**
+ * The projects index (MP-PROJECTS-01), as B-projects draws it: `$ ls projects/`, the
+ * `~/projects` title and its line, then every project's card in the content files' order (a
+ * new project file adds a card, MP-PROJECT-11), and `← home` above the footer. Only the first
+ * card's screenshots load at once; the rest wait until they are scrolled near.
+ */
+import { homeOf, wordsFor, type Locale } from '../../i18n';
+import type { Project } from '../../lib/projects';
+import { typeset } from '../../lib/typeset';
+import BackLine from '../BackLine.astro';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  locale: Locale;
+  projects: Project[];
+}
+
+const { locale, projects } = Astro.props;
+const t = wordsFor(locale);
+---
+
+<section class="pt-10 pb-8" data-testid="projects-intro">
+  <p class="m-0 font-mono text-sm leading-normal text-muted" data-testid="projects-prompt">
+    <span class="text-accent">$ </span>
+    {t.projects.prompt}
+  </p>
+  <h1 class="mt-3 mb-0 text-page-title font-semibold">
+    <span class="font-mono font-bold tracking-prompt text-accent">{t.brand.prompt}</span>
+    {t.projects.heading}
+  </h1>
+  <p class="mt-3 mb-0 max-w-lead text-lg leading-body text-muted" data-testid="projects-lead">
+    {typeset(t.projects.intro)}
+  </p>
+</section>
+<section class="pb-2" data-testid="projects-list">
+  <div class="flex flex-col gap-4">
+    {projects.map((project, index) => (
+      <ProjectCard locale={locale} project={project} eager={index === 0} />
+    ))}
+  </div>
+</section>
+<BackLine href={homeOf(locale)} text={t.projects.home} testId="back-home" />

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { listFiles } from './files.ts';
 import {
   addedLines,
@@ -66,6 +66,24 @@ export function scanSite(scan: Scan): void {
     if (NO_WORDS.test(path) || SKIPPED.has(path)) continue;
     if (path.endsWith('.pdf')) scanPdf(scan, path);
     else scanText(scan, path, path, readFileSync(path), false);
+  }
+}
+
+/**
+ * Only the named files (`--files`), read as text whatever their kind, relative to the working
+ * folder: the private monorepo's publish job checks its feed this way before it goes public.
+ * A missing, binary or non-file path fails, so nothing named is skipped unread.
+ */
+export function scanFiles(scan: Scan, paths: string[]): void {
+  for (const path of paths) {
+    const stat = statSync(path, { throwIfNoEntry: false });
+    if (!stat) scan.problems.push(`${path}: not found`);
+    else if (!stat.isFile()) scan.problems.push(`${path}: not a file`);
+    else {
+      const bytes = readFileSync(path);
+      if (looksBinary(bytes)) scan.problems.push(`${path}: not a text file`);
+      else scanText(scan, path, path, bytes, true);
+    }
   }
 }
 

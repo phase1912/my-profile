@@ -3,6 +3,12 @@
  * boards, light from B-cv-desktop. Inlined into <head> (src/scripts/head.ts) so the first
  * paint has them; global.css maps them to Tailwind names (bg-ground, text-muted, border-line…).
  * Only tokens a component uses are defined; a feature that needs another adds it in both themes.
+ * `progress` marks a project in development: dark #F2B84B from B-projects; the light value is not
+ * drawn and is GitHub's attention colour, which keeps 4.5:1 on the light ground and cards.
+ * The home page (B-home): `keyword` colours `const` in the me.ts card (dark #FF9B85; light is
+ * GitHub's keyword red, 5.4:1 on white); `heat-0`..`heat-4` are the heatmap's five steps (none,
+ * under 10, under 25, under 50, 50 and more), dark from the board's logic, light GitHub's own
+ * contribution greens, as the board is dark only.
  */
 :root,
 [data-theme='dark'] {
@@ -19,6 +25,13 @@
   --mp-accent: #5ee0a0;
   --mp-on-accent: #0d1117;
   --mp-tech: #79b8ff;
+  --mp-progress: #f2b84b;
+  --mp-keyword: #ff9b85;
+  --mp-heat-0: #1b2129;
+  --mp-heat-1: #12432d;
+  --mp-heat-2: #1b7a4e;
+  --mp-heat-3: #33b371;
+  --mp-heat-4: #5ee0a0;
 }
 
 [data-theme='light'] {
@@ -35,6 +48,13 @@
   --mp-accent: #1a7f37;
   --mp-on-accent: #ffffff;
   --mp-tech: #0969da;
+  --mp-progress: #9a6700;
+  --mp-keyword: #cf222e;
+  --mp-heat-0: #ebedf0;
+  --mp-heat-1: #9be9a8;
+  --mp-heat-2: #40c463;
+  --mp-heat-3: #30a14e;
+  --mp-heat-4: #216e39;
 }
 
 /* Paper is always light (MP-CV-15): the light theme's values, word for word (a test compares). */
@@ -54,5 +74,12 @@
     --mp-accent: #1a7f37;
     --mp-on-accent: #ffffff;
     --mp-tech: #0969da;
+    --mp-progress: #9a6700;
+    --mp-keyword: #cf222e;
+    --mp-heat-0: #ebedf0;
+    --mp-heat-1: #9be9a8;
+    --mp-heat-2: #40c463;
+    --mp-heat-3: #30a14e;
+    --mp-heat-4: #216e39;
   }
 }

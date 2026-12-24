@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import LegalPage from '../../components/legal/LegalPage.astro';
+import { wordsFor } from '../../i18n';
+import { getCv } from '../../lib/cv';
+import { developerFacts, legalApps, legalPath } from '../../lib/legal';
+import { getProjects } from '../../lib/projects';
+
+const t = wordsFor('uk');
+---
+
+<Base locale="uk" twin={legalPath('en')} title={t.legal.title} description={t.legal.description}>
+  <LegalPage
+    locale="uk"
+    apps={legalApps(getProjects('uk'))}
+    facts={developerFacts(getCv('uk'), 'uk')}
+  />
+</Base>

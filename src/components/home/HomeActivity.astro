@@ -1,0 +1,67 @@
+---
+/**
+ * `02 Activity & now` (MP-HOME-12..14, -18), drawn only when there is a feed — the page leaves
+ * it out without one, never showing zeros or sample data. As B-home draws it: a card with
+ * `$ git log --since <since>`, the heatmap, the commits, pull requests and active days (the
+ * feed's own totals, in the page's number format) and the caption; beside it (under it below
+ * about 1010 px) the open tasks — left out when the feed has no open and no closed task.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { Feed } from '../../lib/feed';
+import { previewTasks } from '../../lib/tasks';
+import { typeset } from '../../lib/typeset';
+import HomeHeatmap from './HomeHeatmap.astro';
+import HomeSectionTitle from './HomeSectionTitle.astro';
+import HomeTasks from './HomeTasks.astro';
+
+interface Props {
+  locale: Locale;
+  feed: Feed;
+}
+
+const { locale, feed } = Astro.props;
+const t = wordsFor(locale).home;
+const tasks = previewTasks(feed.tasks);
+const counts = [
+  { id: 'commits', label: t.activity.counts.commits, value: feed.activity.commits },
+  { id: 'pull-requests', label: t.activity.counts.pullRequests, value: feed.activity.pullRequests },
+  { id: 'active-days', label: t.activity.counts.activeDays, value: feed.activity.activeDays },
+];
+---
+
+<section id="now" aria-labelledby="home-activity" class="pt-4 pb-14" data-testid="home-activity">
+  <div class="mb-6">
+    <HomeSectionTitle id="home-activity" number="02">
+      {t.sections.activity}
+    </HomeSectionTitle>
+  </div>
+  <div class="flex flex-wrap gap-4">
+    <div
+      class="min-w-0 flex-now-card rounded-2xl border border-line bg-surface p-5 md:p-6"
+      data-testid="activity"
+    >
+      <p class="m-0 font-mono text-caption leading-normal text-muted" data-testid="activity-prompt">
+        <span class="text-accent">$ </span>
+        {t.activity.prompt(feed.since)}
+      </p>
+      <HomeHeatmap locale={locale} feed={feed} />
+      <dl class="mt-6 mb-0 grid grid-cols-3 gap-4">
+        {counts.map((count) => (
+          <div>
+            <dt class="text-caption leading-normal text-muted">{count.label}</dt>
+            <dd
+              class="m-0 mt-1 font-mono text-xl leading-normal font-bold md:text-count"
+              data-testid={`count-${count.id}`}
+            >
+              {t.activity.number(count.value)}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-4 mb-0 text-sm leading-compact text-muted" data-testid="activity-caption">
+        {typeset(t.activity.caption)}
+      </p>
+    </div>
+    {tasks.length > 0 && <HomeTasks locale={locale} tasks={tasks} />}
+  </div>
+</section>

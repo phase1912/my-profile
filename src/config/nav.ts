@@ -12,11 +12,11 @@ export interface NavSection {
 
 /**
  * The header's sections in the design's order (MP-SHELL-03..06). Each turns `ready` in the
- * feature that builds its page (cv/ in f4, projects/ in f8, now/ in f10, writing/ in f11),
+ * feature that builds its page (cv/ in f4, projects/ in f7, now/ in f10, writing/ in f11),
  * so the nav never holds a link that leads nowhere.
  */
 export const navSections: readonly NavSection[] = [
-  { id: 'projects', path: '/projects/', ready: false },
+  { id: 'projects', path: '/projects/', ready: true },
   { id: 'now', path: '/now/', ready: false },
   { id: 'writing', path: '/writing/', ready: false },
   { id: 'cv', path: '/cv/', ready: true },

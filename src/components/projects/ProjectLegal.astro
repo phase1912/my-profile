@@ -1,0 +1,46 @@
+---
+/**
+ * The legal row (MP-PROJECT-08, -10): `$ legal --app <slug>` and the app's own pages — privacy,
+ * terms, support and deleting the data or the account — each in a new tab. A service with no
+ * pages of its own (Accounts) shows its note above links to the apps' policies, a list named
+ * for what it holds; at the right as drawn from 768 px, under the prompt on a phone.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { Project } from '../../lib/projects';
+import { typeset } from '../../lib/typeset';
+import LegalLinks from './LegalLinks.astro';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+
+const { locale, project } = Astro.props;
+const t = wordsFor(locale);
+const { note, links } = project.legal;
+---
+
+<section
+  class="mt-14 flex flex-wrap items-center justify-between gap-4 rounded-card border border-line bg-surface px-6 py-5.5"
+  data-testid="project-legal"
+>
+  <p class="m-0 font-mono text-sm leading-normal text-muted">
+    <span class="text-accent">$ </span>
+    {t.project.legalPrompt(project.slug)}
+  </p>
+  {note ? (
+    <div class="flex flex-initial flex-col items-start gap-0.5 text-small md:items-end">
+      <p class="m-0 leading-body text-muted" data-testid="legal-note">
+        {typeset(note)}
+      </p>
+      <LegalLinks
+        locale={locale}
+        links={links}
+        label={t.project.policiesLabel}
+        wrap="md:justify-end"
+      />
+    </div>
+  ) : (
+    <LegalLinks locale={locale} links={links} label={t.footer.legalLabel(project.name)} />
+  )}
+</section>

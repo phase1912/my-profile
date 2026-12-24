@@ -1,0 +1,19 @@
+---
+/**
+ * A home page section's numbered title (`01 Projects`), as B-home draws it: 32 px, the number
+ * in 24 px accent mono, hidden from screen readers, which hear the title only.
+ */
+interface Props {
+  id: string;
+  number: string;
+}
+
+const { id, number } = Astro.props;
+---
+
+<h2 id={id} class="m-0 text-section leading-normal font-semibold tracking-title">
+  <span class="font-mono text-2xl text-accent" aria-hidden="true">
+    {number}{' '}
+  </span>
+  <slot />
+</h2>

@@ -1,0 +1,65 @@
+---
+/**
+ * The block under a project's hero (MP-PROJECT-03, -04, -10): two phone screenshots in a card
+ * (B-project, B-project-life-planner) — or, for a project without screens, its text diagram
+ * (B-project-accounts: `$ cat flow.txt`, one label for screen readers) — beside the facts.
+ * They stand side by side as the board's flex rules allow, one under the other on a phone.
+ * Below 768 px the diagram scrolls sideways inside its card, a fade at its right edge says so,
+ * and its focus ring is drawn inside it so the card never clips it. The screenshots load at
+ * once: they are in the first screen.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import { diagramHtml } from '../../lib/code-block';
+import type { Project } from '../../lib/projects';
+import ProjectFacts from './ProjectFacts.astro';
+import ProjectShot from './ProjectShot.astro';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+
+const { locale, project } = Astro.props;
+const t = wordsFor(locale);
+const { media } = project;
+---
+
+<section class="flex flex-wrap items-stretch gap-6" data-testid="project-overview">
+  {media.kind === 'screenshots' ? (
+    <div
+      role="group"
+      aria-label={t.project.screenshotsLabel}
+      class="flex min-w-0 flex-shots gap-4 rounded-2xl border border-line bg-surface p-4 md:p-6"
+      data-testid="project-shots"
+    >
+      {media.shots.map((shot, index) => (
+        <ProjectShot shot={shot} frame="page" eager priority={index === 0} />
+      ))}
+    </div>
+  ) : (
+    <div
+      class="min-w-0 flex-diagram rounded-2xl border border-line bg-surface"
+      data-testid="project-diagram"
+    >
+      <p class="m-0 border-b border-line px-4 py-3 font-mono text-caption leading-normal text-muted">
+        <span class="text-accent">$ </span>
+        {t.project.diagramPrompt}
+      </p>
+      <div class="relative">
+        <pre
+          role="img"
+          aria-label={media.label}
+          tabindex="0"
+          class="m-0 -outline-offset-2 overflow-x-auto rounded-b-2xl py-5.5 pr-8 pl-6 font-mono text-sm leading-code whitespace-pre text-text-soft md:pr-6"
+          set:html={diagramHtml(media.lines)}
+        />
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 right-0 w-8 rounded-br-2xl bg-linear-to-l from-surface to-transparent md:hidden"
+          data-testid="diagram-fade"
+        ></span>
+      </div>
+    </div>
+  )}
+  <ProjectFacts locale={locale} facts={project.facts} />
+</section>

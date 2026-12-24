@@ -1,0 +1,122 @@
+---
+/**
+ * One project on the projects index (MP-PROJECTS-01) — and on the home page's project list
+ * (f8), which is why the heading level and the "how it's built" link are props. As B-projects
+ * draws it: status, name, text, stack line, the store links that exist (new tab) and the link
+ * to the project page (named after the project for screen readers, `how it's built: Budget
+ * Planner`) beside two screenshots; a project without card screenshots (Accounts) gets the
+ * compact card: smaller name, the stack at the right. The links row is drawn only when it holds
+ * a link (the home's Accounts row has none). On a phone the screenshots go under the text.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import { projectPath, type Project } from '../../lib/projects';
+import { typeset } from '../../lib/typeset';
+import ProjectShot from './ProjectShot.astro';
+import ProjectStatus from './ProjectStatus.astro';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+  /** 2 on the index, 3 under the home page's "Projects" heading. */
+  level?: 2 | 3;
+  /** Whether the card links its project page (`how it's built →`). */
+  more?: boolean;
+  /** True for the first card on a page: its screenshots load at once. */
+  eager?: boolean;
+}
+
+const { locale, project, level = 2, more = true, eager = false } = Astro.props;
+const t = wordsFor(locale);
+const Heading = level === 2 ? 'h2' : 'h3';
+const compact = project.card.shots.length === 0;
+const headingId = `project-card-${project.slug}`;
+const listed = project.stores.filter((store) => store.url !== undefined);
+const link = 'inline-flex min-h-11 items-center leading-normal underline';
+---
+
+<article
+  aria-labelledby={headingId}
+  class:list={[
+    'flex flex-wrap items-center rounded-2xl border border-line bg-surface',
+    compact ? 'justify-between gap-x-8 gap-y-3 p-5 md:px-7 md:py-5.5' : 'gap-8 p-5 md:p-7',
+  ]}
+  data-testid={`project-card-${project.slug}`}
+>
+  <div class:list={['min-w-0', compact ? 'flex-card-compact' : 'flex-card-text']}>
+    <ProjectStatus tone={project.tone} text={project.status.short} testId="card-status" />
+    <Heading
+      id={headingId}
+      class:list={[
+        'mb-0 font-semibold',
+        compact ? 'mt-2 text-job leading-normal' : 'mt-3 text-3xl leading-normal tracking-title',
+      ]}
+    >
+      {typeset(project.name)}
+    </Heading>
+    <p
+      class:list={[
+        'mb-0 text-muted',
+        compact
+          ? 'mt-1.5 text-base leading-body'
+          : 'mt-2.5 max-w-card-text text-lead leading-relaxed',
+      ]}
+      data-testid="card-summary"
+    >
+      {typeset(project.summary)}
+    </p>
+    {!compact && (
+      <p
+        class="mt-4.5 mb-0 font-mono text-caption leading-stack text-text-soft"
+        data-testid="card-stack"
+      >
+        {project.card.stack.join(' · ')}
+      </p>
+    )}
+    {(listed.length > 0 || more) && (
+      <div
+        class:list={[
+          'flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm',
+          compact ? 'mt-2' : 'mt-3.5',
+        ]}
+      >
+        {listed.map((store) => (
+          <a
+            href={store.url}
+            target="_blank"
+            rel="noopener"
+            class={link}
+            data-testid={`card-store-${store.id}`}
+          >
+            <span>
+              {t.project.stores[store.id]} <span aria-hidden="true">↗</span>
+              <span class="sr-only">{t.footer.newTab}</span>
+            </span>
+          </a>
+        ))}
+        {more && (
+          <a
+            href={projectPath(locale, project.slug)}
+            aria-label={t.projects.moreLabel(project.name)}
+            class={link}
+            data-testid="card-more"
+          >
+            <span>
+              {t.projects.more} <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+  {compact ? (
+    <p class="m-0 font-mono text-caption leading-normal text-text-soft" data-testid="card-stack">
+      {project.card.stack.join(' · ')}
+    </p>
+  ) : (
+    <div class="flex min-w-0 flex-card-shots gap-4">
+      {project.card.shots.map((shot, index) => (
+        <ProjectShot shot={shot} frame="card" eager={eager} priority={eager && index === 0} />
+      ))}
+    </div>
+  )}
+</article>

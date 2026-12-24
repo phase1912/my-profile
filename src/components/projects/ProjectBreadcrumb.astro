@@ -1,0 +1,31 @@
+---
+/**
+ * `~/projects / budget-planner` above a project page (MP-PROJECT-01): the first part opens the
+ * projects index in the page's language, the second names this page (`aria-current`). Paths,
+ * the same in both languages; the link gets a 44 x 44 px hit area.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import { projectsPath } from '../../lib/projects';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const t = wordsFor(locale);
+---
+
+<nav
+  aria-label={t.project.breadcrumbLabel}
+  class="pt-5 font-mono text-caption leading-normal text-muted"
+  data-testid="breadcrumb"
+>
+  <a href={projectsPath(locale)} class="hit-area text-muted underline hover:text-accent">
+    {t.project.breadcrumbRoot}
+  </a>{' '}
+  /{' '}
+  <span class="text-text" aria-current="page">
+    {slug}
+  </span>
+</nav>

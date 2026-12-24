@@ -1,0 +1,54 @@
+---
+/**
+ * The legal page's contact block (MP-LEGAL-05, -06), as B-legal draws it — not the footer's:
+ * `$ contact` at 13 px, a line on what to write about, then the e-mail 6 px under it, a
+ * `mailto:` link that opens the mail app (the same address as the footer's, `contactEmail`).
+ * Beside it, the facts a store or a regulator asks for — developer, country, languages, from
+ * the CV through `developerFacts` — label over value; under it once the row is too narrow.
+ */
+import { contactEmail } from '../../config/links';
+import { wordsFor, type Locale } from '../../i18n';
+import type { DeveloperFact } from '../../lib/legal';
+import { typeset } from '../../lib/typeset';
+
+interface Props {
+  locale: Locale;
+  facts: DeveloperFact[];
+}
+
+const { locale, facts } = Astro.props;
+const t = wordsFor(locale);
+---
+
+<section class="mt-4 mb-12 flex flex-wrap gap-4" data-testid="legal-contact">
+  <div
+    class="min-w-0 flex-legal-contact rounded-card border border-line bg-surface p-6"
+    data-testid="legal-contact-card"
+  >
+    <p class="m-0 font-mono text-caption leading-normal text-muted" data-testid="legal-prompt">
+      <span class="text-accent">$ </span>
+      {t.footer.contact}
+    </p>
+    <p class="mt-2.5 mb-0 text-lead leading-body text-text-soft" data-testid="legal-contact-text">
+      {typeset(t.legal.contactText)}
+    </p>
+    <a
+      href={`mailto:${contactEmail}`}
+      class="mt-1.5 inline-flex min-h-11 items-center text-xl leading-normal font-medium underline"
+      data-testid="legal-email"
+    >
+      {contactEmail}
+    </a>
+  </div>
+  <dl
+    class="m-0 flex min-w-0 flex-legal-facts flex-col gap-3.5 rounded-card border border-line bg-surface p-6"
+    data-testid="legal-facts"
+  >
+    {facts.map((fact) => (
+      <div data-testid={`legal-fact-${fact.id}`}>
+        <dt class="font-mono text-xs leading-normal text-muted">{fact.label}</dt>
+        <dd class="mt-0.5 mb-0 ml-0 text-base leading-normal">{typeset(fact.value)}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

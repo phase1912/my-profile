@@ -1,0 +1,36 @@
+---
+/**
+ * A whole project page (MP-PROJECT-01..10), the same template for every project, as B-project
+ * draws it and B-project-life-planner and B-project-accounts fill it: breadcrumb, hero,
+ * screenshots (or the diagram) with the facts, what it does, how it's built, milestones, the
+ * legal row, and `← all projects` above the shared footer (owner's card 5). Every block comes
+ * from the project's content file in the page's language.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import { projectsPath, type Project } from '../../lib/projects';
+import BackLine from '../BackLine.astro';
+import ProjectBreadcrumb from './ProjectBreadcrumb.astro';
+import ProjectBuilt from './ProjectBuilt.astro';
+import ProjectFeatures from './ProjectFeatures.astro';
+import ProjectHero from './ProjectHero.astro';
+import ProjectLegal from './ProjectLegal.astro';
+import ProjectMilestones from './ProjectMilestones.astro';
+import ProjectOverview from './ProjectOverview.astro';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+
+const { locale, project } = Astro.props;
+const t = wordsFor(locale);
+---
+
+<ProjectBreadcrumb locale={locale} slug={project.slug} />
+<ProjectHero locale={locale} project={project} />
+<ProjectOverview locale={locale} project={project} />
+<ProjectFeatures locale={locale} features={project.features} />
+<ProjectBuilt locale={locale} project={project} />
+<ProjectMilestones locale={locale} milestones={project.milestones} />
+<ProjectLegal locale={locale} project={project} />
+<BackLine href={projectsPath(locale)} text={t.project.back} testId="back-projects" />

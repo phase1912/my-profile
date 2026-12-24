@@ -20,6 +20,9 @@
 @import '@fontsource/jetbrains-mono/latin-ext-700.css';
 @import '@fontsource/jetbrains-mono/cyrillic-700.css';
 
+/* The home page's motion, flex columns and heatmap grid (f8). */
+@import './home.css';
+
 /* Only the tokens below exist as colours: Tailwind's own palette is switched off. */
 @theme {
   --color-*: initial;
@@ -39,6 +42,13 @@
   --color-accent: var(--mp-accent);
   --color-on-accent: var(--mp-on-accent);
   --color-tech: var(--mp-tech);
+  --color-progress: var(--mp-progress);
+  --color-keyword: var(--mp-keyword);
+  --color-heat-0: var(--mp-heat-0);
+  --color-heat-1: var(--mp-heat-1);
+  --color-heat-2: var(--mp-heat-2);
+  --color-heat-3: var(--mp-heat-3);
+  --color-heat-4: var(--mp-heat-4);
 }
 
 /* Type, spacing and radii the boards use that Tailwind's scale lacks. */
@@ -70,6 +80,39 @@
   --leading-normal: normal;
   --leading-relaxed: 1.6;
   --spacing-icon: 1.125rem;
+  /* The project pages and the index (B-project, B-projects): titles, the hero's line, cards. */
+  --text-project: clamp(2.5rem, 5.5vw, 4.25rem);
+  --text-project--line-height: 1.02;
+  --text-project--letter-spacing: -0.03em;
+  --text-page-title: clamp(2.375rem, 5vw, 3.75rem);
+  --text-page-title--line-height: 1.05;
+  --text-page-title--letter-spacing: -0.03em;
+  --text-tagline: 1.3125rem;
+  --tracking-title: -0.02em;
+  --tracking-prompt: -0.04em;
+  --leading-stack: 1.7;
+  --leading-code: 1.85;
+  --radius-card: 0.875rem;
+  /* A card's inner corner (14 px less its 1 px border): the legal card's last row. */
+  --radius-card-inner: 0.8125rem;
+  --radius-shot: 1.125rem;
+  --container-tagline: 38.75rem;
+  --container-card-text: 28.75rem;
+  --container-lead: 42.5rem;
+  /* The home page (B-home): section titles, counts, the me.ts card, heatmap cells. */
+  --text-section: 2rem;
+  --text-count: 1.625rem;
+  --leading-snippet: 1.75;
+  --radius-cell: 0.1875rem;
+  /*
+   * `whoami`: six JetBrains Mono glyphs of 0.6 em. Not `6ch`: the font's subset faces carry no
+   * unicode-range, so the browser measures `ch` on the Cyrillic face, which lacks "0" (0.5 em).
+   */
+  --spacing-typed: 3.6em;
+  --spacing-cursor: 0.55em;
+  --spacing-cursor-height: 1.15em;
+  /* A wrapped code line goes on four glyphs in, under its key (the me.ts card). */
+  --spacing-hang: 2.4em;
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
@@ -90,6 +133,94 @@
 
 @utility flex-cv-aside {
   flex: 1 1 18.75rem;
+}
+
+/*
+ * The project pages' and the index's flex columns, as B-project and B-projects lay them out:
+ * hero text 1 1 520px, screenshots 2 1 520px beside the facts 1 1 300px, each screenshot
+ * 1 1 200px; "how it's built" text 1 1 420px beside the tree 1 1 440px; a card's text
+ * 1 1 360px beside its screenshots 0 1 432px (each 1 1 140px), a compact card's 1 1 420px.
+ * The boards size boxes by their content (`content-box`), so a basis here adds the box's own
+ * padding and border: screenshots 520 + 48 + 2, facts 300 + 48 + 2; Accounts' diagram (no
+ * padding), the tree and a card's screenshot + 2.
+ */
+@utility flex-hero {
+  flex: 1 1 32.5rem;
+}
+
+@utility flex-shots {
+  flex: 2 1 35.625rem;
+}
+
+@utility flex-diagram {
+  flex: 2 1 32.625rem;
+}
+
+@utility flex-facts {
+  flex: 1 1 21.875rem;
+}
+
+@utility flex-shot {
+  flex: 1 1 12.5rem;
+}
+
+@utility flex-built-text {
+  flex: 1 1 26.25rem;
+}
+
+@utility flex-built-tree {
+  flex: 1 1 27.625rem;
+}
+
+@utility flex-card-text {
+  flex: 1 1 22.5rem;
+}
+
+@utility flex-card-shots {
+  flex: 0 1 27rem;
+}
+
+@utility flex-card-shot {
+  flex: 1 1 8.875rem;
+}
+
+@utility flex-card-compact {
+  flex: 1 1 26.25rem;
+}
+
+/* Grids that fill the row with as many columns as fit (300 / 220 px), one on a narrow phone. */
+@utility grid-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18.75rem, 100%), 1fr));
+}
+
+@utility grid-milestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13.75rem, 100%), 1fr));
+}
+
+/*
+ * The legal page (B-legal): the app cards in as many 320 px columns as fit, one on a narrow
+ * phone; the contact card 2 1 420px beside the facts 1 1 280px, each basis plus its 48 px of
+ * padding and 2 px of border, as the board sizes boxes by their content.
+ */
+@utility grid-legal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+}
+
+@utility flex-legal-contact {
+  flex: 2 1 29.375rem;
+}
+
+@utility flex-legal-facts {
+  flex: 1 1 20.625rem;
+}
+
+/* The `tree` block: the padded names in one column, the notes wrapping in their own. */
+@utility grid-tree {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
 }
 
 /* Starts a new line inside running text: the phone CV's languages, two to a line. */

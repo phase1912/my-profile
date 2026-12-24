@@ -1,0 +1,21 @@
+---
+/**
+ * A project page's numbered section title (`01 What it does`), as B-project draws it: the
+ * number in accent mono, hidden from screen readers, which hear the title only.
+ */
+interface Props {
+  id: string;
+  number: string;
+  /** The gap under the title: 20 px, or 16 px above "How it's built"'s text. */
+  gap?: 'mb-5' | 'mb-4';
+}
+
+const { id, number, gap = 'mb-5' } = Astro.props;
+---
+
+<h2 id={id} class:list={['mt-0 text-3xl leading-normal font-semibold tracking-title', gap]}>
+  <span class="font-mono text-job text-accent" aria-hidden="true">
+    {number}{' '}
+  </span>
+  <slot />
+</h2>

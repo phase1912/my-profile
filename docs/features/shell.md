@@ -22,20 +22,25 @@ inventory `MP-SHELL`).
 - Nav: the sections in `src/config/nav.ts` (`projects/`, `now/`, `writing/`, `cv/`). A section
   shows only when its `ready` flag is true, which the feature that builds its page sets; while
   none is ready neither the nav nor the menu button is rendered, so no link leads nowhere.
-  Ready today: `cv/` (f4).
-- Nav links are muted (accent on hover). The section the page lies in (`isCurrentSection`:
-  `/cv/` and `/uk/cv/`, with or without the trailing slash) is accent-coloured, bold and
-  carries `aria-current="page"` (MP-SHELL-06, -07), in the nav and in the phone menu.
+  Ready today: `projects/` (f7, `docs/features/projects.md`) and `cv/` (f4), so the phone
+  menu's first row, where opening it puts the focus, is `projects/`.
+- Nav links are muted (accent on hover), in the nav and the phone menu alike: the boards' text
+  colour on them came from a global `a` rule, not a decision. The section the page lies in (`isCurrentSection`:
+  `/cv/` and `/uk/cv/`, `/projects/` and every page under it in both languages, with or
+  without the trailing slash) is accent-coloured, bold and carries `aria-current="page"`
+  (MP-SHELL-03, -06, -07), in the nav and in the phone menu.
 - **Phone menu (MP-SHELL-11, `PhoneMenu.astro`, `src/scripts/menu.ts`):** a `<details>` whose
   borderless 44 × 44 summary (three lines; a cross while open) ends the phone row and opens a
   panel just under the header's hairline on the page ground: the prompt `$ ls ~/` (hidden from
   screen readers), then each ready section as a full-width 48 px mono row between `line-soft`
-  hairlines inside the gutter, the last row closing with `line`, then 16 px of solid ground so
-  the page never shows under the rule; the panel draws no edge-to-edge line. The panel is not drawn on the boards; it follows the header's Console style. Without
+  hairlines inside the gutter, the last row closing with `line`, then solid ground down to the
+  bottom of the screen (at least the screen's height under the header), so no part of the page
+  shows under the open menu; the panel draws no edge-to-edge line. The panel is not drawn on the boards; it follows the header's Console style. Without
   JavaScript the browser opens and closes it, so a phone reaches every section. The script adds
   `aria-expanded` (the label stays "Menu" / "Меню"; `aria-controls="phone-menu"`); opening moves
   focus to the first row; Escape or the summary again closes it and focus returns to the
-  summary; a tap outside closes it (focus returns to the summary when it would fall to the page);
+  summary; a tap on the panel's blank ground closes it (the open panel covers the page below the header) (focus returns to the summary
+  when it would fall to the page);
   Tab past the last row closes it; choosing a row closes it and opens the page; widening past
   768 px closes it; Back never restores it open. From 768 px it does not show.
 - Theme button (MP-SHELL-09): sun while dark, moon while light; its `aria-label` says what it will
@@ -85,14 +90,25 @@ and English, the toggle still works for the open page, and no error is thrown.
   44 px tall with the `hit-area` utility; the address lives in `contactEmail`
   (`src/config/links.ts`) and is the same in both languages. Cloudflare Email Routing forwards
   it to the owner (`docs/setup.md`). Then GitHub and LinkedIn (MP-SHELL-14).
-- Legal links per app (MP-SHELL-15), from `src/config/links.ts`: Budget Planner
-  budget.gaurastudio.com `/privacy`, `/terms`, `/help`; Life Planner family.gaurastudio.com
-  `/privacy`, `/terms`, `/support`. Columns as drawn: contact `2 1 280px`, each app `1 1 200px`;
-  the links never break inside a word.
+- Legal links per app (MP-SHELL-15): Budget Planner budget.gaurastudio.com `/privacy`,
+  `/terms`, `/help`; Life Planner family.gaurastudio.com `/privacy`, `/terms`, `/support`. They
+  come from the project files (`legal.links`) through `footerApps` (`src/lib/legal.ts`), which
+  `Base.astro` passes in: the same addresses as the legal page and the project pages, so the
+  three cannot disagree. Each column is an app with `legal.page`, labelled by its folder
+  (`budget-planner/`), in the projects' order. Columns as drawn: contact `2 1 280px`, each app
+  `1 1 200px`; the links never break inside a word.
 - Every footer link but the e-mail opens in a new tab with `rel="noopener"`.
-- Copyright line (MP-SHELL-18).
+- Copyright line (MP-SHELL-18), with `legal & support` (`правова інформація і підтримка`,
+  MP-LEGAL-08) in the same row: a link to the legal page of the page's language (`/legal/`,
+  `/uk/legal/`; the bilingual 404 links the English one), muted mono 13 px and underlined, accent
+  on hover, with the `hit-area` utility, and `aria-current="page"` on the legal page itself.
+  `B-status` draws this link at the left of its short footer with the © at the right; the full
+  footer keeps B-home's row (the © at the left, where every board puts it), so the link takes
+  the free right side (decided 2026-12-24). On a phone it wraps under the ©. How
+  the page works: `docs/features/legal.md`.
 - A page's own extra line ("updated", "rss", "← all projects") goes at the end of its content,
-  above the footer.
+  above the footer; the back lines (`← all projects`, `← home`) are `BackLine.astro`, with the
+  boards' 1 px rule 56 px under the last block and the link 24 px under it.
 - Header and footer are not printed (`print:hidden`); printing is always light (`@media print`
   in `tokens.css` repeats the light theme, a test keeps the two equal).
 

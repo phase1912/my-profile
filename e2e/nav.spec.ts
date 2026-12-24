@@ -69,7 +69,7 @@ test('MP-SHELL-06 MP-SHELL-07 cv/ is in the nav and current on the CV pages only
   await expect(page).toHaveURL('/cv/');
 });
 
-test('MP-SHELL-11 the phone menu opens, leads to the CV and closes on Escape or a tap outside (criterion 7)', async ({
+test('MP-SHELL-11 the phone menu opens, leads to the CV and closes on Escape or a tap on its ground (criterion 7)', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 800 });
@@ -90,8 +90,9 @@ test('MP-SHELL-11 the phone menu opens, leads to the CV and closes on Escape or 
     'aria-label',
     'Menu',
   );
-  const row = panel.getByRole('link', { name: 'cv/' });
-  await expect(row).toBeFocused();
+  // Opening moves focus to the first row: projects/ since f7 (MP-SHELL-03).
+  await expect(panel.getByRole('link')).toHaveText(['projects/', 'cv/']);
+  await expect(panel.getByRole('link', { name: 'projects/' })).toBeFocused();
   await expectPanelShape(page);
 
   await page.keyboard.press('Escape');
@@ -99,9 +100,11 @@ test('MP-SHELL-11 the phone menu opens, leads to the CV and closes on Escape or 
   await expect(button).toBeFocused();
   await expect(button).toHaveAttribute('aria-expanded', 'false');
 
+  // The panel covers the page; a tap on its blank ground below the rows closes it.
   await button.click();
   await expect(panel).toBeVisible();
-  await page.getByTestId('intro').click();
+  const ground = await rect(panel);
+  await panel.click({ position: { x: 30, y: ground.height - 40 } });
   await expect(panel).toBeHidden();
   await expect(button).toBeFocused();
 
@@ -127,7 +130,7 @@ test('MP-SHELL-11 Tab past the last section closes the menu', async ({ page }) =
   await page.goto('/cv/');
   const { button, panel } = menu(page);
   await button.click();
-  await expect(panel.getByRole('link', { name: 'cv/' })).toBeFocused();
+  await expect(panel.getByRole('link', { name: 'projects/' })).toBeFocused();
   await page.getByTestId('cv-contact-email').focus();
   await expect(panel).toBeHidden();
   await expect(button).toHaveAttribute('aria-expanded', 'false');
@@ -161,14 +164,16 @@ test('MP-SHELL-11 the phone menu works from the keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(panel).toBeVisible();
   await expect(button).toHaveAttribute('aria-expanded', 'true');
-  await expect(panel.getByRole('link', { name: 'cv/' })).toBeFocused();
+  await expect(panel.getByRole('link', { name: 'projects/' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(panel).toBeHidden();
   await expect(button).toBeFocused();
   await page.keyboard.press('Space');
   await expect(panel).toBeVisible();
+  // The script moves focus to the first row once the panel opens; Enter then opens that row.
+  await expect(panel.getByRole('link', { name: 'projects/' })).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL('/uk/cv/');
+  await expect(page).toHaveURL('/uk/projects/');
 });
 
 test('MP-SHELL-11 the 404 has the menu; nothing in it is current', async ({ page }) => {
@@ -179,4 +184,33 @@ test('MP-SHELL-11 the 404 has the menu; nothing in it is current', async ({ page
   await expect(panel).toBeVisible();
   await expect(panel.getByRole('link', { name: 'cv/' })).not.toHaveAttribute('aria-current');
   await expect(panel.getByRole('link', { name: 'cv/' })).toHaveAttribute('href', '/cv/');
+});
+
+test('MP-SHELL-11 the open menu covers the page under the header; the rows not open are muted', async ({
+  page,
+}) => {
+  for (const path of ['/projects/budget-planner/', '/uk/cv/', '/']) {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(path);
+    await menu(page).button.click();
+    const panel = menu(page).panel;
+    await expect(panel).toBeVisible();
+    // Every point from the header's rule to the bottom of the screen is the panel, not the page.
+    const uncovered = await panel.evaluate((el) => {
+      const top = (document.querySelector('header') as HTMLElement).getBoundingClientRect().bottom;
+      const misses: string[] = [];
+      for (let y = Math.ceil(top) + 1; y < window.innerHeight; y += 8) {
+        for (const x of [5, 187, 370]) {
+          if (!el.contains(document.elementFromPoint(x, y))) misses.push(`${x},${y}`);
+        }
+      }
+      return misses;
+    });
+    expect(uncovered, `${path}: the page shows under the open menu`).toEqual([]);
+    const rows = panel.getByRole('link');
+    for (const row of await rows.all()) {
+      const current = (await row.getAttribute('aria-current')) === 'page';
+      await expect(row).toHaveCSS('color', current ? COLOURS.darkAccent : COLOURS.darkMuted);
+    }
+  }
 });

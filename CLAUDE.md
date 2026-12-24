@@ -17,17 +17,20 @@ both copies in one commit.
 | `src/i18n/`              | Interface words (`en.ts`, `uk.ts` typed as `en`) and path helpers        |
 | `src/config/`            | Nav sections (`ready` flag) and outside links                            |
 | `src/content/cv/`        | The CV, one JSON file per language (`docs/features/cv.md`)               |
-| `src/lib/`               | Data loaders, schemas and wording (`getCv`, `cv-format`)                 |
+| `src/content/projects/`  | One JSON file per project and language (`docs/features/projects.md`)     |
+| `src/assets/projects/`   | Project screenshots: 720 px JPEGs, no metadata, under 250 KB             |
+| `src/lib/`               | Loaders, schemas, wording (`getCv`, `getFeed`, `getProjects`, `typeset`) |
+| `src/data/`              | Git-ignored: the nightly data feed `npm run feed:pull` writes            |
 | `src/styles/tokens.css`  | Colour tokens for both themes, mapped into Tailwind in `global.css`      |
-| `src/scripts/`           | The only client code: theme, language memory, phone menu                 |
+| `src/scripts/`           | The only client code: theme, language memory, phone menu, typing switch  |
 | `e2e/`                   | Playwright, one test per acceptance criterion, named by its inventory id |
 | `tests/`                 | Vitest for helpers and scripts                                           |
-| `scripts/`               | The checks, the smoke test, build steps (headers, CV PDF), `pdf:private` |
+| `scripts/`               | Checks, smoke test, build steps, `pdf:private`, `feed:pull`              |
 | `tools/deploy/`          | The deploy job's own locked wrangler; nothing else installs it           |
 | `.githooks/`             | Local stop-list guards on commit messages and pushes                     |
 | `public/_headers`        | Security headers for Cloudflare Pages; the build fills in the CSP hashes |
 | `docs/mvp/my-profile/`   | Inventory, decisions, plans, progress                                    |
-| `docs/features/`         | How each area works today                                                |
+| `docs/features/`         | How each area works today (`projects.md`: the projects pages)            |
 
 ## Commands
 
@@ -35,6 +38,11 @@ both copies in one commit.
   build prints the CV PDFs with Chromium.
 - `npm run dev` — port 4330. `npm run preview` — serves `dist/` on port 4331. Never use 5173
   or 4321, and never stop a process you did not start.
+- `npm run feed:pull` — copies the data feed (`feed.json` in the public repository
+  `phase1912/my-profile-data`, written nightly by the private monorepo) to the git-ignored
+  `src/data/feed.json`; "no feed yet" without one.
+  The build reads it through `getFeed()` and fails on a feed that breaks its schema
+  (`docs/features/feed.md`); `FEED_FILE` names another file.
 - `npm run build` also prints `dist/cv/cv-bohdan-razhyk-{en,uk}.pdf` from internal print
   templates it then deletes, and writes their text to `dist-pdf-text/` for `check:content`
   (`docs/features/cv.md`).
@@ -51,8 +59,9 @@ both copies in one commit.
   Never print, copy or commit that list; the check reports entry numbers only. The git hooks
   in `.githooks` (turned on by `npm install`) run it on commit messages and before a push, and
   refuse a staged document before a commit.
-- CI (`.github/workflows/ci.yml`) runs the same checks and deploys to Cloudflare Pages; how
-  it works is in `docs/features/delivery.md`, the owner's one-time setup in `docs/setup.md`.
+- CI (`.github/workflows/ci.yml`) runs the same checks and deploys to Cloudflare Pages, on
+  pull requests, pushes to `main` and every night on `main` (the feed); how it works is in
+  `docs/features/delivery.md`, the owner's one-time setup in `docs/setup.md`.
   The Cloudflare token and the stop list stay out of every step that runs the site's npm
   dependencies; branch protection requires only the `CI result` check.
 

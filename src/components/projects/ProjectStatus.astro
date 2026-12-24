@@ -1,0 +1,30 @@
+---
+/**
+ * A project's status line, as B-projects and B-project draw it: `● live on Google Play` in the
+ * accent while a project is live, `◐ in development` in amber (`progress`) while it is being
+ * built. The mark is decoration, hidden from screen readers, which hear the words only. The
+ * legal page's cards draw it a size smaller (`small`: 12 px, as B-legal does).
+ */
+import { typeset } from '../../lib/typeset';
+
+interface Props {
+  tone: 'live' | 'progress';
+  text: string;
+  testId: string;
+  small?: boolean;
+}
+
+const { tone, text, testId, small = false } = Astro.props;
+---
+
+<p
+  class:list={[
+    'm-0 font-mono leading-normal',
+    small ? 'text-xs' : 'text-caption',
+    tone === 'live' ? 'text-accent' : 'text-progress',
+  ]}
+  data-testid={testId}
+>
+  <span aria-hidden="true">{tone === 'live' ? '●' : '◐'} </span>
+  {typeset(text)}
+</p>

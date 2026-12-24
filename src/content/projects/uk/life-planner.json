@@ -1,0 +1,194 @@
+{
+  "order": 2,
+  "name": "Life Planner",
+  "tone": "progress",
+  "status": {
+    "short": "у розробці",
+    "long": "у розробці"
+  },
+  "summary": "Сімейний планувальник: календар, списки, документи й плани, спільні для всієї сім’ї, та асистент, який допомагає їх вести. Облікові записи й сім’ї — спільні з Budget Planner.",
+  "tagline": "Дні, списки й документи сім’ї в одному місці — для сімей, які живуть у Польщі. Облікові записи й сім’ї в нього спільні з Budget Planner.",
+  "stores": [
+    {
+      "id": "google-play"
+    },
+    {
+      "id": "app-store"
+    }
+  ],
+  "card": {
+    "stack": [".NET", "Python", "React", "PostgreSQL", "Capacitor"],
+    "shots": [
+      {
+        "image": "life-planner-today.jpg",
+        "alt": "Life Planner: день сім’ї"
+      },
+      {
+        "image": "life-planner-lists.jpg",
+        "alt": "Life Planner: спільний список покупок"
+      }
+    ]
+  },
+  "media": {
+    "kind": "screenshots",
+    "shots": [
+      {
+        "image": "life-planner-today.jpg",
+        "alt": "Life Planner: день сім’ї"
+      },
+      {
+        "image": "life-planner-lists.jpg",
+        "alt": "Life Planner: спільний список покупок"
+      }
+    ]
+  },
+  "facts": [
+    {
+      "id": "started",
+      "label": "початок",
+      "value": "Листопад 2026"
+    },
+    {
+      "id": "platforms",
+      "label": "платформи",
+      "value": "Веб, iPhone і Android"
+    },
+    {
+      "id": "stores",
+      "label": "магазини",
+      "value": "Незабаром — спершу Google Play"
+    },
+    {
+      "id": "languages",
+      "label": "мови",
+      "value": "Англійська, українська, польська, російська"
+    },
+    {
+      "id": "accounts",
+      "label": "облікові записи",
+      "value": "Один вхід із Budget Planner"
+    },
+    {
+      "id": "made-for",
+      "label": "для кого",
+      "value": "Сім’ї, які живуть у Польщі"
+    }
+  ],
+  "features": [
+    {
+      "id": "calendar",
+      "title": "Сімейний календар",
+      "text": "Події для однієї людини чи кількох: спільні, показані лише як «зайнято» або приватні. Щотижневі заняття, хто везе й що взяти, з позначеними святами й шкільними канікулами Польщі."
+    },
+    {
+      "id": "lists",
+      "title": "Списки, що ділять роботу",
+      "text": "Список покупок, написаний однією фразою й розкладений за відділами магазину, меню на тиждень, чесно поділені хатні справи, подарунки й списки бажань."
+    },
+    {
+      "id": "papers",
+      "title": "Документи й терміни",
+      "text": "Документи й листи, прочитані з фото чи PDF; зберігаються лише поля, ніколи не фото. Їхні дати потрапляють у календар із нагадуваннями."
+    },
+    {
+      "id": "helpers",
+      "title": "Помічники й гості",
+      "text": "Няня чи бабуся бачать лише те, що дозволяє сім’я; родичі отримують гостьове посилання з днями народження й вибраними для них подіями."
+    },
+    {
+      "id": "own-space",
+      "title": "Мій власний простір",
+      "text": "Мій день, завдання, звички, цілі й вечірній щоденник — лише для мене, навіть не для сім’ї."
+    },
+    {
+      "id": "talk",
+      "title": "Обговорення й асистент",
+      "text": "Відповіді під подією, документом чи списком покупок, зі згадками. Сімейний асистент відповідає з власних календаря, списків і документів сім’ї, щойно хтось із дорослих його ввімкне."
+    }
+  ],
+  "built": {
+    "text": "Life Planner живе в тому самому монорепозиторії, що й Budget Planner, і збудований на спільних пакетах: вхід, дизайн-токени, частини інтерфейсу та клієнт API. Одна кодова база на React обслуговує веб і обидві мобільні платформи через Capacitor, а нативні частини — Swift на iPhone (календарі через EventKit, розширення для надсилання, віджет) і Java на Android (надсилання в застосунок, віджети). Облікові записи й сім’ї надходять зі спільного сервісу Accounts, а бекенд переходить із Python на .NET, поки застосунок працює.",
+    "stack": [
+      ".NET 10",
+      "Python · FastAPI",
+      "React",
+      "MobX",
+      "TypeScript",
+      "Capacitor",
+      "Swift · Java",
+      "PostgreSQL",
+      "Google Cloud",
+      "Terraform",
+      "GitHub Actions"
+    ],
+    "listing": "tree",
+    "column": 12,
+    "tree": [
+      {
+        "path": "frontend/",
+        "note": "React · MobX · Capacitor → веб, iPhone, Android"
+      },
+      {
+        "path": "backend/",
+        "note": "Python · FastAPI, перехід на .NET 10"
+      },
+      {
+        "path": "design/",
+        "note": "іконка застосунку"
+      },
+      {
+        "path": "docs/",
+        "note": "як працює кожна функція"
+      },
+      {
+        "path": "infra/",
+        "note": "Google Cloud · Terraform"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "date": "2026-11-10",
+      "title": "Перший коміт"
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Один вхід із Budget Planner"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Початок переходу на .NET"
+    },
+    {
+      "date": null,
+      "title": "Life Planner у Google Play"
+    }
+  ],
+  "legal": {
+    "page": {
+      "line": "Сімейний планувальник"
+    },
+    "links": [
+      {
+        "id": "privacy",
+        "label": "Політика конфіденційності",
+        "url": "https://family.gaurastudio.com/privacy"
+      },
+      {
+        "id": "terms",
+        "label": "Умови використання",
+        "url": "https://family.gaurastudio.com/terms"
+      },
+      {
+        "id": "support",
+        "label": "Підтримка",
+        "url": "https://family.gaurastudio.com/support"
+      },
+      {
+        "id": "delete",
+        "label": "Видалити обліковий запис",
+        "url": "https://family.gaurastudio.com/delete-account"
+      }
+    ]
+  }
+}

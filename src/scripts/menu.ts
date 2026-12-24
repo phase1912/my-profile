@@ -1,9 +1,9 @@
 /**
  * The phone menu (MP-SHELL-11) on top of its `<details>`, which already opens and closes
  * without JavaScript. Adds `aria-expanded` to the summary; opening moves focus to the first
- * section; Escape closes it and returns focus to the summary; a tap outside, Tab past the last
- * section, a choice or widening past 768 px closes it. Does nothing on a page without the
- * menu (no ready section).
+ * section; Escape closes it and returns focus to the summary; a tap outside or on the panel's
+ * blank ground, Tab past the last section, a choice or widening past 768 px closes it. Does
+ * nothing on a page without the menu (no ready section).
  */
 export function initMenu(): void {
   const menu = document.querySelector<HTMLDetailsElement>('details[data-menu]');
@@ -29,8 +29,10 @@ export function initMenu(): void {
     if (menu.open) panel.querySelector<HTMLElement>('a')?.focus();
     else refocusIfLost();
   });
+  // A choice closes it; so does a tap on the panel's blank ground, which covers the page.
   panel.addEventListener('click', (event) => {
-    if ((event.target as Element | null)?.closest('a')) close();
+    const target = event.target as Element | null;
+    if (target === panel || target?.closest('a')) close();
   });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !menu.open) return;

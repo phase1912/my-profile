@@ -8,7 +8,18 @@ import { BEACON_TAG, startStaticSite, type StaticSite } from './static-server';
 
 const BEACON_URL = 'https://static.cloudflareinsights.com/beacon.min.js';
 const REPORT_URL = 'https://cloudflareinsights.com/cdn-cgi/rum';
-const PAGES = ['/', '/uk/', '/cv/', '/uk/cv/', '/no-such-page/'];
+const PAGES = [
+  '/',
+  '/uk/',
+  '/cv/',
+  '/uk/cv/',
+  '/projects/',
+  '/uk/projects/',
+  '/projects/accounts/',
+  '/legal/',
+  '/uk/legal/',
+  '/no-such-page/',
+];
 
 /**
  * Starts recording CSP violations, script errors, console errors and failed asset loads
@@ -121,7 +132,9 @@ test('f2 criterion 9 pages load with no CSP violation; theme, language and menu 
   await expect(page.getByTestId('menu-panel')).toBeVisible();
   // Only the menu script sets aria-expanded and moves focus; <details> alone does neither.
   await expect(page.getByTestId('menu-button')).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.getByTestId('menu-panel').getByRole('link', { name: 'cv/' })).toBeFocused();
+  await expect(
+    page.getByTestId('menu-panel').getByRole('link', { name: 'projects/' }),
+  ).toBeFocused();
   expect(problems).toEqual([]);
 });
 

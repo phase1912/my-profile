@@ -31,7 +31,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/projects.spec.ts
     note: "index page is not drawn: see MP-PROJECTS"
   - id: MP-SHELL-04
     kind: control

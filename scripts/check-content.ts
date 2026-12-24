@@ -14,13 +14,19 @@
  *   and the given commits, without `dist/` or the disk;
  * - `--message-file <path>` one commit message (commit-msg);
  * - `--staged-documents` only that no document (PDF, office file) is staged (pre-commit; needs
- *   no stop list).
- * Any document git holds — in the tip, the index or a checked commit — fails too.
- * Exits 1 on any finding.
+ *   no stop list);
+ * - `--files <path…>` only the named files (paths up to the next `--` option, relative to the
+ *   working folder), read as text: no `dist/`, no git, no disk scan. The private monorepo's
+ *   `check` job runs `node scripts/check-content.ts --files feed.json` from a checkout of this
+ *   repository's `main`, with `STOP_WORDS_B64` and its `.nvmrc` Node but no `npm ci`, before its
+ *   `push` job publishes the data feed (f6, MP-TASKS-09); a missing or binary file fails.
+ * Any document git holds — in the tip, the index or a checked commit — fails too (not with
+ * `--files`). Exits 1 on any finding.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import {
   scanDocuments,
+  scanFiles,
   scanHistory,
   scanMessageFile,
   scanSite,
@@ -38,6 +44,15 @@ const LOCAL_LIST = 'private/stop-words.txt';
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
   return index === -1 ? undefined : argv[index + 1];
+}
+
+/** The paths after `--files`, up to the next option; undefined without `--files`. */
+function namedFiles(argv: string[]): string[] | undefined {
+  const index = argv.indexOf('--files');
+  if (index === -1) return undefined;
+  const rest = argv.slice(index + 1);
+  const end = rest.findIndex((arg) => arg.startsWith('--'));
+  return end === -1 ? rest : rest.slice(0, end);
 }
 
 /** Reads the list without ever printing it. */
@@ -83,6 +98,11 @@ function stagedDocuments(): number {
 
 function main(argv: string[]): number {
   if (argv.includes('--staged-documents')) return stagedDocuments();
+  const files = namedFiles(argv);
+  if (files?.length === 0) {
+    console.error('check:content failed: --files needs at least one file');
+    return 1;
+  }
   let entries: StopEntry[];
   try {
     entries = stopList();
@@ -93,7 +113,9 @@ function main(argv: string[]): number {
   }
   const scan: Scan = { entries, matches: [], problems: [], count: 0 };
   const messageFile = option(argv, '--message-file');
-  if (messageFile) {
+  if (files) {
+    scanFiles(scan, files);
+  } else if (messageFile) {
     scanMessageFile(scan, messageFile);
   } else {
     if (!argv.includes('--repo')) scanSite(scan);

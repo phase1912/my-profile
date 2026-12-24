@@ -5,14 +5,16 @@ GitHub setup is in `../setup.md`.
 
 ## CI (`.github/workflows/ci.yml`)
 
-Runs on every pull request, every push to `main` and by hand (**Run workflow**), on
-GitHub-hosted runners; branches reach CI through their pull request (the epic's PR is opened
-as a draft early). Runs of the same pull request (or of `main`) replace each other, except on
-`main`, where a run is never cut short mid-deploy. Five jobs:
+Runs on every pull request, every push to `main`, every night on `main` (`schedule`, 04:23
+UTC, below) and by hand (**Run workflow**), on GitHub-hosted runners; branches reach CI
+through their pull request (the epic's PR is opened as a draft early). Runs of the same pull
+request (or of `main`) replace each other, except on `main`, where a run is never cut short
+mid-deploy (a nightly run waits behind a running one). Five jobs:
 
-1. **Site address** — decides whether the run deploys: `main` (a push or a run by hand →
-   production) or a pull request whose branch is in this repository (a preview), never a
-   Dependabot run, and only when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` exist;
+1. **Site address** — decides whether the run deploys: `main` (a push, the nightly schedule or
+   a run by hand → production) or a pull request whose branch is in this repository (a
+   preview), never a Dependabot run (a scheduled run is never counted as one, whichever account
+   last touched the schedule), and only when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` exist;
    otherwise it ends with the notice "Deploy skipped" (an error instead once the variable
    `DEPLOY_ENABLED` is `true`, except for Dependabot). When it deploys, it reads the Pages
    project `bohdan-razhyk` through the Cloudflare API with `curl` and creates it with production
@@ -23,8 +25,9 @@ as a draft early). Runs of the same pull request (or of `main`) replace each oth
    `check` (astro check, TypeScript strict), Playwright install (Chromium and WebKit with their
    system packages — **before** the tests and the build: the build prints the CV PDFs with
    Chromium, and a Vitest test runs a whole deploy build), `test` (Vitest), `check:i18n`,
-   `build`, `test:e2e` (Chromium and WebKit on an iPhone screen, against its own preview
-   server). A run that deploys builds once with `DEPLOY=true` and the real `SITE_URL`, so the
+   `feed:pull` (the data feed from the public repository `phase1912/my-profile-data`, read
+   anonymously; none yet → "no feed yet", `feed.md`), `build` (a feed that breaks its schema fails it, so nothing deploys),
+   `test:e2e` (Chromium and WebKit on an iPhone screen, against its own preview server). A run that deploys builds once with `DEPLOY=true` and the real `SITE_URL`, so the
    PDFs' contacts line names that address. The built `dist/` (hidden files included, the PDFs
    in `dist/cv/` among them) is kept as the artifact `site-dist` for a day, and the PDFs' text
    the build extracted (`dist-pdf-text/`) as the artifact `pdf-text`; browser traces of failed
@@ -42,9 +45,10 @@ as a draft early). Runs of the same pull request (or of `main`) replace each oth
    `node scripts/smoke.mjs` on the deployment address, and on `main` on `SITE_URL` too. The run
    summary lists the deployment, the branch alias and the site address.
 5. **CI result** — always runs; fails unless Site address, Checks and Content succeeded and
-   Deploy succeeded when the run deploys (or was skipped when it does not). It is the one check
-   branch protection requires: GitHub counts a job skipped after a failed one as passed, so
-   requiring the jobs one by one would let a broken run through.
+   Deploy succeeded when the run deploys (a push to `main`, the nightly schedule, a run by hand
+   on `main`, a pull request from this repository), or was skipped when it does not. It is the
+   one check branch protection requires: GitHub counts a job skipped after a failed one as
+   passed, so requiring the jobs one by one would let a broken run through.
 
 Where the secrets go: the Cloudflare token only into the `curl` step of **Site address** and the
 wrangler step of **Deploy**; the stop list only into the check step of **Content**. No step that
@@ -53,17 +57,37 @@ runs the site's npm dependencies (install scripts, Astro, Vite, Tailwind, tests)
 The secrets are repository-wide, not in a GitHub Environment: pull request previews need the
 token on branches other than `main`, and pull requests from forks never receive repository
 secrets, so no outside contributor's code runs with them. Anyone who can push a branch here
-can read them through a changed workflow; today that is only the owner. A deploy key that can
-push (f6's data feed) must not be able to push workflow files.
+can read them through a changed workflow; today that is only the owner. The data feed's deploy
+key (f6) is not one of them: it has write access only to `phase1912/my-profile-data`, a
+separate public repository that holds no secret and has Actions turned off, and this
+repository has no deploy key at all. A deploy key can push workflow files too, so in this
+repository a leaked one could have reached these secrets; in the data repository it can only
+change or remove the feed, which the site's schema still checks (`feed.md`).
 
 Dependabot (`.github/dependabot.yml`) opens weekly update pull requests for the actions, the
 site's packages and `tools/deploy`. They run the checks with their own copy of
 `STOP_WORDS_B64` (a Dependabot secret) and never deploy.
 
+`tests/ci-workflow.test.ts` reads this workflow and fails when Checks no longer pulls the feed
+before the build, the nightly schedule is gone, or a scheduled run on `main` no longer deploys
+with `CI result` requiring it (it runs the gate's and the result's own scripts with bash).
+
 Other rules: permissions are read-only (`contents: read`); actions are pinned by commit SHA
 (the version in a comment), and Dependabot bumps them; checkouts keep no credentials; branch
 names, pull request text, the site address and the deployment address reach shell steps
 through `env`, never inside the script text.
+
+## The nightly build (`schedule`)
+
+At 04:23 UTC, after the private monorepo's **Site feed** job (03:47 UTC) has pushed the feed
+to `phase1912/my-profile-data`, CI runs on `main` exactly as for a push to `main`: the feed is pulled, the site
+is built, checked and stop-list checked, and deployed to production, so the day's numbers and
+tasks go live without a commit. GitHub runs schedules on the default branch only, so this
+starts once the epic is merged. A broken feed fails Checks; the deploy is skipped and the last
+good site stays live (CI result fails, so the run shows red). GitHub turns the schedule off
+after 60 days without a commit to this repository (the nightly push goes to the data
+repository); a commit or **Actions** → **CI** → **Enable workflow** turns it back on. How the
+feed is made and checked: `feed.md`.
 
 ## The address rule (`SITE_URL`)
 
@@ -176,12 +200,19 @@ through `env`, never inside the script text.
   git's comment lines included (with `-m "#2 …"` such a line stays); `pre-push` checks what the
   push sends — the files of the pushed tip, every line the pushed commits add and their
   messages (`--repo --tip <sha> --commits <range>`). CI can only find a word after it is public.
+- **Named files only** (`--files <path…>`): reads just those files as text — no `dist/`, no
+  git — with the same list and the same entry-number-only report. The private monorepo's
+  `check` job runs `node scripts/check-content.ts --files feed.json` before its `push` job pushes the data
+  feed, which is public the moment it lands (`feed.md`).
 
 ## Smoke test (`node scripts/smoke.mjs <url> [--analytics]`)
 
 `/` and `/uk/` answer 200 with the name and the footer e-mail as a plain `mailto:` link showing
 the address (an e-mail obfuscation rewrite fails it); `/cv/`, `/uk/cv/` and both CV PDFs
-(`/cv/cv-bohdan-razhyk-en.pdf`, `…-uk.pdf`) answer 200; `/no-such-page/` and `/uk/no-such-page/`
+(`/cv/cv-bohdan-razhyk-en.pdf`, `…-uk.pdf`) answer 200; so do both projects indexes
+(`/projects/`, `/uk/projects/`) and a project page (`/projects/accounts/`), each showing its
+list or overview, and both legal pages (`/legal/`, `/uk/legal/`) with their app cards;
+`/no-such-page/` and `/uk/no-such-page/`
 answer 404 with the 404 page; every one carries the security headers with the script hashes
 and sets no cookie by header. With `--analytics` or `ANALYTICS_ON=true` (the repository
 variable, once Web Analytics is on) both homes must carry the beacon; otherwise its presence is

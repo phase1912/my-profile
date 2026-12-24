@@ -85,17 +85,24 @@ export async function startStaticSite(root: string, inject = ''): Promise<Static
   };
 }
 
-/** Listens on `port`, or the next free one when it is taken. */
+/**
+ * Listens on `port`, or the next free one when it is taken. A taken port's listeners are
+ * removed before the next try, so many servers at once (the home tests start four) never pile
+ * them up on one server.
+ */
 function listen(server: Server, port: number): Promise<number> {
   return new Promise((done, fail) => {
+    const onListening = (): void => {
+      server.off('error', onError);
+      done(port);
+    };
     const onError = (error: NodeJS.ErrnoException): void => {
+      server.off('listening', onListening);
       if (error.code === 'EADDRINUSE' && port < 4400) done(listen(server, port + 1));
       else fail(error);
     };
     server.once('error', onError);
-    server.listen(port, '127.0.0.1', () => {
-      server.off('error', onError);
-      done(port);
-    });
+    server.once('listening', onListening);
+    server.listen(port, '127.0.0.1');
   });
 }

@@ -1,12 +1,13 @@
 /**
  * `npm run smoke -- <url> [--analytics]`: checks a deployed copy of the site (criteria 1, 8,
- * 9 and 10 of the f2 plan; MP-SHELL-13, -19, -21; MP-CV-01; MP-PDF-04). Both homes, both CV
- * pages and both CV PDFs answer 200; the homes show the footer e-mail as a plain `mailto:` link (a host's e-mail
- * obfuscation would rewrite it); unknown addresses in both languages answer 404 with the 404
- * page; every page carries the security headers and sets no cookie by header. With `--analytics` (or ANALYTICS_ON=true) both homes
- * must carry Cloudflare's analytics beacon; without it its presence is only logged. A fresh
- * deployment can take a moment to answer, so the first request is retried for up to a minute.
- * Exits 1 with one line per failure.
+ * 9 and 10 of the f2 plan; MP-SHELL-13, -19, -21; MP-CV-01; MP-PDF-04; MP-PROJECTS-01;
+ * MP-LEGAL-01). Both homes, both CV pages, both CV PDFs, both projects indexes, a project page
+ * and both legal pages answer 200; the homes show the footer e-mail as a plain `mailto:` link
+ * (a host's e-mail obfuscation would rewrite it); unknown addresses in both languages answer
+ * 404 with the 404 page; every page carries the security headers and sets no cookie by header.
+ * With `--analytics` (or ANALYTICS_ON=true) both homes must carry Cloudflare's analytics
+ * beacon; without it its presence is only logged. A fresh deployment can take a moment to
+ * answer, so the first request is retried for up to a minute. Exits 1 with one line per failure.
  */
 const args = process.argv.slice(2);
 const base = args.find((arg) => !arg.startsWith('--'))?.replace(/\/$/, '');
@@ -24,6 +25,11 @@ const PAGES = [
   { path: '/uk/', status: 200, text: 'Богдан Ражик', home: true },
   { path: '/cv/', status: 200, text: 'data-testid="cv-header"', home: false },
   { path: '/uk/cv/', status: 200, text: 'data-testid="cv-header"', home: false },
+  { path: '/projects/', status: 200, text: 'data-testid="projects-list"', home: false },
+  { path: '/uk/projects/', status: 200, text: 'data-testid="projects-list"', home: false },
+  { path: '/projects/accounts/', status: 200, text: 'data-testid="project-overview"', home: false },
+  { path: '/legal/', status: 200, text: 'data-testid="legal-apps"', home: false },
+  { path: '/uk/legal/', status: 200, text: 'data-testid="legal-apps"', home: false },
   { path: '/cv/cv-bohdan-razhyk-en.pdf', status: 200, text: '%PDF-', home: false },
   { path: '/cv/cv-bohdan-razhyk-uk.pdf', status: 200, text: '%PDF-', home: false },
   { path: '/no-such-page/', status: 404, text: 'data-testid="not-found-en"', home: false },

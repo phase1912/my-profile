@@ -1,0 +1,202 @@
+{
+  "order": 3,
+  "name": "Accounts",
+  "tone": "live",
+  "status": {
+    "short": "in production",
+    "long": "in production · both apps sign in through it"
+  },
+  "summary": "One sign-in for all my apps: accounts, families and devices in a single service.",
+  "tagline": "One sign-in for all my apps: accounts, families and devices in a single service.",
+  "stores": [],
+  "card": {
+    "stack": [".NET", "Python", "PostgreSQL"],
+    "shots": []
+  },
+  "media": {
+    "kind": "diagram",
+    "label": "Budget Planner and Life Planner both sign in through Accounts, which keeps one person, one family and their sessions, and tells each app when a person or a family changes; each app checks a short-lived signed token by itself",
+    "lines": [
+      [
+        {
+          "text": "budget-planner",
+          "tone": "tech"
+        },
+        {
+          "text": " ──┐"
+        }
+      ],
+      [
+        {
+          "text": "                 ├──→ "
+        },
+        {
+          "text": "accounts",
+          "tone": "accent"
+        },
+        {
+          "text": " ──→ one person · one family · their sessions"
+        }
+      ],
+      [
+        {
+          "text": "life-planner",
+          "tone": "tech"
+        },
+        {
+          "text": " ────┘       │"
+        }
+      ],
+      [
+        {
+          "text": "                         └──→ tells each app when a person"
+        }
+      ],
+      [
+        {
+          "text": "                              or a family changes"
+        }
+      ],
+      [],
+      [
+        {
+          "text": "each app checks a short-lived signed token by itself",
+          "tone": "comment"
+        }
+      ]
+    ]
+  },
+  "facts": [
+    {
+      "id": "started",
+      "label": "started",
+      "value": "November 2026"
+    },
+    {
+      "id": "in-production",
+      "label": "in production",
+      "value": "Since 12 November 2026"
+    },
+    {
+      "id": "serves",
+      "label": "serves",
+      "value": "Budget Planner and Life Planner"
+    },
+    {
+      "id": "sign-in",
+      "label": "sign-in",
+      "value": "Password and authenticator app, Google, Apple"
+    },
+    {
+      "id": "families",
+      "label": "families",
+      "value": "One for every app, up to 12 people"
+    },
+    {
+      "id": "screens",
+      "label": "screens",
+      "value": "None — each app's sign-in calls it"
+    }
+  ],
+  "features": [
+    {
+      "id": "one-account",
+      "title": "One account, every app",
+      "text": "Sign up once: the same address and password open Budget Planner and Life Planner. Each app asks for its own terms the first time."
+    },
+    {
+      "id": "sign-in",
+      "title": "Careful sign-in",
+      "text": "Two-factor sign-in with an authenticator app and recovery codes, the address confirmed by letter, password reset, Google and Apple."
+    },
+    {
+      "id": "family",
+      "title": "One family for all",
+      "text": "Start a family, invite by link, add a child who has no account. Up to 12 people, the same family in every app."
+    },
+    {
+      "id": "sessions",
+      "title": "Sessions that stay safe",
+      "text": "Short-lived signed tokens, and refresh tokens that work only once, on every device you sign in from."
+    },
+    {
+      "id": "in-step",
+      "title": "Apps kept in step",
+      "text": "When a name, an address or the family changes, every app hears of it."
+    },
+    {
+      "id": "security-log",
+      "title": "A security log",
+      "text": "A security log of sign-ins and account changes. Deleting the account removes it from every app."
+    }
+  ],
+  "built": {
+    "text": "A service with no screens of its own: each app's sign-in screens call it. Its tokens are short-lived and signed, so each app checks who is calling by itself. Every route is tested so that one account never reads or changes another's. It runs on Google Cloud beside both apps. A rewrite in .NET is under way, security first, and the whole service will switch to it at once.",
+    "stack": [
+      "Python · FastAPI",
+      ".NET 10",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Google Cloud",
+      "Terraform",
+      "GitHub Actions"
+    ],
+    "listing": "parts",
+    "column": 11,
+    "tree": [
+      {
+        "path": "backend/",
+        "note": "Python · FastAPI — accounts, sessions, families"
+      },
+      {
+        "path": "dotnet/",
+        "note": "the .NET 10 rewrite, built beside it"
+      },
+      {
+        "path": "hosting/",
+        "note": "its public address, on Google Cloud"
+      },
+      {
+        "path": "docs/",
+        "note": "the decisions behind it"
+      },
+      {
+        "path": "infra/",
+        "note": "Google Cloud · Terraform"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "date": "2026-11-11",
+      "title": "First commit"
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Both apps sign in through it"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "The .NET rewrite begins"
+    },
+    {
+      "date": null,
+      "title": "The whole service switches to .NET"
+    }
+  ],
+  "legal": {
+    "note": "No pages of its own: its rules are part of each app's privacy policy.",
+    "links": [
+      {
+        "id": "budget-planner-privacy",
+        "label": "Budget Planner's privacy policy",
+        "url": "https://budget.gaurastudio.com/privacy"
+      },
+      {
+        "id": "life-planner-privacy",
+        "label": "Life Planner's privacy policy",
+        "url": "https://family.gaurastudio.com/privacy"
+      }
+    ]
+  }
+}

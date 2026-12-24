@@ -1,0 +1,194 @@
+{
+  "order": 2,
+  "name": "Life Planner",
+  "tone": "progress",
+  "status": {
+    "short": "in development",
+    "long": "in development"
+  },
+  "summary": "A family planner: calendar, lists, papers and plans the whole family shares, with an assistant that helps keep them. Shares accounts and families with Budget Planner.",
+  "tagline": "A family's days, lists and papers in one place, made for families living in Poland. It shares its accounts and families with Budget Planner.",
+  "stores": [
+    {
+      "id": "google-play"
+    },
+    {
+      "id": "app-store"
+    }
+  ],
+  "card": {
+    "stack": [".NET", "Python", "React", "PostgreSQL", "Capacitor"],
+    "shots": [
+      {
+        "image": "life-planner-today.jpg",
+        "alt": "Life Planner: the family's day"
+      },
+      {
+        "image": "life-planner-lists.jpg",
+        "alt": "Life Planner: a shared shopping list"
+      }
+    ]
+  },
+  "media": {
+    "kind": "screenshots",
+    "shots": [
+      {
+        "image": "life-planner-today.jpg",
+        "alt": "Life Planner: the family's day"
+      },
+      {
+        "image": "life-planner-lists.jpg",
+        "alt": "Life Planner: a shared shopping list"
+      }
+    ]
+  },
+  "facts": [
+    {
+      "id": "started",
+      "label": "started",
+      "value": "November 2026"
+    },
+    {
+      "id": "platforms",
+      "label": "platforms",
+      "value": "Web, iPhone and Android"
+    },
+    {
+      "id": "stores",
+      "label": "stores",
+      "value": "Soon — Google Play first"
+    },
+    {
+      "id": "languages",
+      "label": "languages",
+      "value": "English, Ukrainian, Polish, Russian"
+    },
+    {
+      "id": "accounts",
+      "label": "accounts",
+      "value": "One sign-in with Budget Planner"
+    },
+    {
+      "id": "made-for",
+      "label": "made for",
+      "value": "Families living in Poland"
+    }
+  ],
+  "features": [
+    {
+      "id": "calendar",
+      "title": "A family calendar",
+      "text": "Events for one person or several: shared, shown only as busy, or private. Weekly lessons, who drives and what to take, with Poland's holidays and school breaks marked."
+    },
+    {
+      "id": "lists",
+      "title": "Lists that share the work",
+      "text": "A shopping list written as one phrase and sorted by the shop's departments, the week's menu, chores shared fairly, gifts and wishlists."
+    },
+    {
+      "id": "papers",
+      "title": "Papers and deadlines",
+      "text": "Documents and letters read from a photo or a PDF; only the fields are kept, never the photo. Their dates go on the calendar with reminders."
+    },
+    {
+      "id": "helpers",
+      "title": "Helpers and guests",
+      "text": "A nanny or a grandparent sees only what the family lets through; relatives get a guest link with birthdays and the events chosen for them."
+    },
+    {
+      "id": "own-space",
+      "title": "A space of my own",
+      "text": "My day, tasks, habits, goals and an evening journal, kept to myself — even from the family."
+    },
+    {
+      "id": "talk",
+      "title": "Talk and an assistant",
+      "text": "Replies under an event, a paper or the shopping list, with mentions. A family assistant answers from the family's own calendar, lists and papers once an adult turns it on."
+    }
+  ],
+  "built": {
+    "text": "Life Planner lives in the same monorepo as Budget Planner and is built on shared packages: sign-in, design tokens, UI parts and the API client. One React codebase serves the web and both phones through Capacitor, with native parts: Swift on the iPhone (calendars through EventKit, the share extension, the widget) and Java on Android (sharing into the app, widgets). Accounts and families come from the shared Accounts service, and the back end is moving from Python to .NET while the app keeps running.",
+    "stack": [
+      ".NET 10",
+      "Python · FastAPI",
+      "React",
+      "MobX",
+      "TypeScript",
+      "Capacitor",
+      "Swift · Java",
+      "PostgreSQL",
+      "Google Cloud",
+      "Terraform",
+      "GitHub Actions"
+    ],
+    "listing": "tree",
+    "column": 12,
+    "tree": [
+      {
+        "path": "frontend/",
+        "note": "React · MobX · Capacitor → web, iPhone, Android"
+      },
+      {
+        "path": "backend/",
+        "note": "Python · FastAPI, moving to .NET 10"
+      },
+      {
+        "path": "design/",
+        "note": "the app's icon"
+      },
+      {
+        "path": "docs/",
+        "note": "how each feature works"
+      },
+      {
+        "path": "infra/",
+        "note": "Google Cloud · Terraform"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "date": "2026-11-10",
+      "title": "First commit"
+    },
+    {
+      "date": "2026-11-12",
+      "title": "One sign-in with Budget Planner"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The move to .NET begins"
+    },
+    {
+      "date": null,
+      "title": "Life Planner on Google Play"
+    }
+  ],
+  "legal": {
+    "page": {
+      "line": "The family planner"
+    },
+    "links": [
+      {
+        "id": "privacy",
+        "label": "Privacy policy",
+        "url": "https://family.gaurastudio.com/privacy"
+      },
+      {
+        "id": "terms",
+        "label": "Terms of use",
+        "url": "https://family.gaurastudio.com/terms"
+      },
+      {
+        "id": "support",
+        "label": "Support",
+        "url": "https://family.gaurastudio.com/support"
+      },
+      {
+        "id": "delete",
+        "label": "Delete my account",
+        "url": "https://family.gaurastudio.com/delete-account"
+      }
+    ]
+  }
+}

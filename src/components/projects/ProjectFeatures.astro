@@ -1,0 +1,35 @@
+---
+/**
+ * `01 What it does` (MP-PROJECT-05): the project's features as cards in a grid of as many
+ * 300 px columns as fit — three at 1280 px, one on a phone.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { Project } from '../../lib/projects';
+import { typeset } from '../../lib/typeset';
+import ProjectSectionTitle from './ProjectSectionTitle.astro';
+
+interface Props {
+  locale: Locale;
+  features: Project['features'];
+}
+
+const { locale, features } = Astro.props;
+const t = wordsFor(locale);
+---
+
+<section class="pt-14" aria-labelledby="features" data-testid="project-features">
+  <ProjectSectionTitle id="features" number="01">
+    {t.project.sections.features}
+  </ProjectSectionTitle>
+  <div class="grid-features gap-4">
+    {features.map((feature) => (
+      <div
+        class="rounded-card border border-line bg-surface p-5.5"
+        data-testid={`feature-${feature.id}`}
+      >
+        <h3 class="m-0 text-lg leading-normal font-semibold">{typeset(feature.title)}</h3>
+        <p class="mt-2 mb-0 text-small leading-body text-muted">{typeset(feature.text)}</p>
+      </div>
+    ))}
+  </div>
+</section>
