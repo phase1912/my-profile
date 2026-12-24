@@ -25,8 +25,8 @@ epics:
     screens: [MP-HOME, MP-PROJECT, MP-PROJECTS, MP-LEGAL]
     branch: feature/my-profile-home-projects-legal   # PR on main since epic 1 merged
     issue: 3
-    pr: https://github.com/phase1912/my-profile/pull/4
-    status: verifying
+    pr: https://github.com/phase1912/my-profile/pull/4   # merged 2026-12-24 (4b96908)
+    status: done
     features:
       - { id: f6-data-feed, title: "Nightly data feed from the monorepo (counts, commit grid, public tasks)", status: done }   # monorepo PR phase1912/budget-planner#2151 merges on the owner's word
       - { id: f7-project-pages, title: "Project pages and the projects index", status: done }
@@ -37,10 +37,11 @@ epics:
     title: Tasks and writing
     screens: [MP-TASKS, MP-WRITING, MP-POST]
     branch: feature/my-profile-now-writing
+    issue: 6
     pr: ""
-    status: todo
+    status: building
     features:
-      - { id: f10-tasks, title: "Tasks and bugs board with filters", status: todo }
+      - { id: f10-tasks, title: "Tasks and bugs board with filters", status: planned }
       - { id: f11-writing, title: "Post template, writing index, RSS (hidden until the first post)", status: todo }
 later:
   - { what: "Status page (MP-STATUS)", why: "no monitoring yet", decided: "owner 2026-12-23" }
