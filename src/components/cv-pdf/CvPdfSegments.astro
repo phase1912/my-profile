@@ -1,0 +1,36 @@
+---
+/**
+ * Parts of one line joined by " · " (MP-PDF-01, -02): the contacts, a school's degree and
+ * notes. A part never breaks inside; the print step turns a separator that would end or start
+ * a line into a line break (`tidySeparators` in `scripts/lib/cv-pdf-print.ts`), so no line
+ * starts or ends with a lone "·". A part with an address is a link.
+ */
+interface Part {
+  text: string;
+  href?: string | undefined;
+  id?: string | undefined;
+}
+
+interface Props {
+  parts: Part[];
+}
+
+const { parts } = Astro.props;
+---
+
+{parts.map((part, index) => (
+  <>
+    {index > 0 && (
+      <span class="pdf-sep" data-pdf-sep>
+        {' · '}
+      </span>
+    )}
+    {part.href ? (
+      <a class="pdf-seg" href={part.href} data-pdf-contact={part.id}>
+        {part.text}
+      </a>
+    ) : (
+      <span class="pdf-seg">{part.text}</span>
+    )}
+  </>
+))}

@@ -19,6 +19,8 @@ const SITE: Record<string, string> = {
   'uk/index.html': `<h1>Богдан Ражик</h1>${EMAIL}`,
   'cv/index.html': '<section data-testid="cv-header"></section>',
   'uk/cv/index.html': '<section data-testid="cv-header"></section>',
+  'cv/cv-bohdan-razhyk-en.pdf': '%PDF-1.4 en',
+  'cv/cv-bohdan-razhyk-uk.pdf': '%PDF-1.4 uk',
   '404.html': '<p data-testid="not-found-en"></p><p data-testid="not-found-uk"></p>',
   _headers: HEADERS,
 };
@@ -49,7 +51,7 @@ async function smoke(
 }
 
 describe('smoke test', () => {
-  it('passes a site with both homes, both CV pages, the e-mail, the 404 page and the headers', async () => {
+  it('passes a site with both homes, both CV pages and PDFs, the e-mail, the 404 page and the headers', async () => {
     const run = await smoke(SITE);
     expect(run.output).toContain('smoke passed');
     expect(run.output).toContain('/: analytics beacon absent');
@@ -80,5 +82,14 @@ describe('smoke test', () => {
     const present = await smoke(SITE, { inject: BEACON_TAG, args: ['--analytics'] });
     expect(present.output).toContain('smoke passed');
     expect(present.status).toBe(0);
+  });
+
+  it('fails a deployment without the CV PDFs (MP-PDF-04)', async () => {
+    const withoutPdf = Object.fromEntries(
+      Object.entries(SITE).filter(([path]) => !path.endsWith('-uk.pdf')),
+    );
+    const run = await smoke(withoutPdf);
+    expect(run.status).toBe(1);
+    expect(run.output).toContain('/cv/cv-bohdan-razhyk-uk.pdf: status 404, expected 200');
   });
 });

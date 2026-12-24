@@ -20,12 +20,16 @@
     "test:e2e": "playwright test",
     "check:i18n": "node scripts/check-i18n.ts",
     "check:content": "node scripts/check-content.ts",
+    "pdf:private": "node scripts/pdf-private.ts",
     "smoke": "node scripts/smoke.mjs",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/noto-sans-symbols": "^5.3.1",
+    "@fontsource/nunito-sans": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
     "tailwindcss": "^4.3.5"
@@ -39,6 +43,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.15.1",
+    "pdfjs-dist": "^6.5.438",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "~5.9.3",

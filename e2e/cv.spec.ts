@@ -225,13 +225,18 @@ test('MP-SHELL-08 укр opens the Ukrainian CV; canonical and hreflang name the
   }
 });
 
-test('MP-CV-02 no cv.pdf button yet: every control leads somewhere (criterion 11)', async ({
+test('MP-CV-02 every control leads somewhere, the cv.pdf button to its PDF (criterion 11)', async ({
   page,
   request,
 }) => {
-  for (const { path } of PAGES) {
+  for (const { locale, path } of PAGES) {
     await page.goto(path);
-    await expect(page.getByText('cv.pdf')).toHaveCount(0);
+    // f5 added the button (plans/f5-cv-pdf.md, criterion 7): one, to this language's file.
+    await expect(page.getByTestId('cv-download')).toHaveCount(1);
+    await expect(page.getByTestId('cv-download')).toHaveAttribute(
+      'href',
+      `/cv/cv-bohdan-razhyk-${locale}.pdf`,
+    );
     await expect(page.locator('main button')).toHaveCount(0);
     const hrefs = await page
       .locator('a')

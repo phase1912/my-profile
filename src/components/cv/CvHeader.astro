@@ -7,13 +7,17 @@
  * 80 px photo sits beside the prompt and the name, the rest runs below and the buttons share
  * the width; from 768 px (B-cv-desktop) the 120 px photo stands beside all four lines and the
  * buttons sit at the right. On paper the buttons become plain links followed by their
- * addresses. The `↓ cv.pdf` button arrives with f5, when the file exists.
+ * addresses. The `↓ cv.pdf` button (MP-CV-02) downloads the PDF of the page's language: a
+ * full-width accent button above the others on a phone, the first of the row from 768 px. It
+ * renders only in a production build, whose `cv-pdf` step prints the file and fails the build
+ * if any link to a PDF would lead nowhere; paper leaves it out.
  */
 import { Image } from 'astro:assets';
 import portrait from '../../assets/bohdan.jpg';
 import { wordsFor, type Locale } from '../../i18n';
 import { yearsOfExperience, type Cv } from '../../lib/cv';
 import { shortUrl } from '../../lib/cv-format';
+import { pdfFileName, pdfPath } from '../../lib/cv-pdf';
 
 interface Props {
   locale: Locale;
@@ -34,6 +38,8 @@ const contacts = [
   { id: 'linkedin', href: profile('linkedin'), print: shortUrl(profile('linkedin')), newTab: true },
   { id: 'github', href: profile('github'), print: shortUrl(profile('github')), newTab: true },
 ] as const;
+// `astro dev` prints no PDF, so the button exists only where the build guarantees the file.
+const pdf = import.meta.env.PROD ? { href: pdfPath(locale), name: pdfFileName(locale) } : null;
 ---
 
 <section
@@ -78,24 +84,40 @@ const contacts = [
       </p>
     </div>
   </div>
-  <ul
-    aria-label={t.cv.contactsLabel}
-    class="m-0 mt-4.5 flex list-none gap-2 p-0 font-mono text-caption md:mt-0 md:flex-wrap md:text-sm print:mt-3 print:flex-wrap print:gap-x-6 print:gap-y-1"
-  >
-    {contacts.map((contact) => (
-      <li class="flex-1 md:flex-none print:flex-none">
-        <a
-          href={contact.href}
-          target={contact.newTab ? '_blank' : undefined}
-          rel={contact.newTab ? 'noopener' : undefined}
-          data-print-href={contact.print}
-          class="flex min-h-11.5 items-center justify-center rounded-lg border border-line-strong leading-normal no-underline md:min-h-12.5 md:bg-surface md:px-4 print:inline print:min-h-0 print:border-0 print:bg-transparent print:px-0"
-          data-testid={`cv-contact-${contact.id}`}
-        >
-          {t.cv.contacts[contact.id]}
-          {contact.newTab && <span class="sr-only">{t.footer.newTab}</span>}
-        </a>
-      </li>
-    ))}
-  </ul>
+  <div class="mt-4.5 flex flex-wrap gap-2 md:mt-0 print:mt-3">
+    {pdf && (
+      <a
+        href={pdf.href}
+        download={pdf.name}
+        class="flex min-h-12.5 basis-full items-center justify-center rounded-lg bg-accent font-mono text-small leading-normal font-bold text-on-accent no-underline md:basis-auto [&:hover]:text-on-accent md:px-5 md:text-sm print:hidden"
+        data-testid="cv-download"
+      >
+        <span>
+          <span aria-hidden="true">↓ </span>
+          {t.cv.download}
+          <span class="sr-only">{t.cv.downloadHint}</span>
+        </span>
+      </a>
+    )}
+    <ul
+      aria-label={t.cv.contactsLabel}
+      class="m-0 flex flex-1 list-none gap-2 p-0 font-mono text-caption md:flex-none md:flex-wrap md:text-sm print:flex-wrap print:gap-x-6 print:gap-y-1"
+    >
+      {contacts.map((contact) => (
+        <li class="flex-1 md:flex-none print:flex-none">
+          <a
+            href={contact.href}
+            target={contact.newTab ? '_blank' : undefined}
+            rel={contact.newTab ? 'noopener' : undefined}
+            data-print-href={contact.print}
+            class="flex min-h-11.5 items-center justify-center rounded-lg border border-line-strong leading-normal no-underline md:min-h-12.5 md:bg-surface md:px-4 print:inline print:min-h-0 print:border-0 print:bg-transparent print:px-0"
+            data-testid={`cv-contact-${contact.id}`}
+          >
+            {t.cv.contacts[contact.id]}
+            {contact.newTab && <span class="sr-only">{t.footer.newTab}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>

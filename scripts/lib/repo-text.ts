@@ -10,7 +10,8 @@ import { execFileSync } from 'node:child_process';
 /** Raster images, fonts and archives: nothing in them to read as text. */
 export const BINARY = /\.(png|jpe?g|webp|avif|gif|ico|pdf|woff2?|ttf|otf|zip|gz)$/i;
 
-const git = (args: string[], cwd: string, input?: string): Buffer =>
+/** Runs git in `cwd` and returns what it prints (large outputs allowed). */
+export const git = (args: string[], cwd: string, input?: string): Buffer =>
   execFileSync('git', args, {
     cwd,
     maxBuffer: 256 * 1024 * 1024,
@@ -18,7 +19,8 @@ const git = (args: string[], cwd: string, input?: string): Buffer =>
     ...(input === undefined ? {} : { input }),
   });
 
-const gitText = (args: string[], cwd: string): string => git(args, cwd).toString('utf8');
+/** `git` as UTF-8 text. */
+export const gitText = (args: string[], cwd: string): string => git(args, cwd).toString('utf8');
 
 /** Whether `ref` names an existing object (a commit, a branch). */
 export function refExists(cwd: string, ref: string): boolean {

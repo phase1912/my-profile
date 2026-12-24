@@ -17,6 +17,7 @@
   --mp-muted: #9da7b3;
   --mp-faint: #5c6773;
   --mp-accent: #5ee0a0;
+  --mp-on-accent: #0d1117;
   --mp-tech: #79b8ff;
 }
 
@@ -32,6 +33,7 @@
   --mp-muted: #59636e;
   --mp-faint: #8c959f;
   --mp-accent: #1a7f37;
+  --mp-on-accent: #ffffff;
   --mp-tech: #0969da;
 }
 
@@ -50,6 +52,7 @@
     --mp-muted: #59636e;
     --mp-faint: #8c959f;
     --mp-accent: #1a7f37;
+    --mp-on-accent: #ffffff;
     --mp-tech: #0969da;
   }
 }

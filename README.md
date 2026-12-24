@@ -13,17 +13,23 @@ Needs Node 24 (`nvm use` reads `.nvmrc`).
 
 ```sh
 npm install
+npx playwright install chromium webkit   # once: the build prints the CV PDFs with Chromium
 npm run dev        # http://localhost:4330
-npm run build      # writes dist/
+npm run build      # writes dist/, the CV PDFs in dist/cv/ included
 npm run preview    # serves dist/ at http://localhost:4331
+npm run pdf:private  # the CV PDFs with a phone number, into private/out/ (see below)
 ```
+
+`pdf:private` reads the phone from `private/contact.json` (`{"phone": "…"}`, git-ignored),
+never runs in CI and writes only under `private/` (`--site https://…` adds the site's
+address); the PDFs on the site carry no phone number. How the PDFs are made:
+`docs/features/cv.md`.
 
 ## Checks
 
 ```sh
 npm run format:write && npm run lint && npm run check   # Prettier, ESLint, astro check
 npm test                                                # Vitest
-npx playwright install chromium webkit                  # once
 npm run check:i18n                                      # every text in both languages
 npm run build && npm run test:e2e                       # Playwright against the built site
 npm run check:content                                   # the private stop list (see below)

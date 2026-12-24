@@ -21,7 +21,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv-pdf-button.spec.ts
     note: ""
   - id: MP-CV-03
     kind: control

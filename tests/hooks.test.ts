@@ -6,8 +6,8 @@ import { folderWith, gitIn, LIST, removeTempFolders } from './cli';
 
 afterAll(removeTempFolders);
 
-// The local guards of the stop-list rule (f2 review): the commit-msg and pre-push hooks in
-// .githooks, run by git itself in a throwaway clone with the made-up test list.
+// The local guards of the stop-list rule (f2 review): the commit-msg, pre-commit and pre-push
+// hooks in .githooks, run by git itself in a throwaway clone with the made-up test list.
 
 /** A repository with the check, the hooks turned on and a bare "origin" to push to. */
 function clone(): {
@@ -48,6 +48,21 @@ function clone(): {
   };
   return { root, git };
 }
+
+describe('git hooks: documents', () => {
+  it('pre-commit refuses a staged PDF, and pre-push one that was committed anyway (MP-PDF-05)', () => {
+    const { root, git } = clone();
+    writeFileSync(join(root, 'cv-bohdan-razhyk-en.pdf'), '%PDF-1.4 a private copy');
+    git(['add', 'cv-bohdan-razhyk-en.pdf']);
+    const refused = git(['commit', '-m', 'Add the CV']);
+    expect(refused.status).not.toBe(0);
+    expect(refused.output).toContain('staged cv-bohdan-razhyk-en.pdf: a document');
+    expect(git(['commit', '-q', '--no-verify', '-m', 'Add the CV']).status).toBe(0);
+    const push = git(['push', '-q', 'origin', 'work']);
+    expect(push.status).not.toBe(0);
+    expect(push.output).toMatch(/cv-bohdan-razhyk-en\.pdf: a document/);
+  }, 30_000);
+});
 
 describe('git hooks', () => {
   it('commit-msg refuses a message with a listed word and prints its number only', () => {

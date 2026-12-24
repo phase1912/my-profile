@@ -1,6 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
+import { sidecarContent } from '../scripts/lib/pdf-sidecar';
 import { folderWith, gitIn, LIST, removeTempFolders, repositoryWith, runScript } from './cli';
 
 afterAll(removeTempFolders);
@@ -41,14 +42,89 @@ describe('npm run check:content: the built site', () => {
     expect(check(root).output).toContain('stop-list entry #2 found in dist/a.json:1');
   });
 
-  it('fails on a public file it cannot read yet, such as a PDF', () => {
+  // MP-PDF-02 (criterion 8 of the f5 plan): a PDF is read through the text the build wrote.
+  const PDF = '%PDF-1.4 stand-in bytes';
+
+  it('MP-PDF-02 scans a PDF through its extracted text, by entry number and line only', () => {
     const root = repositoryWith(CLEAN, 'Add readme', {
-      'dist/index.html': 'ok',
-      'dist/cv.pdf': '%PDF',
+      'dist/cv/cv.pdf': PDF,
+      'dist-pdf-text/cv/cv.pdf.txt': sidecarContent(Buffer.from(PDF), 'Clean line\nAt Zebracorp'),
     });
     const run = check(root);
     expect(run.status).toBe(1);
-    expect(run.output).toContain('dist/cv.pdf: this kind of file cannot be read yet');
+    expect(run.output).toContain('stop-list entry #2 found in dist/cv/cv.pdf:2');
+    expect(run.output.toLowerCase()).not.toContain('zebracorp');
+  });
+
+  it('MP-PDF-02 passes a PDF whose extracted text is clean', () => {
+    const root = repositoryWith(CLEAN, 'Add readme', {
+      'dist/cv/cv.pdf': PDF,
+      'dist-pdf-text/cv/cv.pdf.txt': sidecarContent(Buffer.from(PDF), 'Clean text'),
+    });
+    const run = check(root);
+    expect(run.output).toContain('check:content passed');
+    expect(run.status).toBe(0);
+  });
+
+  it('MP-PDF-02 fails on a PDF without extracted text, or with text of another build', () => {
+    const missing = repositoryWith(CLEAN, 'Add readme', { 'dist/cv.pdf': PDF });
+    const run = check(missing);
+    expect(run.status).toBe(1);
+    expect(run.output).toContain('dist/cv.pdf: no text was extracted from it by the build');
+    const stale = repositoryWith(CLEAN, 'Add readme', {
+      'dist/cv.pdf': PDF,
+      'dist-pdf-text/cv.pdf.txt': sidecarContent(Buffer.from('%PDF older'), 'Clean text'),
+    });
+    expect(check(stale).output).toContain(
+      'dist/cv.pdf: its extracted text belongs to another build',
+    );
+  });
+});
+
+describe('npm run check:content: documents in git (MP-PDF-05)', () => {
+  it('MP-PDF-05 sees a PDF renamed into the history and deleted later, and PDF bytes under any name', () => {
+    const root = repositoryWith(CLEAN, 'Add readme', { 'dist/index.html': 'ok' });
+    gitIn(root, ['update-ref', 'refs/remotes/origin/main', 'HEAD']);
+    writeFileSync(join(root, 'notes.bin'), '%PDF-1.4 a private copy\n');
+    gitIn(root, ['add', 'notes.bin']);
+    gitIn(root, ['commit', '-q', '-m', 'Add notes']);
+    gitIn(root, ['mv', 'notes.bin', 'cv.pdf']);
+    gitIn(root, ['commit', '-q', '-m', 'Rename']);
+    gitIn(root, ['rm', '-q', 'cv.pdf']);
+    gitIn(root, ['commit', '-q', '-m', 'Remove']);
+    const run = check(root);
+    expect(run.status).toBe(1);
+    expect(run.output).toMatch(/commit [0-9a-f]+ cv\.pdf: a document/);
+    expect(run.output, 'by its bytes').toMatch(/commit [0-9a-f]+ notes\.bin: a document/);
+    const renamed = repositoryWith({ ...CLEAN, 'cv-copy': '%PDF-1.7 bytes' }, 'Add a copy', {
+      'dist/index.html': 'ok',
+      'staged-copy.dat': '%PDF-1.7 more',
+    });
+    gitIn(renamed, ['add', 'staged-copy.dat']);
+    const out = check(renamed).output;
+    expect(out).toContain('HEAD cv-copy: a document');
+    expect(out).toContain('staged staged-copy.dat: a document');
+  });
+
+  it('MP-PDF-05 fails on a document git holds: committed, staged or added by a commit', () => {
+    const committed = repositoryWith({ ...CLEAN, 'cv.pdf': '%PDF' }, 'Add the CV', {
+      'dist/index.html': 'ok',
+    });
+    const run = check(committed);
+    expect(run.status).toBe(1);
+    expect(run.output).toContain(
+      'HEAD cv.pdf: a document (PDF, office or e-book file) is never committed',
+    );
+    expect(run.output).toMatch(/commit [0-9a-f]+ cv\.pdf: a document/);
+    const staged = repositoryWith(CLEAN, 'Add readme', {
+      'dist/index.html': 'ok',
+      'notes/letter.docx': 'PK',
+    });
+    gitIn(staged, ['add', 'notes/letter.docx']);
+    expect(check(staged).output).toContain('staged notes/letter.docx: a document');
+    const pushing = check(committed, ['--repo', '--tip', 'HEAD', '--commits', 'HEAD']);
+    expect(pushing.output).not.toContain('staged');
+    expect(pushing.output).toContain('HEAD cv.pdf: a document');
   });
 });
 

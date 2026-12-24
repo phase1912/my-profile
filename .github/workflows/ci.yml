@@ -3,8 +3,9 @@
 # The owner's one-time setup is in docs/setup.md. Until the Cloudflare secrets exist the
 # deploy is skipped with a notice; the STOP_WORDS_B64 secret is needed for the run to pass.
 #
-# Jobs: site (Cloudflare address) → checks (build once, test) → content (stop list, no npm)
-# → deploy; `CI result` is the one check branch protection requires.
+# Jobs: site (Cloudflare address) → checks (build once, CV PDFs included, test) → content
+# (stop list, no npm; reads the PDFs through the text the build extracted) → deploy;
+# `CI result` is the one check branch protection requires.
 # Secrets stay apart from the site's npm code: the token only in the `site` curl step and the
 # locked wrangler step of `deploy`; the stop list only in the `content` job, which installs
 # no npm package.
@@ -135,10 +136,12 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run check
+      # Before the tests and the build: the build prints the CV PDFs with Chromium (f5), and a
+      # Vitest test runs a whole deploy build.
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm test
       - run: npm run check:i18n
       - run: npm run build
-      - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
 
       - name: Keep the tested site for the content check and the deploy
@@ -148,6 +151,16 @@ jobs:
           path: dist/
           retention-days: 1
           include-hidden-files: true
+          if-no-files-found: error
+
+      # The PDFs' text, which the build extracted with pdf.js: the content job reads it, since
+      # it installs no package; it is never deployed.
+      - name: Keep the PDFs' text for the content check
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pdf-text
+          path: dist-pdf-text/
+          retention-days: 1
           if-no-files-found: error
 
       - name: Keep browser traces of failed tests
@@ -181,6 +194,11 @@ jobs:
         with:
           name: site-dist
           path: dist
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pdf-text
+          path: dist-pdf-text
 
       - name: Stop-list check (site, committed files, added lines, messages, branch, PR)
         env:

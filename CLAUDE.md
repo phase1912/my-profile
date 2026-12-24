@@ -22,7 +22,7 @@ both copies in one commit.
 | `src/scripts/`           | The only client code: theme, language memory, phone menu                 |
 | `e2e/`                   | Playwright, one test per acceptance criterion, named by its inventory id |
 | `tests/`                 | Vitest for helpers and scripts                                           |
-| `scripts/`               | The checks (`check:i18n`, `check:content`), the smoke test, build steps  |
+| `scripts/`               | The checks, the smoke test, build steps (headers, CV PDF), `pdf:private` |
 | `tools/deploy/`          | The deploy job's own locked wrangler; nothing else installs it           |
 | `.githooks/`             | Local stop-list guards on commit messages and pushes                     |
 | `public/_headers`        | Security headers for Cloudflare Pages; the build fills in the CSP hashes |
@@ -31,16 +31,26 @@ both copies in one commit.
 
 ## Commands
 
-- `npm install` once (Node 24, `.nvmrc`).
+- `npm install` once (Node 24, `.nvmrc`), then `npx playwright install chromium webkit`: the
+  build prints the CV PDFs with Chromium.
 - `npm run dev` — port 4330. `npm run preview` — serves `dist/` on port 4331. Never use 5173
   or 4321, and never stop a process you did not start.
+- `npm run build` also prints `dist/cv/cv-bohdan-razhyk-{en,uk}.pdf` from internal print
+  templates it then deletes, and writes their text to `dist-pdf-text/` for `check:content`
+  (`docs/features/cv.md`).
+- `npm run pdf:private` — the PDFs with the owner's phone, from the git-ignored
+  `private/contact.json`, into `private/out/` (`--site <https://…>` adds the site's address);
+  refuses in CI and writes only under `private/` or outside the repository. Never open, print
+  or copy the files in `private/`; no PDF or office document is ever committed
+  (`check:content` and the `pre-commit` / `pre-push` hooks refuse one).
 - Before a commit, with no warnings left:
   `npm run format:write && npm run lint && npm run check && npm test && npm run check:i18n && npm run build && npm run test:e2e && npm run check:content && npm audit`.
 - `npm run check:content` reads the owner's stop list from `private/stop-words.txt`
-  (git-ignored) and checks the build, the committed files, every line the branch's commits
-  add and their messages.
+  (git-ignored) and checks the build (the PDFs through their extracted text), the committed
+  files, every line the branch's commits add and their messages.
   Never print, copy or commit that list; the check reports entry numbers only. The git hooks
-  in `.githooks` (turned on by `npm install`) run it on commit messages and before a push.
+  in `.githooks` (turned on by `npm install`) run it on commit messages and before a push, and
+  refuse a staged document before a commit.
 - CI (`.github/workflows/ci.yml`) runs the same checks and deploys to Cloudflare Pages; how
   it works is in `docs/features/delivery.md`, the owner's one-time setup in `docs/setup.md`.
   The Cloudflare token and the stop list stay out of every step that runs the site's npm
@@ -56,6 +66,8 @@ both copies in one commit.
 - **Tokens only.** Colours come from `src/styles/tokens.css` through Tailwind's names
   (`bg-ground`, `text-muted`, `border-line`…); Tailwind's own palette is switched off. Type,
   spacing and radii the design needs beyond Tailwind's scale go into `@theme` in `global.css`.
+  The one exception is the CV PDF's own stylesheet (`src/styles/cv-pdf.css`): paper is not
+  themed, so it sets its black and white and its point sizes itself, from the original CV.
 - **Static HTML.** No client JavaScript except the theme toggle, the language memory, the
   phone menu, the typing animation and the tasks filters. Reduced motion turns every
   animation off.
@@ -76,6 +88,13 @@ both copies in one commit.
   SVGs correctly on the newer versions. Astro runs svgo only on imported SVG files.
   **Drop the override** when an svgo release depends on `css-select` 7 / `css-what` 8.1 or
   later (or Astro stops using svgo), then confirm `npm audit` stays at 0.
+- `pdfjs-dist` (reads the built PDFs' text) brings `@napi-rs/canvas`, an optional native
+  binary for drawing pages, which nothing here uses. It stays: without it pdf.js prints
+  polyfill warnings on every build (the build must have none), and stubbing it would mean a
+  fake package with fake classes. It runs only in the Checks job, which holds no secret; the
+  Content and Deploy jobs never install it.
+- `@fontsource/noto-sans-symbols` gives the CV PDF the glyphs Nunito Sans lacks (→);
+  `tests/pdf-glyphs.test.ts` keeps every printed character within the imported subsets.
 - `npm audit` must report 0 vulnerabilities before a commit.
 
 ## Comments

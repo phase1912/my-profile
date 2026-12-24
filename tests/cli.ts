@@ -70,14 +70,15 @@ export function gitIn(root: string, args: string[]): string {
 
 /**
  * A throwaway git repository: `committed` files in one commit with `message`, then `extra`
- * files written but not committed (a built `dist/` is ignored, as in the real repository).
+ * files written but not committed (a built `dist/` and its PDF text are ignored, as in the
+ * real repository).
  */
 export function repositoryWith(
   committed: Record<string, string>,
   message = 'Initial commit',
   extra: Record<string, string> = {},
 ): string {
-  const root = folderWith({ '.gitignore': 'dist/\nprivate/\n', ...committed });
+  const root = folderWith({ '.gitignore': 'dist/\ndist-pdf-text/\nprivate/\n', ...committed });
   gitIn(root, ['init', '-q', '-b', 'work']);
   gitIn(root, ['add', '-A']);
   gitIn(root, ['commit', '-q', '-m', message]);

@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+/** The private CV copy's spec (MP-PDF-05): a whole build and print per run. */
+const PRIVATE = /cv-pdf-private\.spec\.ts$/;
+
 /** Browser tests run against the built site served by `npm run preview` (port 4331). */
 export default defineConfig({
   testDir: './e2e',
@@ -12,8 +15,16 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'webkit-iphone', use: { ...devices['iPhone 15'] } },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: PRIVATE },
+    { name: 'webkit-iphone', use: { ...devices['iPhone 15'] }, testIgnore: PRIVATE },
+    // `npm run pdf:private` builds the site and prints: after the others, one test at a time,
+    // so its load never meets the timing-sensitive browser tests.
+    {
+      name: 'pdf-private',
+      testMatch: PRIVATE,
+      fullyParallel: false,
+      dependencies: ['chromium', 'webkit-iphone'],
+    },
   ],
   webServer: {
     command: 'npm run preview',

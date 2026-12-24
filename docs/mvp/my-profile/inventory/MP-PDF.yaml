@@ -2,6 +2,7 @@ id: MP-PDF
 board: "PDF-1, PDF-2, PDF-3, PDF-4"
 route: "/cv/cv-bohdan-razhyk-<lang>.pdf"
 epic: foundation-cv
+review: {at: 2026-12-24, differences: 0}   # PDF follows the original CV where it differs from the artboards (decisions 2026-12-24)
 items:
   - id: MP-PDF-01
     kind: block
@@ -10,7 +11,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv-pdf.spec.ts
     note: "source wins: the original CV PDF of 2026-03"
   - id: MP-PDF-02
     kind: text
@@ -19,7 +21,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv-pdf.spec.ts
     note: ""
   - id: MP-PDF-03
     kind: block
@@ -28,7 +31,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv-pdf.spec.ts
     note: ""
   - id: MP-PDF-04
     kind: rule
@@ -37,7 +41,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv-pdf.spec.ts
     note: ""
   - id: MP-PDF-05
     kind: rule
@@ -46,7 +51,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv-pdf-private.spec.ts
     note: ""
   - id: MP-PDF-06
     kind: rule
@@ -55,7 +61,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv-pdf.spec.ts
     note: ""
   - id: MP-PDF-07
     kind: control
@@ -64,7 +71,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/cv-pdf.spec.ts
     note: ""
   - id: MP-PDF-08
     kind: text
@@ -73,5 +81,6 @@ items:
     data: missing
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/cv-pdf.spec.ts
     note: "I translate, the owner reads"

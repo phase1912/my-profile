@@ -76,6 +76,24 @@ export const uk: Dictionary = {
     achievements: 'Досягнення:',
     note: 'Ця сторінка друкується як охайний PDF — англійською та українською. Номер телефону є лише в PDF, який я надсилаю особисто.',
     updated: (date: string): string => `оновлено ${date}`,
+    download: 'cv.pdf',
+    downloadHint: '(завантажити резюме у PDF, українською)',
+    pdf: {
+      sections: {
+        summary: 'Про мене',
+        skills: 'Технічні навички',
+        languages: 'Мови',
+        experience: 'Досвід роботи',
+        education: 'Освіта',
+      },
+      frameworks: 'Фреймворки та бібліотеки',
+      projects: 'Проєкти:',
+      technologies: 'Технології:',
+      present: 'дотепер',
+      current: '(поточний)',
+      degree: (studyType: string, area: string): string =>
+        `${studyType} за спеціальністю «${area}»`,
+    },
   },
   notFound: {
     title: 'Сторінку не знайдено — Богдан Ражик',

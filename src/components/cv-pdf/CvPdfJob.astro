@@ -1,0 +1,55 @@
+---
+/**
+ * One employer in the PDF (MP-PDF-03, -06): the company (with its site, as plain text, for the
+ * independent work), the position with the dates at the right, then indented the "Platform:"
+ * line, "Projects:", each project and the achievements, printed as stored. The job's head and
+ * its whole first project — with, for the first job, the "Work experience" heading — form one
+ * block that never splits, so no heading ends a page.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { CvJob } from '../../lib/cv';
+import { shortUrl } from '../../lib/cv-format';
+import { pdfPeriod } from '../../lib/cv-pdf';
+import CvPdfProject from './CvPdfProject.astro';
+
+interface Props {
+  locale: Locale;
+  job: CvJob;
+  /** The section heading that opens the list, kept with the first job. */
+  heading?: string | undefined;
+}
+
+const { locale, job, heading } = Astro.props;
+const t = wordsFor(locale).cv;
+const company = job.url ? `${job.name} · ${shortUrl(job.url)}` : job.name;
+const [first, ...others] = job.x.projects;
+if (!first) throw new Error(`${job.name} has no project`);
+---
+
+<section class:list={['pdf-job', !heading && 'pdf-job-next']} data-pdf-job>
+  <div class="pdf-keep">
+    {heading && <h2 class="pdf-sec">{heading}</h2>}
+    <h3 class:list={['pdf-co', heading && 'pdf-after-head']}>{company}</h3>
+    <p class="pdf-role">
+      <span>{job.position}</span>
+      <span>{pdfPeriod(job.startDate, job.endDate, t.pdf.present)}</span>
+    </p>
+    <div class="pdf-ind">
+      {job.x.platform && (
+        <p class="pdf-tech">
+          <b>{t.platform}</b> {job.x.platform}
+        </p>
+      )}
+      <p class="pdf-label">{t.pdf.projects}</p>
+      <CvPdfProject locale={locale} project={first} />
+    </div>
+  </div>
+  <div class="pdf-ind">
+    {others.map((project) => (
+      <CvPdfProject locale={locale} project={project} />
+    ))}
+    <p class="pdf-achievements">
+      <b>{t.achievements}</b> {job.x.achievements}
+    </p>
+  </div>
+</section>

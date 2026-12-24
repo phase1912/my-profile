@@ -6,7 +6,15 @@ import globals from 'globals';
 
 export default defineConfig(
   {
-    ignores: ['dist/', '.astro/', 'node_modules/', 'test-results/', 'playwright-report/', 'docs/'],
+    ignores: [
+      'dist/',
+      'dist-pdf-text/',
+      '.astro/',
+      'node_modules/',
+      'test-results/',
+      'playwright-report/',
+      'docs/',
+    ],
   },
   js.configs.recommended,
   tseslint.configs.strict,

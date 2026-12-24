@@ -134,3 +134,11 @@ Decided by me after the f4 reviews (2026-12-23), to revisit:
 - `gaurastudio.com` under the independent job is plain text, not a link (the domain currently redirects elsewhere).
 - The phone menu works without JavaScript too.
 - Education titles read "<institution> — <area>" ("Woolf — Computer Science"); the degree stays in the muted line, so no new data field is needed.
+- The CV PDF's contacts line shows the site's address only when the build knows it (`SITE_URL`, set in CI and for
+  `npm run pdf:private` when given); without it the address is left out rather than pointing at a domain that still
+  redirects elsewhere.
+- The CV PDF follows the owner's original CV where it differs from the artboards: a project is never split across
+  pages; name ≈ 14 pt bold, section heads medium weight, body ≈ 10 pt, rules ≈ 1 pt black, ≈ 3 pt between points,
+  black ink. Its contacts stay clickable links; it carries bookmarks for every section and job; no line starts or
+  ends with a lone "·".
+- The CV PDF's section heads use Nunito Sans 600 (500 is visibly lighter than the original's Avenir Next Medium); it prints on five pages per language.

@@ -37,6 +37,7 @@
   --color-muted: var(--mp-muted);
   --color-faint: var(--mp-faint);
   --color-accent: var(--mp-accent);
+  --color-on-accent: var(--mp-on-accent);
   --color-tech: var(--mp-tech);
 }
 

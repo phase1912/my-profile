@@ -111,8 +111,10 @@ test('f2 criterion 9 pages load with no CSP violation; theme, language and menu 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.goto(`${site.url}/uk/?lang=uk`);
   await expect(page).toHaveURL(`${site.url}/uk/`);
-  await page.goto(`${site.url}/`);
-  await expect(page).toHaveURL(`${site.url}/uk/`);
+  // The head script replaces `/` with `/uk/` while `/` still loads: wait for that second
+  // navigation itself (navigation timeout, and its load), not for `/`'s own load event.
+  await page.goto(`${site.url}/`, { waitUntil: 'commit' });
+  await page.waitForURL(`${site.url}/uk/`);
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto(`${site.url}/cv/?lang=en`);
   await page.getByTestId('menu-button').click();

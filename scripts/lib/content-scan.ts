@@ -7,6 +7,8 @@ import {
   treeFiles,
   uncommittedFiles,
 } from './repo-text.ts';
+import { sidecarText } from './pdf-sidecar.ts';
+import { trackedDocuments } from './repo-documents.ts';
 import { findMatches, type StopEntry, type StopMatch } from './stop-list.ts';
 import { textViews } from './text-views.ts';
 
@@ -40,7 +42,21 @@ function scanText(scan: Scan, path: string, label: string, bytes: Buffer, anyTex
   scan.count += 1;
 }
 
-/** The built site: every text file; a kind it cannot read yet (a PDF) fails the check. */
+/**
+ * A built PDF, through the text the build extracted beside it (`dist-pdf-text/`, MP-PDF-02):
+ * this check installs no PDF reader. Missing or stale text fails, so a PDF is never skipped.
+ */
+function scanPdf(scan: Scan, path: string): void {
+  try {
+    const text = sidecarText('dist', path.slice('dist/'.length));
+    scan.matches.push(...findMatches(text, path, scan.entries));
+  } catch (error) {
+    scan.problems.push(`${path}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  scan.count += 1;
+}
+
+/** The built site: every text file and every PDF's text; a kind it cannot read fails. */
 export function scanSite(scan: Scan): void {
   if (!existsSync('dist')) {
     scan.problems.push('dist/ not found; run `npm run build` first');
@@ -48,7 +64,8 @@ export function scanSite(scan: Scan): void {
   }
   for (const path of listFiles('dist', process.cwd())) {
     if (NO_WORDS.test(path) || SKIPPED.has(path)) continue;
-    scanText(scan, path, path, readFileSync(path), false);
+    if (path.endsWith('.pdf')) scanPdf(scan, path);
+    else scanText(scan, path, path, readFileSync(path), false);
   }
 }
 
@@ -96,5 +113,18 @@ export function scanTexts(scan: Scan, texts: Record<string, string | undefined>)
     if (!text) continue;
     scan.matches.push(...findMatches(text, label, scan.entries));
     scan.count += 1;
+  }
+}
+
+/**
+ * Documents git holds (a PDF, an office file) fail the check: their words cannot be scanned,
+ * and the PDF with the phone (MP-PDF-05) must never be committed. `sources` as for
+ * `trackedDocuments`.
+ */
+export function scanDocuments(scan: Scan, sources: Parameters<typeof trackedDocuments>[1]): void {
+  for (const document of trackedDocuments(process.cwd(), sources)) {
+    scan.problems.push(
+      `${document.where} ${document.path}: a document (PDF, office or e-book file) is never committed; remove it from git`,
+    );
   }
 }

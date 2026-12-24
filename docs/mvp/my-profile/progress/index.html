@@ -75,7 +75,7 @@ pre,.scroll{overflow-x:auto}
    "https://github.com/phase1912/my-profile/pull/2"
   ]
  ],
- "next": "f4 · CV page (building)",
+ "next": "f5 · CV as PDF (building)",
  "epics": [
   {
    "n": 1,
@@ -363,12 +363,99 @@ pre,.scroll{overflow-x:auto}
     {
      "id": "f4",
      "title": "CV page, phone and desktop, print; the nav's cv/ and phone menu",
-     "status": "building"
+     "status": "done",
+     "criteria": [
+      [
+       "the CV data",
+       "/cv and /uk/cv open",
+       "the whole CV renders in that language",
+       "MP-CV-01, 04, 05, 08, 09, 10",
+       "proven"
+      ],
+      [
+       "the CV header",
+       "email, linkedin, github are pressed",
+       "mailto and the profiles (new tab, noopener)",
+       "MP-CV-03",
+       "proven"
+      ],
+      [
+       "a 1280 px screen",
+       "/cv opens",
+       "two columns as B-cv-desktop",
+       "MP-CV-13",
+       "proven"
+      ],
+      [
+       "a 375 px phone",
+       "/cv opens",
+       "one column with the timeline as B-cv-phone; no sideways scroll",
+       "MP-CV-14, MP-SHELL-17",
+       "proven"
+      ],
+      [
+       "either theme",
+       "the CV opens at each width",
+       "colours only from tokens",
+       "MP-CV-13",
+       "proven"
+      ],
+      [
+       "the CV pages",
+       "the header is shown",
+       "cv/ in the nav, current only on the CV",
+       "MP-SHELL-06, 07",
+       "proven"
+      ],
+      [
+       "a phone",
+       "the menu button is pressed",
+       "the panel lists the sections; Escape, outside tap and Tab close it; works without JavaScript",
+       "MP-SHELL-11",
+       "proven"
+      ],
+      [
+       "the CV page",
+       "it is printed",
+       "white paper, one column, no header/footer/buttons; no heading left at the foot of an A4 sheet",
+       "MP-CV-15",
+       "proven"
+      ],
+      [
+       "the page end",
+       "it is reached",
+       "the note and 'updated 23.12.2026' above the footer",
+       "MP-CV-11, 12",
+       "proven"
+      ],
+      [
+       "/cv",
+       "укр is pressed",
+       "/uk/cv opens; canonical and hreflang point at the twins",
+       "MP-SHELL-08",
+       "proven"
+      ],
+      [
+       "the CV page",
+       "controls are checked",
+       "no PDF button until f5 — no dead control",
+       "MP-CV-02",
+       "proven"
+      ],
+      [
+       "the repository",
+       "all checks run",
+       "pass, Chromium and WebKit",
+       "—",
+       "proven"
+      ]
+     ],
+     "review": "Code: 1 blocking (print overlap), 2 major — fixed. Design: 14 differences — fixed or settled by my decisions. Re-checks: last polish (menu edge, 19 px names, 4 test gaps) fixed; each new test fails without its fix."
     },
     {
      "id": "f5",
      "title": "CV as PDF at build time; private copy with the phone",
-     "status": "todo"
+     "status": "building"
     }
    ]
   },
@@ -439,7 +526,11 @@ pre,.scroll{overflow-x:auto}
   "In Ukrainian at 768 px the footer's 'Підтримка' may wrap to a second row",
   "One bilingual 404 page in the English frame",
   "Each epic's pull request opens early as a draft so every push runs CI",
-  "Secrets stay repository-wide: PR previews need the token, forks never get secrets"
+  "Secrets stay repository-wide: PR previews need the token, forks never get secrets",
+  "Education titles 'institution — area', the degree in the muted line",
+  "One muted line per employer on the phone",
+  "Two CV columns from 1024 px",
+  "gaurastudio.com under the independent job is plain text"
  ],
  "open": [
   "Owner: add the STOP_WORDS_B64 secret (also as a Dependabot secret), CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, Email Routing for hello@, then Web Analytics; protect main requiring 'CI result' (docs/setup.md)"

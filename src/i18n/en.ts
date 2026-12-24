@@ -70,6 +70,25 @@ export const en = {
     achievements: 'Achievements:',
     note: 'This page prints as a clean PDF, in English and Ukrainian. A phone number is only in the PDF I send myself.',
     updated: (date: string): string => `updated ${date}`,
+    /** The `↓ cv.pdf` button (MP-CV-02): a file name, the same in both languages. */
+    download: 'cv.pdf',
+    downloadHint: '(download the CV as a PDF, in English)',
+    /** The A4 PDF (f5): the original CV's headings and labels. */
+    pdf: {
+      sections: {
+        summary: 'Summary',
+        skills: 'Hard skills',
+        languages: 'Languages',
+        experience: 'Work experience',
+        education: 'Education',
+      },
+      frameworks: 'Frameworks and Libraries',
+      projects: 'Projects:',
+      technologies: 'Technologies:',
+      present: 'Present',
+      current: '(current)',
+      degree: (studyType: string, area: string): string => `${studyType} in ${area}`,
+    },
   },
   notFound: {
     title: 'Page not found — Bohdan Razhyk',

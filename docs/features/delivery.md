@@ -20,17 +20,23 @@ as a draft early). Runs of the same pull request (or of `main`) replace each oth
    or it reports no `*.pages.dev` address. `SITE_URL` is the variable `SITE_URL` (a custom
    domain) when set, otherwise `https://<subdomain>.pages.dev`.
 2. **Checks** — `npm ci`, `npm audit` (the site and `tools/deploy`), `format:check`, `lint`,
-   `check` (astro check, TypeScript strict), `test` (Vitest), `check:i18n`, `build`,
-   Playwright install, `test:e2e` (Chromium and WebKit on an iPhone screen, against its own
-   preview server). A run that deploys builds once with `DEPLOY=true` and the real `SITE_URL`.
-   The built `dist/` (hidden files included) is kept as an artifact for a day; browser traces
-   of failed tests for 7 days.
+   `check` (astro check, TypeScript strict), Playwright install (Chromium and WebKit with their
+   system packages — **before** the tests and the build: the build prints the CV PDFs with
+   Chromium, and a Vitest test runs a whole deploy build), `test` (Vitest), `check:i18n`,
+   `build`, `test:e2e` (Chromium and WebKit on an iPhone screen, against its own preview
+   server). A run that deploys builds once with `DEPLOY=true` and the real `SITE_URL`, so the
+   PDFs' contacts line names that address. The built `dist/` (hidden files included, the PDFs
+   in `dist/cv/` among them) is kept as the artifact `site-dist` for a day, and the PDFs' text
+   the build extracted (`dist-pdf-text/`) as the artifact `pdf-text`; browser traces of failed
+   tests for 7 days.
 3. **Content** — the stop-list check on that same `dist/` and on the whole history the run
-   adds (below). It checks out with full history, sets up Node and runs
-   `node scripts/check-content.ts`: no `npm ci`, no package code, and `STOP_WORDS_B64` only in
-   that step. It also reads the branch name and the pull request's title and body.
+   adds (below). It checks out with full history, sets up Node, downloads `site-dist` into
+   `dist/` and `pdf-text` into `dist-pdf-text/`, and runs `node scripts/check-content.ts`: no
+   `npm ci`, no package code, and `STOP_WORDS_B64` only in that step. It also reads the branch
+   name and the pull request's title and body.
 4. **Deploy** — after the three. Installs only `tools/deploy` (wrangler, exact version, its own
-   lockfile, `npm ci --ignore-scripts`), downloads the tested `dist/`, refuses it if it holds
+   lockfile, `npm ci --ignore-scripts`), downloads the tested `dist/` (the CV PDFs included; the
+   PDF text is not downloaded, so it never ships), refuses it if it holds
    server code (`_worker.js`, `_routes.json`, `functions/`), runs
    `wrangler pages deploy dist --branch <branch> --commit-hash <the branch's commit>`, then
    `node scripts/smoke.mjs` on the deployment address, and on `main` on `SITE_URL` too. The run
@@ -82,7 +88,9 @@ through `env`, never inside the script text.
   `security-headers` integration (`scripts/lib/security-headers.ts`) hashes every inline
   `<script>` and `<style>` in `dist/**/*.html` (the head script, the shell script Astro
   inlines, the critical style) and writes the hashes into `dist/_headers` in place of the
-  `{{inline-script-hashes}}` / `{{inline-style-hashes}}` placeholders. The build fails on a
+  `{{inline-script-hashes}}` / `{{inline-style-hashes}}` placeholders. The `cv-pdf` step runs
+  before it (`astro.config.mjs` lists it first) and has already deleted the CV's print
+  templates, so nothing of theirs is hashed. The build fails on a
   `style="…"` or `on…="…"` attribute (the policy would block it) and on any `_headers` line of
   2,000 characters or more (Cloudflare drops such a line, which would ship no CSP at all).
 - Astro's own CSP option was not used: it writes a `<meta>` tag, which cannot carry
@@ -114,8 +122,24 @@ through `env`, never inside the script text.
 
 - Reads what this public repository publishes, from git rather than the disk:
   - every text file in `dist/` (HTML, XML, SVG, JSON, scripts, styles, text — images and fonts
-    skipped, a kind it cannot read yet such as a PDF fails). The built `_headers` is skipped:
-    its random CSP hashes could hit a short entry by chance; its text is `public/_headers`;
+    skipped, a kind it cannot read fails). The built `_headers` is skipped: its random CSP
+    hashes could hit a short entry by chance; its text is `public/_headers`;
+  - every PDF in `dist/` through its text: reading a PDF needs a package and this check runs
+    without npm, so the build (f5) writes each PDF's text with pdf.js to
+    `dist-pdf-text/<path>.pdf.txt`, the PDF's SHA-256 on its first line, then the text of its
+    pages, the addresses its links open, its title and author, and its bookmarks. The check
+    scans that text under the PDF's own name (`dist/cv/cv-bohdan-razhyk-en.pdf:12`, the line of the
+    extracted text) and fails when the text is missing or its hash is not the PDF's, so a stale
+    or absent text never lets a PDF through unread (`scripts/lib/pdf-sidecar.ts`). A side file
+    rather than text inside `dist/` keeps it out of the deploy without changing the tested
+    artifact;
+  - no document in git: a PDF, office or e-book file (`DOCUMENT` in
+    `scripts/lib/repo-documents.ts`), or any file whose bytes start with `%PDF-` whatever its
+    name, in the checked tip, in the index (local runs) or added by a commit of the range
+    (renames counted as adds, so a PDF renamed in and deleted later is still seen) fails the
+    check, named by where it is (`HEAD cv.pdf`, `staged …`, `commit <id> …`). Its words cannot
+    be scanned, the site's PDFs are build products, and the CV copy with the phone (`npm run
+    pdf:private`) must never reach this public repository;
   - every file of the commit being checked (`HEAD`, or the pushed tip), read from git's
     objects, so a word fixed only on disk is still found (binaries skipped by kind and by a
     NUL byte; `package-lock.json` included);
@@ -147,7 +171,8 @@ through `env`, never inside the script text.
 - A finding prints the entry number, the file (or `commit <id> message`) and the line, never
   the entry or the line's text: CI logs of a public repository are public.
 - **Local guards** (`.githooks`, turned on by `npm install` through the `prepare` script,
-  which sets `core.hooksPath`): `commit-msg` checks the whole message file being written,
+  which sets `core.hooksPath`): `pre-commit` refuses a staged document
+  (`--staged-documents`, no stop list needed); `commit-msg` checks the whole message file being written,
   git's comment lines included (with `-m "#2 …"` such a line stays); `pre-push` checks what the
   push sends — the files of the pushed tip, every line the pushed commits add and their
   messages (`--repo --tip <sha> --commits <range>`). CI can only find a word after it is public.
@@ -155,7 +180,8 @@ through `env`, never inside the script text.
 ## Smoke test (`node scripts/smoke.mjs <url> [--analytics]`)
 
 `/` and `/uk/` answer 200 with the name and the footer e-mail as a plain `mailto:` link showing
-the address (an e-mail obfuscation rewrite fails it); `/no-such-page/` and `/uk/no-such-page/`
+the address (an e-mail obfuscation rewrite fails it); `/cv/`, `/uk/cv/` and both CV PDFs
+(`/cv/cv-bohdan-razhyk-en.pdf`, `…-uk.pdf`) answer 200; `/no-such-page/` and `/uk/no-such-page/`
 answer 404 with the 404 page; every one carries the security headers with the script hashes
 and sets no cookie by header. With `--analytics` or `ANALYTICS_ON=true` (the repository
 variable, once Web Analytics is on) both homes must carry the beacon; otherwise its presence is

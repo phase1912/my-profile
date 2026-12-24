@@ -12,11 +12,15 @@
  *   `origin/main..HEAD` (the last commit when there are none);
  * - `--repo --tip <sha> --commits "<revs>"` what a push sends (pre-push): the tip's files
  *   and the given commits, without `dist/` or the disk;
- * - `--message-file <path>` one commit message (commit-msg).
+ * - `--message-file <path>` one commit message (commit-msg);
+ * - `--staged-documents` only that no document (PDF, office file) is staged (pre-commit; needs
+ *   no stop list).
+ * Any document git holds — in the tip, the index or a checked commit — fails too.
  * Exits 1 on any finding.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import {
+  scanDocuments,
   scanHistory,
   scanMessageFile,
   scanSite,
@@ -57,9 +61,11 @@ function scanRepository(scan: Scan, argv: string[]): void {
   const tip = option(argv, '--tip') ?? 'HEAD';
   const given = option(argv, '--commits')?.split(/\s+/).filter(Boolean);
   const revisions = given ?? defaultRevisions(cwd);
-  if (refExists(cwd, tip)) scanTree(scan, tip);
+  const tipExists = refExists(cwd, tip);
+  if (tipExists) scanTree(scan, tip);
   if (!pushing) scanUncommitted(scan);
   if (revisions) scanHistory(scan, revisions);
+  scanDocuments(scan, { tip: tipExists ? tip : undefined, staged: !pushing, revisions });
   scanTexts(scan, {
     'branch name': process.env['CHECK_BRANCH'],
     'pull request title': process.env['CHECK_PR_TITLE'],
@@ -67,7 +73,16 @@ function scanRepository(scan: Scan, argv: string[]): void {
   });
 }
 
+/** The pre-commit guard: fails when a document is staged. */
+function stagedDocuments(): number {
+  const scan: Scan = { entries: [], matches: [], problems: [], count: 0 };
+  scanDocuments(scan, { staged: true });
+  for (const problem of scan.problems) console.error(problem);
+  return scan.problems.length > 0 ? 1 : 0;
+}
+
 function main(argv: string[]): number {
+  if (argv.includes('--staged-documents')) return stagedDocuments();
   let entries: StopEntry[];
   try {
     entries = stopList();

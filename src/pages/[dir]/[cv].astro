@@ -1,0 +1,26 @@
+---
+/**
+ * The print templates of the CV PDF (MP-PDF-04): `/_print/cv-en/` and `/_print/cv-uk/`.
+ * Parameters make the leading underscore possible (Astro skips `_` folders in `src/pages`)
+ * without a catch-all route. The `cv-pdf` build step prints each to `dist/cv/` and then
+ * deletes it with its styles and fonts, so no visitor ever reaches one.
+ */
+import type { GetStaticPaths } from 'astro';
+import CvPdf from '../../components/cv-pdf/CvPdf.astro';
+import { getCv } from '../../lib/cv';
+import { PDF_LOCALES, printTemplatePath, type PdfLocale } from '../../lib/cv-pdf';
+
+export const getStaticPaths = (() =>
+  PDF_LOCALES.map((locale) => {
+    const [dir = '', cv = ''] = printTemplatePath(locale).split('/').filter(Boolean);
+    return { params: { dir, cv }, props: { locale } };
+  })) satisfies GetStaticPaths;
+
+interface Props {
+  locale: PdfLocale;
+}
+
+const { locale } = Astro.props;
+---
+
+<CvPdf locale={locale} cv={getCv(locale)} siteUrl={Astro.site?.origin} />
