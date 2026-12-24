@@ -17,6 +17,15 @@ export type Locale = 'en' | 'uk';
 /** A4 in points and the original's text area: 36 pt in from each side, 56 pt above the foot. */
 export const PAPER = { width: 595.28, height: 841.89, side: 36, foot: 56 };
 const RIGHT = PAPER.width - PAPER.side;
+// A line's right end is its last glyph's advance, which Linux Chromium rounds to whole pixels
+// (no subpixel positioning) while macOS does not: the same justified line ends up to ~0.6 pt
+// apart on the two. Left edges and sizes stay exact.
+const RIGHT_EDGE = 1;
+
+/** That a line's right end reaches the text area's right margin, within RIGHT_EDGE. */
+function expectAtRight(end: number, message: string): void {
+  expect(Math.abs(end - RIGHT), message).toBeLessThanOrEqual(RIGHT_EDGE);
+}
 
 /** A line with the page it is on. */
 export type PlacedLine = PdfLine & { page: number };
@@ -79,12 +88,12 @@ function expectBody(first: PdfPage, locale: Locale, where: string): void {
   const summary = first.lines[head + 1] as PdfLine;
   expect(Math.round(summary.size), `${where}: body 10 pt`).toBe(10);
   expect(summary.left, `${where}: 36 pt margin`).toBeCloseTo(PAPER.side, 0);
-  expect(summary.left + summary.width, `${where}: justified to the margin`).toBeCloseTo(RIGHT, 0);
+  expectAtRight(summary.left + summary.width, `${where}: justified to the margin`);
   const employer = first.lines.findIndex((line) =>
     line.text.startsWith(words.work[0]?.name ?? '-'),
   );
   const role = first.lines[employer + 1] as PdfLine;
-  expect(role.left + role.width, `${where}: dates at the right margin`).toBeCloseTo(RIGHT, 0);
+  expectAtRight(role.left + role.width, `${where}: dates at the right margin`);
   const label = first.lines.find((line) => /^(Projects|Проєкти):$/.test(line.text));
   expect(label?.left, `${where}: projects 28.3 pt in`).toBeCloseTo(64.3, 0);
   const point = lineStarting(
@@ -192,10 +201,10 @@ function expectJustified(lines: PlacedLine[], where: string): void {
     const head = lines[start] as PlacedLine;
     if (Math.abs(head.left - POINT_LEFT) > 0.5 && !labels.test(head.text)) return;
     checked += 1;
-    expect(
+    expectAtRight(
       line.left + line.width,
       `${where} p${line.page} "${line.text.slice(0, 40)}" justified`,
-    ).toBeCloseTo(RIGHT, 0);
+    );
   });
   expect(checked, `${where}: wrapped points and achievements to check`).toBeGreaterThan(15);
 }
