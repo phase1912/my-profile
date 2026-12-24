@@ -2,18 +2,26 @@
 /**
  * The footer of every page, the same everywhere (MP-SHELL-12, owner's card 5): the contact
  * block with the e-mail (MP-SHELL-13, a `mailto:` link showing the address, on its own row
- * under the prompt) and the profiles (MP-SHELL-14), each app's legal links (MP-SHELL-15) and
- * the copyright line (MP-SHELL-18). Every outside link opens in a new tab with
- * `rel="noopener"`. A page's own extra line goes at the end of its content, above this footer.
+ * under the prompt) and the profiles (MP-SHELL-14), each app's privacy, terms and support
+ * links (MP-SHELL-15: `apps`, from the project files through `footerApps`, the legal page's
+ * own addresses) and the copyright line (MP-SHELL-18) with the link to the legal page of the
+ * same language at its right (MP-LEGAL-08), marked current on that page. Every outside link
+ * opens in a new tab with `rel="noopener"`. A page's own extra line goes at the end of its
+ * content, above this footer.
  */
 import { wordsFor, type Locale } from '../i18n';
-import { appLegal, contactEmail, profiles } from '../config/links';
+import { contactEmail, profiles } from '../config/links';
+import { isLegalPage, legalPath, type FooterApp } from '../lib/legal';
 
 interface Props {
   locale: Locale;
+  /** The page's own address (null for the 404): the legal link is current on its page. */
+  self: string | null;
+  apps: FooterApp[];
 }
 
-const t = wordsFor(Astro.props.locale);
+const { locale, self, apps } = Astro.props;
+const t = wordsFor(locale);
 // The links keep the board's gaps; `hit-area` widens a narrow one's target to 44 x 44 px.
 const control =
   'hit-area inline-flex min-h-11 items-center whitespace-nowrap leading-normal no-underline';
@@ -53,35 +61,40 @@ const control =
       ))}
     </ul>
   </div>
-  {appLegal.map((app) => (
+  {apps.map((app) => (
     <div class="flex-legal">
-      <p class="m-0 mb-1 font-mono text-caption leading-normal text-muted">
-        {t.footer.apps[app.words].folder}
-      </p>
+      <p class="m-0 mb-1 font-mono text-caption leading-normal text-muted">{app.folder}</p>
       <ul
-        aria-label={t.footer.legalLabel(t.footer.apps[app.words].name)}
+        aria-label={t.footer.legalLabel(app.name)}
         class="m-0 flex list-none flex-wrap gap-x-4.5 p-0"
       >
-        {app.links.map((link) => (
+        {app.rows.map((row) => (
           <li>
             <a
-              href={link.href}
+              href={row.url}
               target="_blank"
               rel="noopener"
               class={control}
-              data-testid={`legal-${app.id}-${link.kind}`}
+              data-testid={`legal-${app.slug}-${row.id}`}
             >
-              {t.footer[link.kind]} <span class="sr-only">{t.footer.newTab}</span>
+              {t.footer[row.id]} <span class="sr-only">{t.footer.newTab}</span>
             </a>
           </li>
         ))}
       </ul>
     </div>
   ))}
-  <p
-    class="m-0 mt-2 basis-full font-mono text-caption leading-normal text-muted"
-    data-testid="copyright"
-  >
-    {t.footer.copyright}
-  </p>
+  <div class="mt-2 flex basis-full flex-wrap justify-between gap-x-8 gap-y-3 font-mono text-caption leading-normal text-muted">
+    <p class="m-0" data-testid="copyright">
+      {t.footer.copyright}
+    </p>
+    <a
+      href={legalPath(locale)}
+      aria-current={isLegalPage(self, locale) ? 'page' : undefined}
+      class="hit-area text-muted underline hover:text-accent"
+      data-testid="footer-legal"
+    >
+      {t.footer.legal}
+    </a>
+  </div>
 </footer>

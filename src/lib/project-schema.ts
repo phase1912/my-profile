@@ -81,13 +81,31 @@ const built = z
 const milestone = z.strictObject({ date: day.nullable(), title: text });
 
 /**
- * The legal row: the app's own pages, or — for a service without pages of its own — a `note`
- * above links to the apps' policies (MP-PROJECT-08, -10).
+ * The rows an app's card on the legal page shows, in B-legal's order (MP-LEGAL-02, -03): each
+ * is the `legal.links` entry of that id, so the addresses live in one place.
  */
-const legal = z.strictObject({
-  note: text.optional(),
-  links: z.array(z.strictObject({ id, label: text, url: link })).min(1),
-});
+export const LEGAL_ROW_IDS = ['privacy', 'terms', 'support', 'delete'] as const;
+export type LegalRowId = (typeof LEGAL_ROW_IDS)[number];
+
+/**
+ * The legal row: the app's own pages, or — for a service without pages of its own — a `note`
+ * above links to the apps' policies (MP-PROJECT-08, -10). `page` gives the app its card on
+ * the legal page with the line under its name ("Budget Agent in the stores"); a project
+ * without it has none there (Accounts: MP-LEGAL-04 is cut), and one with it must have a link
+ * for every row of `LEGAL_ROW_IDS`.
+ */
+const legal = z
+  .strictObject({
+    note: text.optional(),
+    page: z.strictObject({ line: text }).optional(),
+    links: z.array(z.strictObject({ id, label: text, url: link })).min(1),
+  })
+  .refine(
+    (value) =>
+      value.page === undefined ||
+      LEGAL_ROW_IDS.every((row) => value.links.some((entry) => entry.id === row)),
+    { path: ['page'], message: `expected links with the ids ${LEGAL_ROW_IDS.join(', ')}` },
+  );
 
 /** One language's project, as `src/content/projects/<lang>/<slug>.json` holds it. */
 export const projectSchema = z.strictObject({

@@ -124,7 +124,9 @@ test('MP-HOME-03 MP-HOME-04 `$ whoami` types once with a blinking cursor, then t
   const states = await page.evaluate(() => document.getAnimations().map((a) => a.playState));
   expect(new Set(states), 'every animation ran once and stopped').toEqual(new Set(['finished']));
   await expect(page.locator('main h1')).toHaveCSS('opacity', '1');
-  expect(Math.round((await typed.boundingBox())?.width ?? 0)).toBe(Math.round(full));
+  // `scrollWidth` is a whole pixel; Linux rounds the glyphs' width differently (65 against 66).
+  const done = (await typed.boundingBox())?.width ?? 0;
+  expect(Math.abs(done - full), `${done} of ${full}`).toBeLessThanOrEqual(1);
 });
 
 test('MP-HOME-17 with reduced motion or without JavaScript everything is shown at once (criterion 3)', async ({

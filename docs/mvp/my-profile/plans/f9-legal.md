@@ -1,6 +1,6 @@
 # Home, projects and legal · f9 Legal and support
 
-**Status:** planned · **Epic PR:** phase1912/my-profile#4 · **Inventory:** MP-LEGAL-01..06
+**Status:** done · **Epic PR:** phase1912/my-profile#4 · **Inventory:** MP-LEGAL-01..06
 
 ## What the person can do
 Anyone looking for an app's privacy policy, terms, help or how to delete their data finds them for every app on one
@@ -15,13 +15,19 @@ asks for: who he is, where, in which languages.
   family.gaurastudio.com `/privacy`, `/terms`, `/support`, `/delete-account`.
 
 ## Scope
-- Covers: MP-LEGAL-01, 02, 03, 05, 06.
+- Covers: MP-LEGAL-01, 02, 03, 05, 06, 08 (the footer link, added 2026-12-24).
 - Cut or later: MP-LEGAL-04 (Accounts card — cut, 2026-12-23), MP-LEGAL-07 and the board's
   "status: all systems operational" line (status page later — no claim without monitoring).
 
 ## Decisions (mine, 2026-12-24, to revisit)
-- **How people get here:** the footer gains one link to `/legal/` ("legal & support") beside the apps' legal
-  columns, on every page in both languages — the epic scenario starts from the footer and no board draws a way in.
+- **How people get here:** the footer gains one link to `/legal/` ("legal & support") on every page in both
+  languages, in the copyright row as `B-status` draws it — but at the right: B-home and every other board keep the
+  copyright at the left, and B-home wins (changed in the build and the design review, 2026-12-24). On `/legal/`
+  itself it is marked as the current page. Inventory MP-LEGAL-08.
+- **One source for the addresses:** the legal cards, the project pages and the footer's app columns all read the
+  project files (the footer's old copy from f1 is removed — code review, 2026-12-24).
+- **Facts from the CV:** the facts box takes the country and the languages from the CV files; only the words the CV
+  lacks ("independent developer", "European Union") live in the dictionaries.
 - **Cards from the project data:** the two app cards take their status, name, store name and legal links from f7's
   project content files (one source for the addresses); the card's sub-lines ("Budget Agent in the stores", "The
   family planner") come from the board and live in the same files.
@@ -43,7 +49,7 @@ None.
 - `scripts/smoke.mjs` and the CSP test's page list gain `/legal/` and `/uk/legal/`.
 
 ## Steps
-- [ ] page and cards · - [ ] contact block · - [ ] footer link · - [ ] Ukrainian · - [ ] a test per criterion · - [ ] docs
+- [x] page and cards · - [x] contact block · - [x] footer link · - [x] Ukrainian · - [x] a test per criterion · - [x] docs
 
 ## Acceptance criteria
 | # | Given | When | Then | Items |
@@ -52,7 +58,7 @@ None.
 | 2 | Budget Planner's card | its links are pressed | privacy and terms open budget.gaurastudio.com `/privacy`, `/terms` in a new tab; help and "delete my account and data" open `/help` | MP-LEGAL-02 |
 | 3 | Life Planner's card | its links are pressed | family.gaurastudio.com `/privacy`, `/terms`, `/support`, `/delete-account` | MP-LEGAL-03 |
 | 4 | the contact block | the e-mail is pressed | the mail app opens to hello@gaurastudio.com; developer, country and languages are shown | MP-LEGAL-05, 06 |
-| 5 | any page | the footer's `legal & support` is pressed | `/legal/` opens in the same language | MP-LEGAL-01 |
+| 5 | any page | the footer's `legal & support` is pressed | `/legal/` opens in the same language | MP-LEGAL-08 |
 | 6 | 375 / 768 / 1280 px, both themes | the page opens | no sideways scroll, 44 px targets, one column on a phone | MP-LEGAL-01..06 |
 | 7 | `/uk/legal/` | it opens | every word Ukrainian except names and addresses | MP-LEGAL-01..06 |
 | 8 | the repository | all checks run | pass with no warnings, Chromium and WebKit; epic 1 scenarios stay green | — |
@@ -64,8 +70,16 @@ None.
 - None open; the app pages linked to are the apps' own and are not changed here.
 
 ## Review
-—
+- Design (2026-12-24): matches `B-legal` to the pixel; 1 major — the footer link and the copyright were swapped
+  against `B-status` (decided: B-home's row wins, the link stays at the right); minor: the last row's focus ring lost
+  its corners — fixed; the footer link got its own inventory item (MP-LEGAL-08).
+- Code (2026-12-24): 1 major — the footer kept its own copy of the apps' addresses — fixed (one source); minor:
+  `aria-current` on the footer link, a fragile "status" check, Budget Planner's sub-line read as "in both stores",
+  facts typed twice, the delivery doc's smoke list — fixed. The epic 1 sweep's 180 s budget is justified (load).
 
 ## Log
 | Date | From → to | Why |
 |---|---|---|
+| 2026-12-24 | planned → building | f8 committed |
+| 2026-12-24 | verifying → building | reviews: the footer's second copy of the addresses; the footer row's order decided |
+| 2026-12-24 | building → done | re-check clean |

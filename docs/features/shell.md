@@ -90,12 +90,22 @@ and English, the toggle still works for the open page, and no error is thrown.
   44 px tall with the `hit-area` utility; the address lives in `contactEmail`
   (`src/config/links.ts`) and is the same in both languages. Cloudflare Email Routing forwards
   it to the owner (`docs/setup.md`). Then GitHub and LinkedIn (MP-SHELL-14).
-- Legal links per app (MP-SHELL-15), from `src/config/links.ts`: Budget Planner
-  budget.gaurastudio.com `/privacy`, `/terms`, `/help`; Life Planner family.gaurastudio.com
-  `/privacy`, `/terms`, `/support`. Columns as drawn: contact `2 1 280px`, each app `1 1 200px`;
-  the links never break inside a word.
+- Legal links per app (MP-SHELL-15): Budget Planner budget.gaurastudio.com `/privacy`,
+  `/terms`, `/help`; Life Planner family.gaurastudio.com `/privacy`, `/terms`, `/support`. They
+  come from the project files (`legal.links`) through `footerApps` (`src/lib/legal.ts`), which
+  `Base.astro` passes in: the same addresses as the legal page and the project pages, so the
+  three cannot disagree. Each column is an app with `legal.page`, labelled by its folder
+  (`budget-planner/`), in the projects' order. Columns as drawn: contact `2 1 280px`, each app
+  `1 1 200px`; the links never break inside a word.
 - Every footer link but the e-mail opens in a new tab with `rel="noopener"`.
-- Copyright line (MP-SHELL-18).
+- Copyright line (MP-SHELL-18), with `legal & support` (`правова інформація і підтримка`,
+  MP-LEGAL-08) in the same row: a link to the legal page of the page's language (`/legal/`,
+  `/uk/legal/`; the bilingual 404 links the English one), muted mono 13 px and underlined, accent
+  on hover, with the `hit-area` utility, and `aria-current="page"` on the legal page itself.
+  `B-status` draws this link at the left of its short footer with the © at the right; the full
+  footer keeps B-home's row (the © at the left, where every board puts it), so the link takes
+  the free right side (decided 2026-12-24). On a phone it wraps under the ©. How
+  the page works: `docs/features/legal.md`.
 - A page's own extra line ("updated", "rss", "← all projects") goes at the end of its content,
   above the footer; the back lines (`← all projects`, `← home`) are `BackLine.astro`, with the
   boards' 1 px rule 56 px under the last block and the link 24 px under it.

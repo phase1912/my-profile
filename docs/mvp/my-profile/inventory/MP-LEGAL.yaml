@@ -2,6 +2,7 @@ id: MP-LEGAL
 board: "B-legal"
 route: "/legal"
 epic: home-projects-legal
+review: {at: 2026-12-24, differences: 0}   # design 1 major (footer order, decided), code 1 major (footer addresses) fixed; narrow re-check
 items:
   - id: MP-LEGAL-01
     kind: block
@@ -10,7 +11,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/legal.spec.ts
     note: ""
   - id: MP-LEGAL-02
     kind: block
@@ -19,7 +21,8 @@ items:
     data: missing
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/legal.spec.ts
     note: "'delete my account and data' opens budget.gaurastudio.com/help"
   - id: MP-LEGAL-03
     kind: block
@@ -28,7 +31,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/legal.spec.ts
     note: ""
   - id: MP-LEGAL-04
     kind: block
@@ -46,7 +50,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/legal.spec.ts
     note: ""
   - id: MP-LEGAL-06
     kind: control
@@ -55,7 +60,8 @@ items:
     data: missing
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/legal.spec.ts
     note: "hello@gaurastudio.com; its contact block follows B-legal (13 px prompt, 6 px gap), not the footer (f2 design review)"
   - id: MP-LEGAL-07
     kind: control
@@ -66,3 +72,13 @@ items:
     decided: "owner 2026-12-23"
     status: todo
     note: "status page is later"
+  - id: MP-LEGAL-08
+    kind: control
+    what: "Footer link: legal & support"
+    does: "opens /legal/ in the page's language, from every page"
+    data: have
+    decision: build
+    decided: "me 2026-12-24"
+    status: verified
+    test: e2e/legal.spec.ts
+    note: "drawn on B-status's footer row; at the right of the copyright, which keeps B-home's place (decisions.md f9)"

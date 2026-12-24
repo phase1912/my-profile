@@ -209,7 +209,10 @@ feed is made and checked: `feed.md`.
 
 `/` and `/uk/` answer 200 with the name and the footer e-mail as a plain `mailto:` link showing
 the address (an e-mail obfuscation rewrite fails it); `/cv/`, `/uk/cv/` and both CV PDFs
-(`/cv/cv-bohdan-razhyk-en.pdf`, `…-uk.pdf`) answer 200; `/no-such-page/` and `/uk/no-such-page/`
+(`/cv/cv-bohdan-razhyk-en.pdf`, `…-uk.pdf`) answer 200; so do both projects indexes
+(`/projects/`, `/uk/projects/`) and a project page (`/projects/accounts/`), each showing its
+list or overview, and both legal pages (`/legal/`, `/uk/legal/`) with their app cards;
+`/no-such-page/` and `/uk/no-such-page/`
 answer 404 with the 404 page; every one carries the security headers with the script hashes
 and sets no cookie by header. With `--analytics` or `ANALYTICS_ON=true` (the repository
 variable, once Web Analytics is on) both homes must carry the beacon; otherwise its presence is

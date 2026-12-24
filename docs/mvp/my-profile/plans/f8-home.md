@@ -65,8 +65,8 @@ None.
 - The CSP: the typing script is a new inline or bundled script — its hash must reach `_headers` like the others.
 
 ## Steps
-- [ ] hero and typing · - [ ] code card · - [ ] projects list · - [ ] activity and tasks from the feed
-- [ ] Ukrainian · - [ ] a test per criterion · - [ ] docs
+- [x] hero and typing · - [x] code card · - [x] projects list · - [x] activity and tasks from the feed
+- [x] Ukrainian · - [x] a test per criterion · - [x] docs
 
 ## Acceptance criteria
 | # | Given | When | Then | Items |

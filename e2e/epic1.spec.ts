@@ -262,6 +262,8 @@ test('cv prints cleanly', async ({ page, browserName }) => {
 // reads it: `npm run check:content` scans the same built pages in dist/ (and the PDFs' text)
 // against it in CI and before every push.
 test('every page, every width', async ({ page }) => {
+  // Six loads per built page, and every new page adds six: past the default 30 s on a busy run.
+  test.setTimeout(180_000);
   const addresses = builtAddresses();
   expect(addresses.length, 'pages in dist/: run npm run build first').toBeGreaterThan(0);
   expect(missingTwins(addresses)).toEqual([]);

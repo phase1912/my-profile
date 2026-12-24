@@ -16,6 +16,8 @@ const PAGES = [
   '/projects/',
   '/uk/projects/',
   '/projects/accounts/',
+  '/legal/',
+  '/uk/legal/',
   '/no-such-page/',
 ];
 

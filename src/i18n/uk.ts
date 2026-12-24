@@ -217,6 +217,38 @@ export const uk: Dictionary = {
     legalPrompt: (slug: string): string => `legal --app ${slug}`,
     policiesLabel: 'Політики конфіденційності застосунків',
   },
+  legal: {
+    title: 'Правова інформація і підтримка — Богдан Ражик',
+    description:
+      'Політики конфіденційності, умови, допомога й видалення даних для кожного застосунку Богдана Ражика та як йому написати.',
+    prompt: 'ls legal/',
+    heading: 'Правова інформація і підтримка',
+    intro:
+      'Політики конфіденційності, умови й підтримка всіх моїх застосунків в одному місці. Я незалежний розробник: ви маєте справу безпосередньо зі мною.',
+    rows: {
+      privacy: 'Політика конфіденційності',
+      terms: 'Умови використання',
+      support: 'Допомога й підтримка',
+      delete: 'Видалити мій обліковий запис і дані',
+    },
+    contactText: 'Питання про конфіденційність, оплату чи ваші дані — пишіть мені напряму.',
+    facts: {
+      developer: {
+        label: 'розробник',
+        value: (name: string): string => `${name}, незалежний розробник`,
+      },
+      country: {
+        label: 'країна',
+        value: (country: string): string => `${country}, Європейський Союз`,
+      },
+      /** Inside a list only the first name keeps its capital: «Англійська, українська…». */
+      languages: {
+        label: 'мови',
+        value: (names: readonly string[]): string =>
+          names.map((name, i) => (i === 0 ? name : name.toLocaleLowerCase('uk'))).join(', '),
+      },
+    },
+  },
   notFound: {
     title: 'Сторінку не знайдено — Богдан Ражик',
     code: '404',
@@ -231,15 +263,12 @@ export const uk: Dictionary = {
       github: 'github',
       linkedin: 'linkedin',
     },
-    apps: {
-      budgetPlanner: { name: 'Budget Planner', folder: 'budget-planner/' },
-      lifePlanner: { name: 'Life Planner', folder: 'life-planner/' },
-    },
     legalLabel: (app: string): string => `${app}: правові документи`,
     privacy: 'Конфіденційність',
     terms: 'Умови',
     support: 'Підтримка',
     newTab: '(відкривається в новій вкладці)',
+    legal: 'правова інформація і підтримка',
     copyright: '© 2026 Богдан Ражик · gaurastudio.com',
   },
 };

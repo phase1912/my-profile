@@ -178,7 +178,7 @@ project stops the build) and `npm run check:i18n` (below).
 | `features` | `[{ id, title, text }]` |
 | `built` | `{ text, stack, listing: "tree" \| "parts", column, tree: [{ path, note }] }` |
 | `milestones` | `[{ date: "YYYY-MM" \| "YYYY-MM-DD" \| null, title }]` |
-| `legal` | `{ note?, links: [{ id, label, url }] }` |
+| `legal` | `{ note?, page?: { line }, links: [{ id, label, url }] }` — `page` gives the app its card on the legal page and its column in the footer (`docs/features/legal.md`), and then requires links with the ids `privacy`, `terms`, `support` and `delete` |
 
 Every object is strict (an unknown field fails), every text non-empty, every link `https://`,
 every date real. Interface words around the content (section titles, `next`, `soon`,

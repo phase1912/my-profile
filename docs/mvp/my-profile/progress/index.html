@@ -83,7 +83,7 @@ pre,.scroll{overflow-x:auto}
    "https://github.com/phase1912/my-profile/pull/4"
   ]
  ],
- "next": "f9 · legal (building); then the epic 2 scenarios and merging PR #4",
+ "next": "epic 2 scenarios, then merging PR #4",
  "epics": [
   {
    "n": 1,
@@ -816,7 +816,66 @@ pre,.scroll{overflow-x:auto}
 {
      "id": "f9",
      "title": "Legal and support",
-     "status": "building"
+     "status": "done",
+     "criteria": [
+      [
+       "/legal/ at 1280 px, dark",
+       "it opens",
+       "title, intro, the Budget Planner and Life Planner cards and the contact block as on B-legal; no Accounts card, no status line",
+       "MP-LEGAL-01, 02, 03, 05",
+       "proven"
+      ],
+      [
+       "Budget Planner's card",
+       "its links are pressed",
+       "privacy and terms at budget.gaurastudio.com in a new tab; help and delete my account and data → /help",
+       "MP-LEGAL-02",
+       "proven"
+      ],
+      [
+       "Life Planner's card",
+       "its links are pressed",
+       "family.gaurastudio.com /privacy, /terms, /support, /delete-account",
+       "MP-LEGAL-03",
+       "proven"
+      ],
+      [
+       "the contact block",
+       "the e-mail is pressed",
+       "the mail app opens to hello@gaurastudio.com; developer, country and languages from the CV",
+       "MP-LEGAL-05, 06",
+       "proven"
+      ],
+      [
+       "any page",
+       "the footer's legal & support is pressed",
+       "/legal/ in the same language; marked current on the legal page",
+       "MP-LEGAL-08",
+       "proven"
+      ],
+      [
+       "375 / 768 / 1280, both themes",
+       "the page opens",
+       "no sideways scroll, 44 px targets, one column on a phone",
+       "MP-LEGAL-01..06",
+       "proven"
+      ],
+      [
+       "/uk/legal/",
+       "it opens",
+       "Ukrainian except names and addresses",
+       "MP-LEGAL-01..06",
+       "proven"
+      ],
+      [
+       "the repository",
+       "all checks run",
+       "pass with no warnings, Chromium and WebKit; epic 1 scenarios stay green",
+       "—",
+       "proven"
+      ]
+     ],
+     "review": "Design: matches B-legal to the pixel; 1 major — the footer link and the copyright swapped against B-status (decided: B-home's row wins, the link stays at the right). Code: 1 major — the footer kept its own copy of the apps' addresses — fixed, one source now. Re-check clean."
     }
    ]
   },

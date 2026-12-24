@@ -93,6 +93,8 @@
   --leading-stack: 1.7;
   --leading-code: 1.85;
   --radius-card: 0.875rem;
+  /* A card's inner corner (14 px less its 1 px border): the legal card's last row. */
+  --radius-card-inner: 0.8125rem;
   --radius-shot: 1.125rem;
   --container-tagline: 38.75rem;
   --container-card-text: 28.75rem;
@@ -195,6 +197,24 @@
 @utility grid-milestones {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(13.75rem, 100%), 1fr));
+}
+
+/*
+ * The legal page (B-legal): the app cards in as many 320 px columns as fit, one on a narrow
+ * phone; the contact card 2 1 420px beside the facts 1 1 280px, each basis plus its 48 px of
+ * padding and 2 px of border, as the board sizes boxes by their content.
+ */
+@utility grid-legal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+}
+
+@utility flex-legal-contact {
+  flex: 2 1 29.375rem;
+}
+
+@utility flex-legal-facts {
+  flex: 1 1 20.625rem;
 }
 
 /* The `tree` block: the padded names in one column, the notes wrapping in their own. */

@@ -194,3 +194,13 @@ Decided by me for f8 (2026-12-24), to revisit:
 - The hero's years are counted from the CV like the `me.ts` card (words from five to fifteen, digits beyond).
 - The `me.ts` card is the same in both languages (code, marked `lang="en"`); its `// years` comment uses `muted`.
 - The counts label says «пул-реквести», as the Ukrainian CV does.
+
+Decided by me for f9 (2026-12-24), to revisit:
+- The footer's `legal & support` link sits in the copyright row at the right: `B-status` draws it at the left with the
+  copyright at the right, but B-home and every other board keep the copyright at the left, and B-home wins.
+- Every app address on the site (legal page, project pages, footer) comes from the project files; the footer's f1
+  copy is gone.
+- Budget Planner's sub-line on the legal page names its store name ("Called Budget Agent in the stores"), so it does
+  not read as "in both stores" while the iPhone version is in review.
+- The legal page's two cards stretch to half the width each (the board's grid does the same once the Accounts card is
+  cut); the full footer stays on this page too.

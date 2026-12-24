@@ -165,6 +165,9 @@
     }
   ],
   "legal": {
+    "page": {
+      "line": "The family planner"
+    },
     "links": [
       {
         "id": "privacy",

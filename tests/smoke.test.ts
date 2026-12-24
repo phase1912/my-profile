@@ -22,6 +22,8 @@ const SITE: Record<string, string> = {
   'projects/index.html': '<section data-testid="projects-list"></section>',
   'uk/projects/index.html': '<section data-testid="projects-list"></section>',
   'projects/accounts/index.html': '<section data-testid="project-overview"></section>',
+  'legal/index.html': '<div data-testid="legal-apps"></div>',
+  'uk/legal/index.html': '<div data-testid="legal-apps"></div>',
   'cv/cv-bohdan-razhyk-en.pdf': '%PDF-1.4 en',
   'cv/cv-bohdan-razhyk-uk.pdf': '%PDF-1.4 uk',
   '404.html': '<p data-testid="not-found-en"></p><p data-testid="not-found-uk"></p>',
@@ -54,7 +56,7 @@ async function smoke(
 }
 
 describe('smoke test', () => {
-  it('passes a site with both homes, both CV pages and PDFs, the projects, the e-mail, the 404 page and the headers', async () => {
+  it('passes a site with both homes, both CV pages and PDFs, the projects, the legal pages, the e-mail, the 404 page and the headers', async () => {
     const run = await smoke(SITE);
     expect(run.output).toContain('smoke passed');
     expect(run.output).toContain('/: analytics beacon absent');
@@ -95,6 +97,16 @@ describe('smoke test', () => {
     expect(run.status).toBe(1);
     expect(run.output).toContain('/projects/: status 404, expected 200');
     expect(run.output).toContain('/projects/accounts/: status 404, expected 200');
+  });
+
+  it('fails a deployment that lost the legal pages (MP-LEGAL-01)', async () => {
+    const withoutLegal = Object.fromEntries(
+      Object.entries(SITE).filter(([path]) => !path.includes('legal/')),
+    );
+    const run = await smoke(withoutLegal);
+    expect(run.status).toBe(1);
+    expect(run.output).toContain('/legal/: status 404, expected 200');
+    expect(run.output).toContain('/uk/legal/: status 404, expected 200');
   });
 
   it('fails a deployment without the CV PDFs (MP-PDF-04)', async () => {

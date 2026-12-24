@@ -224,6 +224,45 @@ export const en = {
     /** The legal row's list for a service with no pages of its own (Accounts). */
     policiesLabel: "The apps' privacy policies",
   },
+  /**
+   * The legal page (MP-LEGAL-01..06): the apps' names, status, lines and addresses are in their
+   * project files; `prompt` is a command, the same in both languages.
+   */
+  legal: {
+    title: 'Legal & support — Bohdan Razhyk',
+    description:
+      'Privacy policies, terms, help and deleting your data for every app by Bohdan Razhyk, and how to write to him.',
+    prompt: 'ls legal/',
+    heading: 'Legal & support',
+    intro:
+      "Privacy policies, terms and support for every app I publish, in one place. I'm an independent developer: you deal with me directly.",
+    /** An app card's rows, by their link id, as B-legal names them. */
+    rows: {
+      privacy: 'Privacy policy',
+      terms: 'Terms of use',
+      support: 'Help and support',
+      delete: 'Delete my account and data',
+    },
+    contactText: 'Questions about privacy, a payment or your data — write to me directly.',
+    /**
+     * The facts a store or a regulator asks for, label over value: the name, the country and
+     * the languages come from the CV (`developerFacts`); these add only what the CV lacks.
+     */
+    facts: {
+      developer: {
+        label: 'developer',
+        value: (name: string): string => `${name}, independent developer`,
+      },
+      country: {
+        label: 'country',
+        value: (country: string): string => `${country}, European Union`,
+      },
+      languages: {
+        label: 'languages',
+        value: (names: readonly string[]): string => names.join(', '),
+      },
+    },
+  },
   notFound: {
     title: 'Page not found — Bohdan Razhyk',
     code: '404',
@@ -238,15 +277,13 @@ export const en = {
       github: 'github',
       linkedin: 'linkedin',
     },
-    apps: {
-      budgetPlanner: { name: 'Budget Planner', folder: 'budget-planner/' },
-      lifePlanner: { name: 'Life Planner', folder: 'life-planner/' },
-    },
     legalLabel: (app: string): string => `${app}: legal pages`,
     privacy: 'Privacy',
     terms: 'Terms',
     support: 'Support',
     newTab: '(opens in a new tab)',
+    /** The link to the legal page (MP-LEGAL-08), at the right of the copyright row. */
+    legal: 'legal & support',
     copyright: '© 2026 Bohdan Razhyk · gaurastudio.com',
   },
 };

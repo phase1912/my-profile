@@ -1,0 +1,63 @@
+---
+/**
+ * One app's card on the legal page (MP-LEGAL-02, -03), as B-legal draws it: the status line,
+ * the name and the line under it, then a full-width 52 px row per page between hairlines —
+ * privacy policy and terms (`↗`), help and deleting the account and its data (`→`). Every row
+ * opens the app's own page in a new tab and says so to screen readers. Its focus ring is drawn
+ * inside the row, and the last row is rounded like the card's inner corner, so the card's
+ * rounded edge never clips the ring.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { LegalApp } from '../../lib/legal';
+import { typeset } from '../../lib/typeset';
+import ProjectStatus from '../projects/ProjectStatus.astro';
+
+interface Props {
+  locale: Locale;
+  app: LegalApp;
+}
+
+const { locale, app } = Astro.props;
+const t = wordsFor(locale);
+const { project } = app;
+const headingId = `legal-card-${project.slug}-name`;
+---
+
+<section
+  aria-labelledby={headingId}
+  class="min-w-0 overflow-hidden rounded-card border border-line bg-surface"
+  data-testid={`legal-card-${project.slug}`}
+>
+  <div class="px-4 pt-5 pb-4">
+    <ProjectStatus tone={project.tone} text={project.status.short} testId="legal-status" small />
+    <h2 id={headingId} class="mt-2 mb-0 text-job leading-normal font-semibold">
+      {typeset(project.name)}
+    </h2>
+    <p class="mt-1 mb-0 text-sm leading-normal text-muted" data-testid="legal-line">
+      {typeset(app.line)}
+    </p>
+  </div>
+  <ul aria-label={t.footer.legalLabel(project.name)} class="m-0 list-none p-0">
+    {app.rows.map((row, index) => (
+      <li class="border-t border-line">
+        <a
+          href={row.url}
+          target="_blank"
+          rel="noopener"
+          class:list={[
+            'flex min-h-13 items-center justify-between gap-3 px-4 text-base leading-normal no-underline focus-visible:-outline-offset-2',
+            index === app.rows.length - 1 && 'rounded-b-card-inner',
+          ]}
+          data-testid={`legal-row-${project.slug}-${row.id}`}
+        >
+          <span class="min-w-0">
+            {typeset(t.legal.rows[row.id])} <span class="sr-only">{t.footer.newTab}</span>
+          </span>
+          <span aria-hidden="true" class="font-mono text-caption text-muted">
+            {row.mark}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
