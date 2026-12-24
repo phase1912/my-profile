@@ -124,9 +124,10 @@ test('MP-HOME-03 MP-HOME-04 `$ whoami` types once with a blinking cursor, then t
   const states = await page.evaluate(() => document.getAnimations().map((a) => a.playState));
   expect(new Set(states), 'every animation ran once and stopped').toEqual(new Set(['finished']));
   await expect(page.locator('main h1')).toHaveCSS('opacity', '1');
-  // `scrollWidth` is a whole pixel; Linux rounds the glyphs' width differently (65 against 66).
+  // The typed box ends at 3.6em; Linux hints the glyphs wider (scrollWidth 66 against 64.8), which
+  // trims only the empty side of the last letter, so up to 2 px of difference is allowed.
   const done = (await typed.boundingBox())?.width ?? 0;
-  expect(Math.abs(done - full), `${done} of ${full}`).toBeLessThanOrEqual(1);
+  expect(Math.abs(done - full), `${done} of ${full}`).toBeLessThanOrEqual(2);
 });
 
 test('MP-HOME-17 with reduced motion or without JavaScript everything is shown at once (criterion 3)', async ({

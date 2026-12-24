@@ -1,6 +1,6 @@
 # Epic · Home, projects and legal
 
-**Level:** epic (2 of 3) · **Status:** building · **Issue:** phase1912/my-profile#3 ·
+**Level:** epic (2 of 3) · **Status:** verifying · **Issue:** phase1912/my-profile#3 ·
 **Branch:** `feature/my-profile-home-projects-legal` (cut from epic 1's branch; its PR targets `main` since epic 1
 merged on 2026-12-24) · **PR:** phase1912/my-profile#4 (draft) ·
 **Progress page:** https://claude.ai/artifact/3m7ABqAhhDSfiBuVoVoJhG
@@ -71,3 +71,4 @@ while there are no posts (MP-HOME-15/16); the status link waits (MP-LEGAL-07).
 | Date | From → to | Why |
 |---|---|---|
 | 2026-12-24 | todo → building | epic 1's PR is ready; branch cut from it |
+| 2026-12-24 | building → verifying | f6–f9 committed; the six scenarios in `e2e/epic2.spec.ts` green in Chromium and WebKit (full suite 192 passed) |
