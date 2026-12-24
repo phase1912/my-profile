@@ -23,11 +23,12 @@ epics:
     name: home-projects-legal
     title: Home, projects and legal
     screens: [MP-HOME, MP-PROJECT, MP-PROJECTS, MP-LEGAL]
-    branch: feature/my-profile-home-projects-legal
-    pr: ""
-    status: todo
+    branch: feature/my-profile-home-projects-legal   # cut from epic 1's branch; PR based on it until #2 merges
+    issue: 3
+    pr: https://github.com/phase1912/my-profile/pull/4   # draft
+    status: building
     features:
-      - { id: f6-data-feed, title: "Nightly data feed from the monorepo (counts, commit grid, public tasks)", status: todo }
+      - { id: f6-data-feed, title: "Nightly data feed from the monorepo (counts, commit grid, public tasks)", status: planned }
       - { id: f7-home, title: "Home: hero, projects with screenshots, activity, open tasks", status: todo }
       - { id: f8-project-pages, title: "Project pages and the projects index", status: todo }
       - { id: f9-legal, title: "Legal and support", status: todo }
