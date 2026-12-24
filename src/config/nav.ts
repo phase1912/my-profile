@@ -8,6 +8,10 @@ export interface NavSection {
   path: string;
   /** False until the section's page is built: an unready section is never linked. */
   ready: boolean;
+  /** True when the page exists only in a build with a data feed (now/, f10). */
+  needsFeed?: boolean;
+  /** True when the page exists only in a build with at least one post (writing/, f11). */
+  needsPosts?: boolean;
 }
 
 /**
@@ -17,14 +21,28 @@ export interface NavSection {
  */
 export const navSections: readonly NavSection[] = [
   { id: 'projects', path: '/projects/', ready: true },
-  { id: 'now', path: '/now/', ready: false },
-  { id: 'writing', path: '/writing/', ready: false },
+  { id: 'now', path: '/now/', ready: false, needsFeed: true },
+  { id: 'writing', path: '/writing/', ready: false, needsPosts: true },
   { id: 'cv', path: '/cv/', ready: true },
 ];
 
-/** The sections the header shows: only those whose page exists. */
-export function readySections(sections: readonly NavSection[] = navSections): NavSection[] {
-  return sections.filter((section) => section.ready);
+/**
+ * The sections the header shows: only those whose page exists. `hasFeed` says whether the
+ * build has a data feed: `now/` is ready exactly then (f10); `hasPosts` says whether it has a
+ * post: `writing/` is ready exactly then (f11). Each is the same condition that builds the
+ * section's page, so the header never links the 404.
+ */
+export function readySections(
+  sections: readonly NavSection[] = navSections,
+  hasFeed = false,
+  hasPosts = false,
+): NavSection[] {
+  return sections.filter(
+    (section) =>
+      section.ready ||
+      (section.needsFeed === true && hasFeed) ||
+      (section.needsPosts === true && hasPosts),
+  );
 }
 
 /**

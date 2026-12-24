@@ -23,7 +23,17 @@ inventory `MP-SHELL`).
   shows only when its `ready` flag is true, which the feature that builds its page sets; while
   none is ready neither the nav nor the menu button is rendered, so no link leads nowhere.
   Ready today: `projects/` (f7, `docs/features/projects.md`) and `cv/` (f4), so the phone
-  menu's first row, where opening it puts the focus, is `projects/`.
+  menu's first row, where opening it puts the focus, is `projects/`. `now/` (MP-SHELL-04, f10) is
+  ready exactly when the build has a data feed (`needsFeed` in the section, `readySections(sections,
+  hasFeed)`, the header passing `getFeed() !== null`): that is also when `/now/` and `/uk/now/` are
+  built (`docs/features/tasks.md`), so without a feed there is neither the link nor the page. It
+  sits between `projects/` and `cv/` and is current on the board in both languages.
+  `writing/` (MP-SHELL-05, f11) is ready exactly when the build has a post (`needsPosts`,
+  `readySections(sections, hasFeed, hasPosts)`, the header passing `await hasPosts()`): the same
+  condition that builds `/writing/` (`docs/features/writing.md`). It sits between `now/` and `cv/`.
+- A page with no twin may name where the other-language link leads (`switchTo` on `Base`/`Header`):
+  a one-language post leads to the other language's writing index; without it, to that language's
+  home. With a post built, every page's `<head>` names its language's RSS feed.
 - Nav links are muted (accent on hover), in the nav and the phone menu alike: the boards' text
   colour on them came from a global `a` rule, not a decision. The section the page lies in (`isCurrentSection`:
   `/cv/` and `/uk/cv/`, `/projects/` and every page under it in both languages, with or

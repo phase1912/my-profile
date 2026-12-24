@@ -147,7 +147,9 @@ export const uk: Dictionary = {
     sections: {
       projects: 'Проєкти',
       activity: 'Активність і плани',
+      writing: 'Дописи',
     },
+    allPosts: 'усі дописи →',
     activity: {
       prompt: (since: string): string => `git log --since ${since}`,
       weekdays: WEEKDAYS,
@@ -170,6 +172,7 @@ export const uk: Dictionary = {
     tasks: {
       prompt: 'issues --open',
       label: 'Публічні задачі',
+      all: 'усі задачі →',
       status: {
         'in-progress': 'у роботі',
         next: 'далі',
@@ -247,6 +250,69 @@ export const uk: Dictionary = {
         value: (names: readonly string[]): string =>
           names.map((name, i) => (i === 0 ? name : name.toLocaleLowerCase('uk'))).join(', '),
       },
+    },
+  },
+  now: {
+    title: 'Задачі й помилки — Богдан Ражик',
+    description:
+      'Публічні задачі й помилки в застосунках Богдана Ражика: що далі, що в роботі та що вже зроблено.',
+    prompt: 'issues --public',
+    heading: 'Задачі й помилки',
+    intro:
+      'Над чим я працюю в своїх застосунках — просто з мого трекера задач. Знайшли помилку? Повідомте мені — вона з’явиться тут, щойно я за неї візьмуся.',
+    boardLabel: 'Задачі за станом',
+    filters: {
+      app: 'Застосунок',
+      kind: 'Тип',
+      apps: {
+        all: 'усі застосунки',
+        'budget-planner': 'budget planner',
+        'life-planner': 'life planner',
+        accounts: 'accounts',
+      },
+      kinds: { all: 'усе', feature: 'функції', bug: 'помилки' },
+    },
+    columns: { next: 'далі', 'in-progress': 'у роботі', done: 'готово' },
+    kinds: { feature: 'функція', bug: 'помилка' },
+    statusPlain: 'Показано {shown} із {total} задач',
+    statusFiltered: 'Показано {shown} із {total} задач: {filter}',
+    emptyPlain: 'тут поки нічого',
+    emptyFiltered: 'тут нічого за цим фільтром',
+    caption:
+      'Задачі беруться з мого трекера: тут з’являються лише ті, які я позначив як публічні, а сторінка перебудовується разом із сайтом.',
+    updated: (date: string): string => `оновлено ${date}`,
+  },
+  writing: {
+    title: 'Дописи — Богдан Ражик',
+    description:
+      'Нотатки Богдана Ражика про створення своїх застосунків: архітектура, стек і що він дізнався, випускаючи їх.',
+    prompt: 'ls writing/',
+    heading: 'writing',
+    intro:
+      'Нотатки про створення моїх застосунків: архітектура, стек і що я дізнався, випускаючи їх.',
+    listLabel: 'Дописи',
+    readTime: (minutes: number): string => `${minutes} хв читання`,
+    only: { en: 'лише англійською', uk: 'лише українською' },
+    draft: 'чернетка',
+    rss: 'rss',
+    rssLabel: 'RSS-стрічка дописів',
+    home: 'на головну',
+    feedTitle: 'Дописи — Богдан Ражик',
+    post: {
+      title: (title: string): string => `${title} — Богдан Ражик`,
+      breadcrumbLabel: 'Навігаційний ланцюжок',
+      breadcrumbRoot: '~/writing',
+      authorRole: 'full-stack розробник',
+      contentsLabel: 'На цій сторінці',
+      contents: 'на цій сторінці',
+      share: 'поділитися',
+      linkedin: 'linkedin',
+      linkedinLabel: 'Поділитися в LinkedIn (відкриється в новій вкладці)',
+      copy: 'копіювати посилання',
+      copied: 'скопійовано',
+      copyFailed: 'не вдалося скопіювати',
+      back: 'усі дописи',
+      next: 'наступний допис',
     },
   },
   notFound: {

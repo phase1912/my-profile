@@ -1,8 +1,8 @@
 # Data feed: activity numbers and public tasks
 
 How the site gets the monorepo's activity numbers and public tasks (feature f6). The home page
-is its first reader (f8: heatmap, counts, task preview — `home.md`); the tasks page (f10: the
-board and its "updated" date) will be the second. The owner's one-time setup is in
+is its first reader (f8: heatmap, counts, task preview — `home.md`); the tasks page is the second
+(f10: the board of every task and its "updated" date — `tasks.md`). The owner's one-time setup is in
 `../setup.md` (section 8).
 
 ## Where it comes from
@@ -162,9 +162,11 @@ The schema transforms nothing: `getFeed()` returns the file's data unchanged.
    reads the feed through `getFeed()` before any page is built and logs what it found. A feed
    that is not JSON or breaks a check fails the build with the file and the field, so CI
    deploys nothing and the last good site stays live. No feed is not a failure.
-3. The pages call `getFeed()` — today the home page (`src/pages/index.astro` and its Ukrainian
-   twin, `home.md`), later the tasks page (f10): the feed, or `null` when there is none — then
-   the blocks that need it are not drawn, never filled with zeros or sample data. The home page
+3. The pages call `getFeed()` — the home page (`src/pages/index.astro` and its Ukrainian twin,
+   `home.md`), the tasks page (`src/pages/[now].astro` and `uk/[now].astro`, `tasks.md`) and the
+   header (`now/` is ready exactly when there is a feed): the feed, or `null` when there is none
+   — then the blocks that need it are not drawn and the board's pages are not built, never
+   filled with zeros or sample data. The home page
    draws the commits per day up to the feed's own day (`feedDay()`: the day of `generatedAt` in
    `timeZone`), the three totals as they are, and up to four tasks.
 

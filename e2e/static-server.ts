@@ -13,6 +13,7 @@ const TYPES: Record<string, string> = {
   '.woff': 'font/woff',
   '.json': 'application/json',
   '.pdf': 'application/pdf',
+  '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
 };
 

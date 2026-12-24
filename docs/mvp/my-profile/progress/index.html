@@ -79,11 +79,15 @@ pre,.scroll{overflow-x:auto}
    "https://github.com/phase1912/my-profile/issues/3"
   ],
   [
-   "Epic 2 pull request #4 (draft)",
+   "Epic 2 pull request #4 (merged)",
    "https://github.com/phase1912/my-profile/pull/4"
+  ],
+  [
+   "Epic 3 pull request #7 (draft)",
+   "https://github.com/phase1912/my-profile/pull/7"
   ]
  ],
- "next": "merge PR #4 on green CI, then epic 3 (tasks board, writing)",
+ "next": "merge PR #7 on green CI — then every planned epic is in main",
  "epics": [
   {
    "n": 1,
@@ -543,7 +547,7 @@ pre,.scroll{overflow-x:auto}
   {
    "n": 2,
    "title": "Home, projects and legal",
-   "status": "verifying",
+   "status": "done",
    "pr": "https://github.com/phase1912/my-profile/pull/4",
    "scenarios": [
     [
@@ -882,19 +886,221 @@ pre,.scroll{overflow-x:auto}
   {
    "n": 3,
    "title": "Tasks and writing",
-   "status": "todo",
-   "pr": "",
-   "scenarios": [],
+   "status": "verifying",
+   "pr": "https://github.com/phase1912/my-profile/pull/7",
+   "scenarios": [
+    [
+     "A developer at a laptop: home → all tasks → now/ → life planner, then bugs → all apps: the board and its counts follow",
+     "proven"
+    ],
+    [
+     "The same site with no feed yet: no now/ in the header, no all tasks →, /now/ is the 404 page",
+     "proven"
+    ],
+    [
+     "A Ukrainian visitor on a 375 px phone: /uk/now/ in Ukrainian, columns stacked, no sideways scroll",
+     "proven"
+    ],
+    [
+     "A reader on a site with a test post: writing/ → the post → next post → all posts → rss; with no post none of it exists",
+     "proven"
+    ],
+    [
+     "Anyone, reduced motion or not: every page of the epic in both languages and themes at 375, 768, 1280",
+     "proven"
+    ]
+   ],
    "features": [
     {
      "id": "f10",
      "title": "Tasks and bugs board with filters",
-     "status": "todo"
+     "status": "done",
+     "criteria": [
+      [
+       "a feed, /now/ at 1280 px, dark",
+       "it opens",
+       "matches B-tasks: prompt, title, intro, both filter groups, three columns with counts, cards, caption, updated date; no report-a-bug button",
+       "MP-TASKS-01, 05, 06, 08, 11",
+       "proven"
+      ],
+      [
+       "the board",
+       "life planner is pressed",
+       "only its cards, the button pressed, counts follow; announced to screen readers",
+       "MP-TASKS-03",
+       "proven"
+      ],
+      [
+       "life planner pressed",
+       "bugs is pressed",
+       "only Life Planner's bugs; all apps and everything bring every card back",
+       "MP-TASKS-04",
+       "proven"
+      ],
+      [
+       "a filter that empties a column",
+       "it is applied",
+       "the column says nothing here for this filter",
+       "MP-TASKS-07",
+       "proven"
+      ],
+      [
+       "a filter chosen",
+       "reload or the address opened elsewhere",
+       "the same filter; unknown values ignored",
+       "MP-TASKS-03, 04",
+       "proven"
+      ],
+      [
+       "no JavaScript, or reduced motion",
+       "the page loads",
+       "every card, no filter bar without JavaScript; nothing animates",
+       "MP-TASKS-03..05",
+       "proven"
+      ],
+      [
+       "the feed's tasks",
+       "the page is built",
+       "each column in its order; Ukrainian titles and notes where the feed has them",
+       "MP-TASKS-05, 06, 09",
+       "proven"
+      ],
+      [
+       "no feed",
+       "the site is built",
+       "no /now/, no now/ in the header, no all tasks →",
+       "MP-TASKS-09, MP-SHELL-04, MP-HOME-14",
+       "proven"
+      ],
+      [
+       "a feed",
+       "now/ or all tasks → is pressed",
+       "the board in the same language; now/ marked current",
+       "MP-SHELL-04, MP-HOME-14",
+       "proven"
+      ],
+      [
+       "375 / 768 / 1280, both themes",
+       "the page opens",
+       "columns stacked on a phone, no sideways scroll, 44 px targets",
+       "MP-TASKS-01..08",
+       "proven"
+      ],
+      [
+       "/uk/now/",
+       "it opens",
+       "Ukrainian except names and commands",
+       "MP-TASKS-01..11",
+       "proven"
+      ],
+      [
+       "the repository",
+       "all checks run",
+       "pass with no warnings, Chromium and WebKit; epic 1 and 2 scenarios green",
+       "MP-TASKS-10",
+       "proven"
+      ]
+     ],
+     "review": "Design: matches B-tasks by measurement; the intro's wording restored. Code: 1 major — filter changes were not announced to screen readers — fixed; six minor fixed (layout shift, smoke script, feed read once per build, zero-task test…). Re-check clean."
     },
     {
      "id": "f11",
      "title": "Post template, writing index, RSS (hidden until the first post)",
-     "status": "todo"
+     "status": "done",
+     "criteria": [
+      [
+       "no post",
+       "the site is built",
+       "no /writing/, post page, rss.xml, writing/ item or home section",
+       "MP-HOME-16, MP-SHELL-05",
+       "proven"
+      ],
+      [
+       "test posts, /writing/ at 1280 px, dark",
+       "it opens",
+       "matches B-writing: prompt, title, intro, posts newest first with date, read time, tags, rss, ← home",
+       "MP-WRITING-01, MP-SHELL-05",
+       "proven"
+      ],
+      [
+       "a post at 1280 px, dark",
+       "it opens",
+       "matches B-post: breadcrumb, meta, title, lead, author row",
+       "MP-POST-01, 02, 03",
+       "proven"
+      ],
+      [
+       "the post's markdown",
+       "the page is built",
+       "headings, quote and quietly highlighted code; no style= anywhere",
+       "MP-POST-04",
+       "proven"
+      ],
+      [
+       "the contents",
+       "a link is pressed, the page scrolled",
+       "jumps to the heading; the current one highlighted; before the body on a phone, in reading order too",
+       "MP-POST-06",
+       "proven"
+      ],
+      [
+       "the end of a post",
+       "← all posts and next post → are pressed",
+       "the index and the next post in the same language",
+       "MP-POST-05",
+       "proven"
+      ],
+      [
+       "share",
+       "LinkedIn and copy link are pressed",
+       "LinkedIn in a new tab; the address copied and 'copied' said; no copy button without a clipboard",
+       "MP-POST-07",
+       "proven"
+      ],
+      [
+       "rss",
+       "it is pressed",
+       "valid RSS 2.0 of that language's posts; none for a language without posts",
+       "MP-POST-08",
+       "proven"
+      ],
+      [
+       "posts as files",
+       "a field is missing, a draft, a script or a stray file",
+       "the build fails naming it; drafts are not built",
+       "MP-POST-09, 02",
+       "proven"
+      ],
+      [
+       "a post in English only",
+       "/uk/writing/ opens",
+       "listed with «лише англійською», linked to the English post",
+       "MP-POST-10",
+       "proven"
+      ],
+      [
+       "posts exist",
+       "/ opens",
+       "the latest three posts with all posts →",
+       "MP-HOME-15",
+       "proven"
+      ],
+      [
+       "375 / 768 / 1280, both themes and languages, reduced motion",
+       "the pages open",
+       "no sideways scroll, 44 px targets, Ukrainian words, nothing animates",
+       "MP-POST-01..10, MP-WRITING-01",
+       "proven"
+      ],
+      [
+       "the repository",
+       "all checks run",
+       "pass with no warnings, Chromium and WebKit",
+       "—",
+       "proven"
+      ]
+     ],
+     "review": "Design: code highlighting quieted to the board's, end links underlined. Code: a flaky test and minors fixed; the re-check's reading-order finding fixed in the DOM. Nothing of it shows until the owner's first post."
     }
    ]
   }

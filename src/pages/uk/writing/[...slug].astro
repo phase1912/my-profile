@@ -1,0 +1,17 @@
+---
+/**
+ * `/uk/writing/` and every post under it, in Ukrainian (f11), generated only when the build has a
+ * post: without one `getStaticPaths` is empty, no file is written and the addresses answer the
+ * 404 page (MP-HOME-16). One rest route, so the index (no slug) and the posts share it.
+ */
+import WritingRoute from '../../../components/writing/WritingRoute.astro';
+import { writingPaths } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  return writingPaths('uk');
+}
+
+const { slug } = Astro.params;
+---
+
+<WritingRoute locale="uk" slug={slug} />

@@ -18,6 +18,7 @@ both copies in one commit.
 | `src/config/`            | Nav sections (`ready` flag) and outside links                            |
 | `src/content/cv/`        | The CV, one JSON file per language (`docs/features/cv.md`)               |
 | `src/content/projects/`  | One JSON file per project and language (`docs/features/projects.md`)     |
+| `src/content/posts/`     | Posts `<en\|uk>/<slug>.md`; none yet (`docs/features/writing.md`)        |
 | `src/assets/projects/`   | Project screenshots: 720 px JPEGs, no metadata, under 250 KB             |
 | `src/lib/`               | Loaders, schemas, wording (`getCv`, `getFeed`, `getProjects`, `typeset`) |
 | `src/data/`              | Git-ignored: the nightly data feed `npm run feed:pull` writes            |
@@ -78,8 +79,8 @@ both copies in one commit.
   The one exception is the CV PDF's own stylesheet (`src/styles/cv-pdf.css`): paper is not
   themed, so it sets its black and white and its point sizes itself, from the original CV.
 - **Static HTML.** No client JavaScript except the theme toggle, the language memory, the
-  phone menu, the typing animation and the tasks filters. Reduced motion turns every
-  animation off.
+  phone menu, the typing animation, the tasks filters, the post's contents highlight and its
+  copy-link button. Reduced motion turns every animation off.
 - **No dead links.** A nav section shows only when its page exists (`ready` in
   `src/config/nav.ts`).
 - **Limits.** A file stays under 400 lines, a function under 60; ESLint `complexity` 15, no

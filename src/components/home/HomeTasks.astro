@@ -5,10 +5,11 @@
  * most recently closed fill in), each with its status — `in progress` in the accent, `next` in
  * amber, `✓ done` / `✓ fixed` muted with a muted title — and, under the title, its app. Titles
  * are Ukrainian on `/uk/` when the feed has a Ukrainian text, otherwise as written and marked
- * English; a long word (a path, an identifier) breaks rather than push the page sideways. The
- * board's `all tasks →` waits for the tasks page (f10): no link leads nowhere.
+ * English; a long word (a path, an identifier) breaks rather than push the page sideways. This
+ * card exists only with a feed, and so does the tasks board: `all tasks →` leads to it in the
+ * page's language, a 44 px target at the right of the prompt.
  */
-import { wordsFor, type Locale } from '../../i18n';
+import { pathIn, wordsFor, type Locale } from '../../i18n';
 import type { FeedTask } from '../../lib/feed';
 import { taskLabel, taskTitle, type TaskLabel } from '../../lib/tasks';
 import { typeset } from '../../lib/typeset';
@@ -43,6 +44,13 @@ const rows = tasks.map((task) => {
       <span class="text-accent">$ </span>
       {t.prompt}
     </p>
+    <a
+      href={pathIn('/now/', locale)}
+      class="inline-flex min-h-11 items-center font-mono text-caption leading-normal"
+      data-testid="all-tasks"
+    >
+      {t.all}
+    </a>
   </div>
   <ul class="mt-2 mb-0 list-none p-0" aria-label={t.label}>
     {rows.map(({ task, label, closed, title }) => (

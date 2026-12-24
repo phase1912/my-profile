@@ -143,7 +143,7 @@ items:
     decided: "owner 2026-12-23"
     status: verified
     test: e2e/home-feed.spec.ts
-    note: "same JSON; issues labelled public; all tasks → appears with the tasks page (f10); data: the nightly feed from f6 (phase1912/my-profile-data)"
+    note: "same JSON; issues labelled public; all tasks → added with the tasks page (f10, e2e/tasks-site.spec.ts); data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-HOME-15
     kind: block
     what: "Writing list (3 posts)"
@@ -151,7 +151,8 @@ items:
     data: missing
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/writing-more.spec.ts
     note: "no posts at launch: the section is hidden while there are none"
   - id: MP-HOME-16
     kind: state

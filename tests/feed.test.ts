@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
 import { DEFAULT_FEED_FILE, feedFile, getFeed, MAX_TASKS, parseFeed } from '../src/lib/feed';
@@ -45,6 +45,17 @@ describe('criterion 1 · MP-HOME-12, MP-HOME-13, MP-HOME-14 · a valid feed is r
   it('getFeed() returns the file at FEED_FILE exactly as written', () => {
     vi.stubEnv('FEED_FILE', FIXTURE);
     expect(getFeed()).toStrictEqual(JSON.parse(fixtureText));
+  });
+
+  it('getFeed() reads a file once while it is unchanged, and again when it changes', () => {
+    const root = folderWith({ 'feed.json': fixtureText });
+    const file = join(root, 'feed.json');
+    const first = getFeed(file);
+    expect(getFeed(file), 'the same answer for every page').toBe(first);
+    writeFileSync(file, JSON.stringify(fresh()));
+    const again = getFeed(file);
+    expect(again, 'read again').not.toBe(first);
+    expect(again).toStrictEqual(first);
   });
 
   it('the edges pass: 120-character titles, 240-character notes, 300 tasks, a day after UTC midnight', () => {

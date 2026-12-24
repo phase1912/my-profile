@@ -48,6 +48,19 @@ describe('content entries', () => {
     expect(classify('src/content/token.md').language).toBeNull();
   });
 
+  it('MP-POST-10 lets a post exist in one language only, but not be empty', () => {
+    const files: Record<string, string> = {
+      'src/content/posts/en/only-english.md': '---\ntitle: A\n---\nBody',
+      'src/content/posts/en/both.md': 'Hello',
+      'src/content/posts/uk/both.md': 'Привіт',
+      'src/content/posts/uk/only-ukrainian.md': '  \n',
+    };
+    const report = checkContent(Object.keys(files), (path) => files[path] ?? '');
+    expect(report.gaps.map(describeGap)).toEqual([
+      'src/content/posts/uk/only-ukrainian.md: (the whole entry) is empty',
+    ]);
+  });
+
   it('names an entry missing in one language, an empty one and a JSON key gap', () => {
     const files: Record<string, string> = {
       'c/posts/a.en.md': 'Hello',

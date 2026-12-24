@@ -139,7 +139,10 @@ export const en = {
     sections: {
       projects: 'Projects',
       activity: 'Activity & now',
+      writing: 'Writing',
     },
+    /** The writing section's link to the index (MP-HOME-15), drawn only when there are posts. */
+    allPosts: 'all posts →',
     activity: {
       prompt: (since: string): string => `git log --since ${since}`,
       /** The heatmap's row and column names: Mon, Wed and Fri are shown, as drawn. */
@@ -165,6 +168,8 @@ export const en = {
     tasks: {
       prompt: 'issues --open',
       label: 'Public tasks',
+      /** The link to the tasks board (MP-HOME-14), drawn only when the board is built. */
+      all: 'all tasks →',
       /** A task's status line; a closed task is `✓ done`, a closed bug `✓ fixed`. */
       status: {
         'in-progress': 'in progress',
@@ -261,6 +266,85 @@ export const en = {
         label: 'languages',
         value: (names: readonly string[]): string => names.join(', '),
       },
+    },
+  },
+  /**
+   * The tasks board (MP-TASKS-01..11): `prompt` is a command and the filter buttons' app names
+   * are the same as the home's task rows, both the same in every language.
+   */
+  now: {
+    title: 'Tasks & bugs — Bohdan Razhyk',
+    description:
+      "The public tasks and bugs of Bohdan Razhyk's apps: what is next, what is in progress and what is done.",
+    prompt: 'issues --public',
+    heading: 'Tasks & bugs',
+    intro:
+      'What I am working on across my apps, straight from my task tracker. Found a bug? Tell me — it will show up here once I pick it up.',
+    boardLabel: 'Tasks by status',
+    filters: {
+      app: 'App',
+      kind: 'Kind',
+      apps: {
+        all: 'all apps',
+        'budget-planner': 'budget planner',
+        'life-planner': 'life planner',
+        accounts: 'accounts',
+      },
+      kinds: { all: 'everything', feature: 'features', bug: 'bugs' },
+    },
+    columns: { next: 'next', 'in-progress': 'in progress', done: 'done' },
+    /** A card's kind pill. */
+    kinds: { feature: 'feature', bug: 'bug' },
+    /** An empty column: with no filter, and under a filter. */
+    /** The screen-reader summary after a filter changes: `{shown}`, `{total}`, `{filter}` are filled in by the script. */
+    statusPlain: 'Showing {shown} of {total} tasks',
+    statusFiltered: 'Showing {shown} of {total} tasks: {filter}',
+    emptyPlain: 'nothing here yet',
+    emptyFiltered: 'nothing here for this filter',
+    caption:
+      'Tasks come from my tracker: only the ones I mark as public appear here, and the page rebuilds with the site.',
+    updated: (date: string): string => `updated ${date}`,
+  },
+  /**
+   * Writing (MP-WRITING-01, MP-POST-01..10): the index and the post pages. `prompt`, `heading`
+   * and `breadcrumbRoot` are paths and commands, the same in both languages; a post's own
+   * words are in its file.
+   */
+  writing: {
+    title: 'Writing — Bohdan Razhyk',
+    description:
+      'Notes by Bohdan Razhyk on building his apps: architecture, the stack and what he learned shipping them.',
+    prompt: 'ls writing/',
+    heading: 'writing',
+    intro: 'Notes on building my apps: architecture, the stack and what I learned shipping them.',
+    listLabel: 'Posts',
+    /** The read time as the list and the post's meta line say it. */
+    readTime: (minutes: number): string => `${minutes} min read`,
+    /** The note on a post that exists in one language only (MP-POST-10). */
+    only: { en: 'only in English', uk: 'only in Ukrainian' },
+    /** Where a post's day would be in `npm run dev`, for a draft (MP-POST-02). */
+    draft: 'draft',
+    rss: 'rss',
+    rssLabel: 'RSS feed of the posts',
+    /** The index's own line above the footer: `← home`. */
+    home: 'home',
+    /** The feed's own title, and the post pages' words. */
+    feedTitle: 'Writing — Bohdan Razhyk',
+    post: {
+      title: (title: string): string => `${title} — Bohdan Razhyk`,
+      breadcrumbLabel: 'Breadcrumb',
+      breadcrumbRoot: '~/writing',
+      authorRole: 'full-stack developer',
+      contentsLabel: 'On this page',
+      contents: 'on this page',
+      share: 'share',
+      linkedin: 'linkedin',
+      linkedinLabel: 'Share on LinkedIn (opens in a new tab)',
+      copy: 'copy link',
+      copied: 'copied',
+      copyFailed: "couldn't copy",
+      back: 'all posts',
+      next: 'next post',
     },
   },
   notFound: {

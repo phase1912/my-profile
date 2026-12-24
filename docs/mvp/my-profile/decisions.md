@@ -204,3 +204,26 @@ Decided by me for f9 (2026-12-24), to revisit:
   not read as "in both stores" while the iPhone version is in review.
 - The legal page's two cards stretch to half the width each (the board's grid does the same once the Accounts card is
   cut); the full footer stays on this page too.
+
+Decided by me for f10 (2026-12-24), to revisit:
+- The tasks board is built only when the build has a feed: no `now/` in the header, no `all tasks →`, and `/now/`
+  answers the 404 page without one; a feed with no task builds the board with three "nothing here yet" columns.
+- The filters are kept in the address (replaced, not pushed); without JavaScript every card shows and no filter bar
+  is drawn; each change is announced by a polite status line.
+- Filter buttons are 44 px tall (the board draws 40) for the touch-target rule; the `updated` line sits like the CV
+  page's; light-theme values of the new `well`, `chip-on` and `lilac` tokens are mine.
+- The intro keeps the board's "Found a bug? Tell me — it will show up here once I pick it up." with no button: the
+  footer e-mail is the way to tell (report a bug stays later).
+- The writing index was drawn on the canvas (2026-12-24, version `1798132783-d895`, board `B-writing`) from the
+  B-projects frame, B-home's writing rows and B-post's meta line; its dates, read times and tags are sample values on
+  the board only — the site shows only real posts.
+
+Decided by me for f11 (2026-12-24), to revisit:
+- Writing exists only with a built post: no `/writing/`, post pages, `rss.xml`, `writing/` item or home section
+  before the owner's first post; test posts live under `tests/` and a deploy build refuses them.
+- Code in posts is highlighted quietly: keywords and types as `B-post` draws them, strings in the accent, comments
+  muted; posts may hold plain HTML but never `<script>` or `<iframe>`.
+- The home's writing rows show the post's date (the board's "soon" was for posts not yet written) and end with
+  `all posts →`, like `ls projects/ →`; on a phone "on this page" sits before the body.
+- A post in one language is listed in the other with «лише англійською» / "only in Ukrainian"; each language's RSS
+  holds its own posts only.

@@ -1,14 +1,16 @@
 id: MP-WRITING
-board: "not drawn (linked from MP-SHELL-05, MP-POST-05)"
+board: "B-writing (drawn 2026-12-24 on the B-projects, B-home and B-post templates; linked from MP-SHELL-05, MP-POST-05)"
 route: "/writing"
 epic: now-writing
+review: {at: 2026-12-24, differences: 0}   # design 2 (quiet highlighting, underlined end links) and code 1 major (flaky test) fixed; narrow re-check
 items:
   - id: MP-WRITING-01
     kind: block
     what: "Writing index"
     does: "all posts, newest first, with date and tags"
-    data: missing
+    data: have
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/writing.spec.ts
     note: "list of posts; reachable once a post exists; drawn on the canvas before the build"

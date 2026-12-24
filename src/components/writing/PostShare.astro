@@ -1,0 +1,54 @@
+---
+/**
+ * The share card (MP-POST-07), as B-post draws it: a LinkedIn link that opens its share page in
+ * a new tab, and `copy link`, a button drawn only when JavaScript is there (`data-js` on `<html>`,
+ * like the tasks filter bar) because without it the button could do nothing; the script also
+ * hides it where the browser has no clipboard. It copies `address`, the same address LinkedIn
+ * gets. It follows the article in the DOM (a phone shows it last); from 960 px the page grid puts
+ * it in the side column under the contents. Every control is a 44 px target.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+  /** The post's absolute address, for LinkedIn and for the clipboard. */
+  address: string;
+}
+
+const { locale, address } = Astro.props;
+const w = wordsFor(locale).writing.post;
+const chip =
+  'min-h-11 cursor-pointer items-center rounded-lg border border-solid border-line-strong bg-transparent px-3 font-mono text-caption leading-normal text-text no-underline hover:text-accent';
+const share = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(address)}`;
+---
+
+<aside
+  class="mt-8 rounded-xl border border-line bg-surface p-5 min-[960px]:col-start-2 min-[960px]:row-span-3 min-[960px]:row-start-2 min-[960px]:mt-0 min-[960px]:self-start"
+  data-testid="post-share"
+>
+  <p class="m-0 mb-2.5 font-mono text-xs leading-normal text-muted">{w.share}</p>
+  <div class="flex flex-wrap gap-2">
+    <a
+      href={share}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={w.linkedinLabel}
+      class:list={[chip, 'inline-flex']}
+      data-testid="share-linkedin"
+    >
+      {w.linkedin}
+    </a>
+    <button
+      type="button"
+      class:list={[chip, 'hidden data-unavailable:hidden! [:root[data-js]_&]:inline-flex']}
+      data-copy-link
+      data-copied={w.copied}
+      data-failed={w.copyFailed}
+      data-address={address}
+      data-testid="copy-link"
+    >
+      {w.copy}
+    </button>
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+</aside>

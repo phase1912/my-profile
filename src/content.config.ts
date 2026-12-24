@@ -1,6 +1,9 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import type { Loader } from 'astro/loaders';
 import { cvSchema } from './lib/cv-schema';
+import { postSchema } from './lib/post-schema';
+import { hasPostFiles, postsDir, testPostsProblem } from './lib/post-source';
 import { projectSchema } from './lib/project-schema';
 
 /** Where the CV's entries come from: one file per language, its name the entry's id. */
@@ -29,5 +32,33 @@ const projects = defineCollection({
   schema: projectSchema,
 });
 
+/**
+ * The posts' loader: Astro's `glob` loader, except that a folder with no post is an empty
+ * collection without the loader's "no files found" warning (the real site has none yet; a
+ * build prints no warning). A first post added under `npm run dev` needs the server restarted.
+ */
+function postsLoader(): Loader {
+  const base = postsDir();
+  const files = glob({ pattern: '*/*.md', base });
+  return {
+    name: 'posts',
+    load: async (context) => {
+      if (hasPostFiles(base)) await files.load(context);
+      else context.store.clear();
+    },
+  };
+}
+
+const problem = testPostsProblem(process.env);
+if (problem) throw new Error(problem);
+
+/**
+ * The posts (MP-POST-09): `<language>/<slug>.md`, front matter checked by `postSchema` so a
+ * missing field stops the build naming the file and the field. The folder is empty in the
+ * repository (the real site has no post yet) and `POSTS_DIR` points tests at another one;
+ * a deploy build refuses a folder under `tests/`. Drafts are filtered in `getPosts`.
+ */
+const posts = defineCollection({ loader: postsLoader(), schema: postSchema });
+
 /** The site's content collections. */
-export const collections = { cv, projects };
+export const collections = { cv, projects, posts };

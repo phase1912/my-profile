@@ -51,3 +51,16 @@ export function taskTitle(
   if (locale === 'uk' && task.titleUk !== null) return { text: task.titleUk, lang: 'uk' };
   return { text: task.title, lang: 'en' };
 }
+
+/**
+ * A task's note in the page's language, like `taskTitle`: the Ukrainian note on a Ukrainian
+ * page when the feed has one, otherwise the issue's note as written (marked English); `null`
+ * when the task has no note at all, so the card draws no empty line.
+ */
+export function taskNote(
+  task: Pick<FeedTask, 'note' | 'noteUk'>,
+  locale: Locale,
+): { text: string; lang: Locale } | null {
+  if (locale === 'uk' && task.noteUk !== null) return { text: task.noteUk, lang: 'uk' };
+  return task.note === null ? null : { text: task.note, lang: 'en' };
+}

@@ -51,6 +51,10 @@ function boot(
 const page = 'https://site.test/';
 
 describe('head boot script', () => {
+  it('marks the page as having JavaScript, before the first paint (f10)', () => {
+    expect(headBootScript()).toContain("setAttribute('data-js', '')");
+  });
+
   it('sets dark when nothing is stored', () => {
     const run = boot(page, {}, '/uk/');
     expect([run.theme, run.colorScheme, run.replacedWith]).toEqual(['dark', 'dark', null]);

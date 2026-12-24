@@ -118,9 +118,9 @@
       "kind": "feature",
       "status": "done",
       "title": "Test fixture: a feature finished earlier",
-      "note": null,
+      "note": "Test fixture: the note of a finished feature.",
       "titleUk": "Тестові дані: функція, завершена раніше",
-      "noteUk": null,
+      "noteUk": "Тестові дані: примітка до завершеної функції.",
       "openedAt": "2026-10-02",
       "updatedAt": "2026-11-30",
       "closedAt": "2026-11-30"
@@ -130,7 +130,7 @@
       "kind": "feature",
       "status": "in-progress",
       "title": "Test fixture: an older task in progress, AccountsService.RefreshTokenRotationHandlerConcurrencyGuard",
-      "note": null,
+      "note": "Test fixture: a note with a long identifier, Accounts.Service.RefreshTokenRotation.ConcurrencyGuardHandler.",
       "titleUk": null,
       "noteUk": null,
       "openedAt": "2026-12-03",
@@ -154,9 +154,9 @@
       "kind": "feature",
       "status": "next",
       "title": "Test fixture: the next task",
-      "note": null,
+      "note": "Test fixture: the note of the next task.",
       "titleUk": "Тестові дані: наступна задача",
-      "noteUk": null,
+      "noteUk": "Тестові дані: примітка до наступної задачі.",
       "openedAt": "2026-12-12",
       "updatedAt": "2026-12-12",
       "closedAt": null
@@ -172,6 +172,18 @@
       "openedAt": "2026-12-18",
       "updatedAt": "2026-12-22",
       "closedAt": null
+    },
+    {
+      "app": "budget-planner",
+      "kind": "bug",
+      "status": "done",
+      "title": "Test fixture: an older bug fixed",
+      "note": "Test fixture: the note of an older bug.",
+      "titleUk": null,
+      "noteUk": null,
+      "openedAt": "2026-11-02",
+      "updatedAt": "2026-11-20",
+      "closedAt": "2026-11-20"
     }
   ]
 }

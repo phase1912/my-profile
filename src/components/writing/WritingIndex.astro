@@ -1,0 +1,70 @@
+---
+/**
+ * The writing index (MP-WRITING-01, MP-POST-10), as B-writing draws it: `$ ls writing/`, the
+ * `~/writing` title and its line, then every post newest first as a whole-row link — the meta
+ * line (day, tags) over the title, the read time at the right — and `← home` with `rss` above
+ * the footer. A post that exists only in the other language is listed too, with its note, and
+ * opens in its own language. Built only when there is a post (`WritingRoute.astro`).
+ */
+import { homeOf, wordsFor, type Locale } from '../../i18n';
+import { ownPosts, postPath, rowsFor, type Post } from '../../lib/posts';
+import { typeset } from '../../lib/typeset';
+import PostMetaLine from './PostMetaLine.astro';
+import WritingEnd from './WritingEnd.astro';
+
+interface Props {
+  locale: Locale;
+  posts: Post[];
+}
+
+const { locale, posts } = Astro.props;
+const t = wordsFor(locale);
+const rows = rowsFor(posts, locale);
+---
+
+<section class="pt-10 pb-8" data-testid="writing-intro">
+  <p class="m-0 font-mono text-sm leading-normal text-muted" data-testid="writing-prompt">
+    <span class="text-accent">$ </span>
+    {t.writing.prompt}
+  </p>
+  <h1 class="mt-3 mb-0 text-page-title font-semibold">
+    <span class="font-mono font-bold tracking-prompt text-accent">{t.brand.prompt}</span>
+    {t.writing.heading}
+  </h1>
+  <p class="mt-3 mb-0 max-w-lead text-lg leading-body text-muted" data-testid="writing-lead">
+    {typeset(t.writing.intro)}
+  </p>
+</section>
+<section class="pb-2" aria-label={t.writing.listLabel}>
+  <ul class="m-0 flex list-none flex-col p-0" data-testid="writing-list">
+    {rows.map(({ post, only }) => (
+      <li class="border-t border-line last:border-b">
+        <a
+          href={postPath(post)}
+          hreflang={post.locale === locale ? undefined : post.locale}
+          class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4.5 no-underline"
+          data-testid="writing-row"
+        >
+          <span class="min-w-0 flex-row-text">
+            <PostMetaLine locale={locale} post={post} only={only} />
+            <span
+              class="mt-1.5 block text-xl leading-normal font-medium"
+              lang={post.locale === locale ? undefined : post.locale}
+              data-testid="post-title"
+            >
+              {typeset(post.title)}
+            </span>
+          </span>
+          <span class="font-mono text-caption leading-normal text-muted" data-testid="post-read">
+            {t.writing.readTime(post.minutes)}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+<WritingEnd
+  locale={locale}
+  back={{ href: homeOf(locale), text: t.writing.home, testId: 'back-home' }}
+  rss={ownPosts(posts, locale).length > 0}
+/>

@@ -118,3 +118,87 @@ describe('smoke test', () => {
     expect(run.output).toContain('/cv/cv-bohdan-razhyk-uk.pdf: status 404, expected 200');
   });
 });
+
+describe('smoke test, the tasks board', () => {
+  it('expects the tasks board exactly when the home links to it (MP-TASKS-09, f10)', async () => {
+    const link = '<a href="/now/">now/</a>';
+    const board = { 'now/index.html': '<div data-testid="board"></div>' };
+    const ukBoard = { 'uk/now/index.html': '<div data-testid="board"></div>' };
+    const withBoard = await smoke({
+      ...SITE,
+      'index.html': `<h1>Bohdan Razhyk</h1>${EMAIL}${link}`,
+      ...board,
+      ...ukBoard,
+    });
+    expect(withBoard.output).toContain('smoke passed');
+    expect(withBoard.output).toContain('19 pages');
+    const lost = await smoke({ ...SITE, 'index.html': `<h1>Bohdan Razhyk</h1>${EMAIL}${link}` });
+    expect(lost.status).toBe(1);
+    expect(lost.output).toContain('/now/: status 404, expected 200');
+    const leaked = await smoke({ ...SITE, ...board });
+    expect(leaked.status).toBe(1);
+    expect(leaked.output).toContain('/now/: status 200, expected 404');
+  });
+
+  it('reports a home page that cannot be fetched as a failure line, not a crash', async () => {
+    const site = await startStaticSite(folderWith(SITE));
+    await site.close();
+    const run = await new Promise<{ status: number | null; output: string }>((done) => {
+      const child = spawn(process.execPath, ['scripts/smoke.mjs', site.url], {
+        env: { ...process.env, SMOKE_RETRY_MS: '1' },
+      });
+      let output = '';
+      child.stdout.on('data', (chunk: Buffer) => (output += chunk.toString()));
+      child.stderr.on('data', (chunk: Buffer) => (output += chunk.toString()));
+      child.on('close', (status) => done({ status, output }));
+    });
+    expect(run.status).toBe(1);
+    expect(run.output).toMatch(/^\/: the request failed/m);
+    expect(run.output).toContain('smoke failed');
+    expect(run.output).not.toContain('at async');
+  });
+});
+
+describe('smoke test, the writing section', () => {
+  it('expects the writing section exactly when the home links to it (MP-HOME-16, f11)', async () => {
+    const link = '<a href="/writing/">writing/</a>';
+    const home = `<h1>Bohdan Razhyk</h1>${EMAIL}${link}`;
+    const written = {
+      'writing/index.html': '<ul data-testid="writing-list"></ul>',
+      'uk/writing/index.html': '<ul data-testid="writing-list"></ul><a href="/uk/rss.xml">rss</a>',
+      'rss.xml': '<rss version="2.0"></rss>',
+      'uk/rss.xml': '<rss version="2.0"></rss>',
+    };
+    const withWriting = await smoke({ ...SITE, 'index.html': home, ...written });
+    expect(withWriting.output).toContain('smoke passed');
+    expect(withWriting.output).toContain('19 pages');
+    const lost = await smoke({ ...SITE, 'index.html': home });
+    expect(lost.status).toBe(1);
+    expect(lost.output).toContain('/writing/: status 404, expected 200');
+    expect(lost.output).toContain('/rss.xml: status 404, expected 200');
+    const leaked = await smoke({ ...SITE, 'rss.xml': written['rss.xml'] });
+    expect(leaked.status).toBe(1);
+    expect(leaked.output).toContain('/rss.xml: status 200, expected 404');
+  });
+
+  it('expects the Ukrainian feed exactly when the Ukrainian index links it (f11)', async () => {
+    const home = `<h1>Bohdan Razhyk</h1>${EMAIL}<a href="/writing/">writing/</a>`;
+    const english = {
+      'writing/index.html': '<ul data-testid="writing-list"></ul>',
+      'uk/writing/index.html': '<ul data-testid="writing-list"></ul>',
+      'rss.xml': '<rss version="2.0"></rss>',
+    };
+    // Only English posts: the Ukrainian index lists them without an rss link, and has no feed.
+    const noUkFeed = await smoke({ ...SITE, 'index.html': home, ...english });
+    expect(noUkFeed.output).toContain('smoke passed');
+    // A Ukrainian index that links a feed which is not there is a failure.
+    const ukFeedLost = await smoke({
+      ...SITE,
+      'index.html': home,
+      ...english,
+      'uk/writing/index.html': '<ul data-testid="writing-list"></ul><a href="/uk/rss.xml">rss</a>',
+    });
+    expect(ukFeedLost.status).toBe(1);
+    expect(ukFeedLost.output).toContain('/uk/rss.xml: status 404, expected 200');
+  });
+});

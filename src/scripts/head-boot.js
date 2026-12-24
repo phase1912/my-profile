@@ -1,5 +1,6 @@
 /**
  * Runs inline in <head>, before the body is parsed (see head.ts, which inlines it).
+ * - Marks <html> with `data-js` (the styles that need a script show only under it).
  * - Applies the stored theme before the first paint, dark by default (MP-SHELL-09, -10).
  * - Stores a language carried by a switch link's marker and removes it from the address.
  * - On an English page that has a Ukrainian twin, opens the twin when Ukrainian was chosen,
@@ -27,6 +28,8 @@ export function headBoot(keys, win) {
   } catch {
     // Blocked storage reads as no choice.
   }
+  // JavaScript is available: the tasks board draws its filter bar from the first paint.
+  root.setAttribute('data-js', '');
   root.setAttribute('data-theme', theme);
   root.style.colorScheme = theme;
   const ukHref = root.getAttribute('data-uk-href');

@@ -1,0 +1,47 @@
+---
+/**
+ * The board's two filter groups (MP-TASKS-03, -04): app and kind, each a row of toggle buttons
+ * (`aria-pressed`), one pressed per group, `all` first and pressed. The bar is `display: none`
+ * unless the head script has marked <html> with `data-js`, so it takes its place from the first
+ * paint when JavaScript is there (no jump when the filters script runs) and, without JavaScript,
+ * no control that could do nothing is on the page. Each button is a 44 px target; the pressed one gets the accent
+ * border and fill.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import { APP_FILTERS, KIND_FILTERS } from '../../lib/board';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = wordsFor(locale).now.filters;
+const groups = [
+  { id: 'app', label: t.app, values: APP_FILTERS, names: t.apps },
+  { id: 'kind', label: t.kind, values: KIND_FILTERS, names: t.kinds },
+] as const;
+const chip =
+  'inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line bg-surface px-3.5 font-mono text-caption leading-normal text-text-soft aria-pressed:border-accent aria-pressed:bg-chip-on aria-pressed:text-text';
+---
+
+<div
+  class="hidden flex-wrap justify-between gap-x-6 gap-y-3 border-y border-line py-3.5 [:root[data-js]_&]:flex"
+  data-filter-bar
+  data-testid="board-filters"
+>
+  {groups.map((group) => (
+    <div role="group" aria-label={group.label} class="flex flex-wrap gap-2">
+      {group.values.map((value) => (
+        <button
+          type="button"
+          class={chip}
+          aria-pressed={value === 'all' ? 'true' : 'false'}
+          data-filter={group.id}
+          data-value={value}
+        >
+          {(group.names as Record<string, string>)[value]}
+        </button>
+      ))}
+    </div>
+  ))}
+</div>

@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { BEACON_TAG, startStaticSite, type StaticSite } from './static-server';
 
@@ -18,6 +19,10 @@ const PAGES = [
   '/projects/accounts/',
   '/legal/',
   '/uk/legal/',
+  // The tasks board exists only in a build with a feed (f10); `dist/` may have none.
+  ...(existsSync('dist/now/index.html') ? ['/now/', '/uk/now/'] : []),
+  // The writing section exists only in a build with a post (f11); the real `dist/` has none yet.
+  ...(existsSync('dist/writing/index.html') ? ['/writing/', '/uk/writing/'] : []),
   '/no-such-page/',
 ];
 
