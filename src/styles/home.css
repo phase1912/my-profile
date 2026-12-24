@@ -1,0 +1,90 @@
+/*
+ * The home hero's motion (MP-HOME-03, -04, -17), as B-home times it: `whoami` types in six
+ * steps, the cursor blinks, the name and role rise at 1.2 s, the paragraph and buttons at 1.5 s.
+ * The cursor stops after five blinks, so nothing blinks longer than five seconds (WCAG 2.2.2).
+ */
+@theme {
+  --animate-type: type 0.8s steps(6) 0.3s both;
+  --animate-blink: blink 1s steps(1) 5;
+  --animate-rise: rise 0.6s ease-out 1.2s both;
+  --animate-rise-late: rise 0.6s ease-out 1.5s both;
+
+  @keyframes type {
+    from {
+      width: 0;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+/*
+ * Motion runs only when the visitor allows it and the hero's inline script has marked the page
+ * (`data-motion` on <html>, src/scripts/motion-boot.js): without JavaScript or with reduced
+ * motion the text simply stands there.
+ */
+@custom-variant animated {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where([data-motion] *) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * The home page's flex columns, as B-home lays them out: the hero's text 1 1 460px beside the
+ * me.ts card 1 1 400px (+ its 2 px border, the board's content box); the activity and tasks
+ * cards 1 1 460px (the board's own border box); a task's status 0 0 104px beside its title
+ * 1 1 240px.
+ */
+@utility flex-hero-intro {
+  flex: 1 1 28.75rem;
+}
+
+@utility flex-code-card {
+  flex: 1 1 25.125rem;
+}
+
+@utility flex-now-card {
+  flex: 1 1 28.75rem;
+}
+
+@utility flex-task-status {
+  flex: 0 0 6.5rem;
+}
+
+@utility flex-task-title {
+  flex: 1 1 15rem;
+}
+
+/*
+ * The heatmap (MP-HOME-12): a 34 px column of day names (30 px and the board's 4 px gap), then a
+ * column per week, flowing down eight rows (the month, then Monday to Sunday). A week's column is
+ * 18 px, the board's 14 px cell and its 4 px gap, and shrinks evenly when more weeks share the
+ * card than fit at that size, never wider. A cell takes 14/18 of its column, square, with 2/18
+ * above and below it, so cells and gaps shrink together.
+ */
+@utility grid-heatmap {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(8, auto);
+  grid-template-columns: 2.125rem;
+  grid-auto-columns: minmax(0, 1.125rem);
+}
+
+@utility heat-cell {
+  width: 77.7778%;
+  aspect-ratio: 1;
+  margin-block: 11.1111%;
+}

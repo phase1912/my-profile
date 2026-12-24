@@ -2,8 +2,8 @@ import { globSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { locales } from '../src/i18n';
 import { projectSchema } from '../src/lib/project-schema';
+import { diagramHtml } from '../src/lib/code-block';
 import {
-  diagramHtml,
   fillsSlot,
   getProjects,
   phoneShape,

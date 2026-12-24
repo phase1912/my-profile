@@ -1,0 +1,82 @@
+---
+/**
+ * The commit heatmap (MP-HOME-12), as B-home draws it: Mon / Wed / Fri at the left, month names
+ * above, a cell per day since the feed's `since` in five steps (`heat-0`..`-4`), each with its
+ * day as a native tooltip in the page's language, then the `less … more` key. From 768 px every
+ * week shows, up to the latest 53, its cells shrinking to fit the card (`grid-heatmap`); on a
+ * phone the latest 13, with month names of their own. One image to a screen reader, named by the
+ * whole period's summary; no cell is a tab stop. No script.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import { feedDay, type Feed } from '../../lib/feed';
+import {
+  calendarDay,
+  heatmapWeeks,
+  monthLabels,
+  PHONE_WEEKS,
+  type HeatStep,
+} from '../../lib/heatmap';
+
+interface Props {
+  locale: Locale;
+  feed: Feed;
+}
+
+const { locale, feed } = Astro.props;
+const t = wordsFor(locale).home.activity;
+const weeks = heatmapWeeks(feed.activity.days, feed.since, feedDay(feed));
+const months = monthLabels(weeks);
+const phoneFrom = Math.max(0, weeks.length - PHONE_WEEKS);
+const phoneMonths = monthLabels(weeks.slice(phoneFrom));
+const summary = t.summary(feed.activity.commits, feed.activity.activeDays, calendarDay(feed.since));
+const STEPS = ['bg-heat-0', 'bg-heat-1', 'bg-heat-2', 'bg-heat-3', 'bg-heat-4'] as const;
+const stepClass = (step: HeatStep): string => STEPS[step];
+const nameOf = (month: number | null | undefined): string =>
+  month === null || month === undefined ? '' : (t.months[month] ?? '');
+const label = 'mb-1 h-4 font-mono text-micro leading-4 whitespace-nowrap text-muted';
+---
+
+<div class="mt-4.5 grid-heatmap" role="img" aria-label={summary} data-testid="heatmap">
+  <span class={label}></span>
+  {t.weekdays.map((name, index) => (
+    <span class="h-0 self-center font-mono text-micro leading-0 text-muted" data-weekday>
+      {index % 2 === 0 && index < 6 ? name : ''}
+    </span>
+  ))}
+  {weeks.map((week, index) => {
+    // A week older than the phone's 13 shows from 768 px only.
+    const phone = index >= phoneFrom;
+    const wide = phone ? '' : 'max-md:hidden';
+    return (
+      <>
+        <span class:list={[label, wide]} data-week={week.start}>
+          {phone && <span class="md:hidden">{nameOf(phoneMonths[index - phoneFrom])}</span>}
+          <span class={phone ? 'max-md:hidden' : ''}>{nameOf(months[index])}</span>
+        </span>
+        {week.days.map((day) =>
+          day ? (
+            <span
+              class:list={['block heat-cell rounded-cell', stepClass(day.step), wide]}
+              title={t.day(day, day.commits)}
+              data-day={day.date}
+              data-step={day.step}
+            />
+          ) : (
+            <span class:list={['block heat-cell', wide]} />
+          ),
+        )}
+      </>
+    );
+  })}
+</div>
+<div
+  class="mt-2.5 ml-8.5 flex items-center gap-1 font-mono text-micro leading-normal text-muted"
+  aria-hidden="true"
+  data-testid="heatmap-key"
+>
+  {t.less}
+  {STEPS.map((step) => (
+    <span class:list={['size-3 rounded-cell', step]} />
+  ))}
+  {t.more}
+</div>

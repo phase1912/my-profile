@@ -1,8 +1,8 @@
 # Data feed: activity numbers and public tasks
 
 How the site gets the monorepo's activity numbers and public tasks (feature f6). The home page
-(f7: heatmap, counts, task preview) and the tasks page (f10: the board and its "updated" date)
-draw it; until they exist no page reads it. The owner's one-time setup is in
+is its first reader (f8: heatmap, counts, task preview — `home.md`); the tasks page (f10: the
+board and its "updated" date) will be the second. The owner's one-time setup is in
 `../setup.md` (section 8).
 
 ## Where it comes from
@@ -162,8 +162,11 @@ The schema transforms nothing: `getFeed()` returns the file's data unchanged.
    reads the feed through `getFeed()` before any page is built and logs what it found. A feed
    that is not JSON or breaks a check fails the build with the file and the field, so CI
    deploys nothing and the last good site stays live. No feed is not a failure.
-3. The pages (f7, f10) call `getFeed()`: the feed, or `null` when there is none — then the
-   blocks that need it are not drawn, never filled with zeros or sample data.
+3. The pages call `getFeed()` — today the home page (`src/pages/index.astro` and its Ukrainian
+   twin, `home.md`), later the tasks page (f10): the feed, or `null` when there is none — then
+   the blocks that need it are not drawn, never filled with zeros or sample data. The home page
+   draws the commits per day up to the feed's own day (`feedDay()`: the day of `generatedAt` in
+   `timeZone`), the three totals as they are, and up to four tasks.
 
 CI's Checks job runs `npm run feed:pull` just before `npm run build`, on pull requests, on
 `main` and on the nightly schedule (`delivery.md`).
@@ -201,8 +204,8 @@ from a checkout of this repository's `main`, with the same `STOP_WORDS_B64` and 
 no `npm ci` (the check uses no package). `--files` reads only the named files, as text, relative
 to the working folder: no `dist/`, no git. A hit prints `stop-list entry #<n> found in
 feed.json:<line>` — never the entry or the line's text — and exits 1, which stops the push; a
-missing or binary file fails too. Once f7 and f10 draw the feed, the site's own check
-(`npm run check:content` over `dist/`) reads it again.
+missing or binary file fails too. The home page draws the task titles, so the site's own check
+(`npm run check:content` over `dist/`) reads them again in every build that has a feed.
 
 ## The schedule
 
@@ -221,7 +224,10 @@ missing or binary file fails too. Once f7 and f10 draw the feed, the site's own 
 - `npm run feed:pull`, then `npm run dev` or `npm run build`. Without a published feed it says
   "no feed yet" and the site builds without the feed's blocks.
 - To try the pages with a feed before there is one: `FEED_FILE=tests/fixtures/feed-valid.json
-  npm run dev`. That file is test data (made-up tasks) — never deploy a build made from it.
+  npm run dev`, or `tests/fixtures/feed-home.json` for a full heatmap (the B-home board's own day
+  counts, 1,786 commits on 102 days, and five made-up tasks). Both are test data — never deploy
+  a build made from them: a deploy build (`DEPLOY=true` or a `SITE_URL`) with a `FEED_FILE` under
+  `tests/` stops before any page is built (`fixtureFeedProblem` in `scripts/lib/feed-check.ts`).
 - To pull from somewhere else: `FEED_REPO=<repository> FEED_REF=<branch> npm run feed:pull`.
 
 ## Tests
@@ -230,8 +236,9 @@ missing or binary file fails too. Once f7 and f10 draw the feed, the site's own 
   unchanged, `null` without a file, each broken rule refused with its field named.
 - `tests/feed-text.test.ts` — the text rules on the shared vectors
   (`tests/fixtures/feed-text-vectors.json`), in every text field.
-- `tests/feed-build.test.ts` — a real `astro build` passes with a valid feed and logs it, and
-  stops on a broken one, naming the field.
+- `tests/feed-build.test.ts` — a real `astro build` passes with a valid feed and logs it (and the
+  home page draws its block), and stops on a broken one, naming the field.
+- The home page's own tests (`home.md`, "Tests") read the feed with and without a file.
 - `tests/feed-pull.test.ts` — the pull against throwaway repositories standing in for the data
   repository (`FEED_REPO`): with the feed, without `feed.json`, empty, missing, a file over the
   limit; and an unreachable default source under a hostile global git config (all proxies

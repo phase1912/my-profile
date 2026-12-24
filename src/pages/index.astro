@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import HomeHero from '../components/HomeHero.astro';
+import Home from '../components/home/Home.astro';
+import { getFeed } from '../lib/feed';
 ---
 
 <Base locale="en" twin="/uk/">
-  <HomeHero locale="en" />
+  <Home locale="en" feed={getFeed()} />
 </Base>

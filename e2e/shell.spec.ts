@@ -248,7 +248,9 @@ test('MP-SHELL-17 no sideways scroll and 44 × 44 px controls at 375/768/1280 (c
   }
 });
 
-test('MP-SHELL-02 the temporary home shows the hero in each language (criterion 9)', async ({
+// f8 replaced the temporary home with the real one: the hero is the same, and its
+// `cd projects/` is the page's one in-page link, to a section the page holds.
+test('MP-SHELL-02 the home shows the hero in each language (criterion 9)', async ({
   page,
   request,
 }) => {
@@ -271,8 +273,9 @@ test('MP-SHELL-02 the temporary home shows the hero in each language (criterion 
       .locator('a')
       .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
     for (const href of hrefs) {
-      expect(href, 'a link that leads nowhere').toMatch(/^(\/|https:\/\/|mailto:hello@)/);
+      expect(href, 'a link that leads nowhere').toMatch(/^(\/|https:\/\/|mailto:hello@|#)/);
       if (href.startsWith('/')) expect((await request.get(href)).status(), href).toBe(200);
+      if (href.startsWith('#')) await expect(page.locator(href), href).toHaveCount(1);
     }
   }
 });

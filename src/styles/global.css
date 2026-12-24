@@ -20,6 +20,9 @@
 @import '@fontsource/jetbrains-mono/latin-ext-700.css';
 @import '@fontsource/jetbrains-mono/cyrillic-700.css';
 
+/* The home page's motion, flex columns and heatmap grid (f8). */
+@import './home.css';
+
 /* Only the tokens below exist as colours: Tailwind's own palette is switched off. */
 @theme {
   --color-*: initial;
@@ -40,6 +43,12 @@
   --color-on-accent: var(--mp-on-accent);
   --color-tech: var(--mp-tech);
   --color-progress: var(--mp-progress);
+  --color-keyword: var(--mp-keyword);
+  --color-heat-0: var(--mp-heat-0);
+  --color-heat-1: var(--mp-heat-1);
+  --color-heat-2: var(--mp-heat-2);
+  --color-heat-3: var(--mp-heat-3);
+  --color-heat-4: var(--mp-heat-4);
 }
 
 /* Type, spacing and radii the boards use that Tailwind's scale lacks. */
@@ -88,6 +97,20 @@
   --container-tagline: 38.75rem;
   --container-card-text: 28.75rem;
   --container-lead: 42.5rem;
+  /* The home page (B-home): section titles, counts, the me.ts card, heatmap cells. */
+  --text-section: 2rem;
+  --text-count: 1.625rem;
+  --leading-snippet: 1.75;
+  --radius-cell: 0.1875rem;
+  /*
+   * `whoami`: six JetBrains Mono glyphs of 0.6 em. Not `6ch`: the font's subset faces carry no
+   * unicode-range, so the browser measures `ch` on the Cyrillic face, which lacks "0" (0.5 em).
+   */
+  --spacing-typed: 3.6em;
+  --spacing-cursor: 0.55em;
+  --spacing-cursor-height: 1.15em;
+  /* A wrapped code line goes on four glyphs in, under its key (the me.ts card). */
+  --spacing-hang: 2.4em;
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }

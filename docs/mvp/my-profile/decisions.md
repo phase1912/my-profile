@@ -179,3 +179,18 @@ Decided by me after the f7 reviews (2026-12-24), to revisit:
 - Accepted after the f7 re-check: Life Planner's Today screenshot shows its own translucent tab bar with the composer
   faintly under it (that is how the app draws it); on a phone the Accounts diagram's scroll fade overlaps the right
   edge of its keyboard focus ring.
+
+Decided by me for f8 (2026-12-24), to revisit:
+- With no feed the home draws no activity block and no tasks preview (no zeros, no sample data); a feed with no open or
+  closed task drops only the tasks preview.
+- The heatmap keeps the board's half-width card: from 768 px every week since 2026-08-18 (up to the latest 53), cells
+  at the board's size while they fit, shrinking when there are more; a phone shows the latest 13 weeks with their own
+  month names. Known minor, later: past ~40 weeks the first month name can touch the next at 1024 px, and 53 weeks give
+  ~5.7 px cells at 1024–1050 px.
+- The newest cell is the feed's own day (it shows that day's commits so far); 17 Aug, before `since`, is an empty slot.
+- The tasks preview marks a closed bug `✓ fixed` and any other closed task `✓ done`; the app sits on a second muted
+  line under the title.
+- `$ whoami`'s cursor blinks five times, then stays solid (WCAG 2.2.2); the board blinks forever.
+- The hero's years are counted from the CV like the `me.ts` card (words from five to fifteen, digits beyond).
+- The `me.ts` card is the same in both languages (code, marked `lang="en"`); its `// years` comment uses `muted`.
+- The counts label says «пул-реквести», as the Ukrainian CV does.

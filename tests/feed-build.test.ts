@@ -28,6 +28,11 @@ describe('the build reads the data feed', () => {
     expect(run.output).toContain('[data-feed] feed of 2026-12-24T03:47:12Z: 25 commits, 3 tasks');
     expect(run.status).toBe(0);
     expect(existsSync(join(run.outDir, 'index.html')), 'the pages were built').toBe(true);
+    // f8: the home page is the feed's first reader (its own criteria are in home.test.ts).
+    const home = readFileSync(join(run.outDir, 'index.html'), 'utf8');
+    expect(home).toContain('data-testid="home-activity"');
+    expect(home).toMatch(/data-testid="count-commits">25</);
+    expect(home.match(/data-testid="task"/g)).toHaveLength(3);
   }, 300_000);
 
   it('criterion 3 · MP-HOME-13, MP-TASKS-06 a broken feed fails the build, naming the file and the field', () => {

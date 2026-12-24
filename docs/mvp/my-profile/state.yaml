@@ -30,7 +30,7 @@ epics:
     features:
       - { id: f6-data-feed, title: "Nightly data feed from the monorepo (counts, commit grid, public tasks)", status: done }   # monorepo PR phase1912/budget-planner#2151 merges on the owner's word
       - { id: f7-project-pages, title: "Project pages and the projects index", status: done }
-      - { id: f8-home, title: "Home: hero, projects with screenshots, activity, open tasks", status: planned }
+      - { id: f8-home, title: "Home: hero, projects with screenshots, activity, open tasks", status: done }
       - { id: f9-legal, title: "Legal and support", status: planned }
   - n: 3
     name: now-writing

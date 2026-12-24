@@ -2,6 +2,7 @@ id: MP-HOME
 board: "B-home"
 route: "/"
 epic: home-projects-legal
+review: {at: 2026-12-24, differences: 0}   # design 0 above minor; code 4 major fixed, narrow re-check
 items:
   - id: MP-HOME-01
     kind: block
@@ -10,7 +11,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/home.spec.ts
     note: ""
   - id: MP-HOME-02
     kind: text
@@ -19,7 +21,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/home.spec.ts
     note: "photo given 2026-12-23"
   - id: MP-HOME-03
     kind: text
@@ -28,7 +31,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/home.spec.ts
     note: "motion is a feature"
   - id: MP-HOME-04
     kind: text
@@ -37,7 +41,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/home.spec.ts
     note: ""
   - id: MP-HOME-05
     kind: control
@@ -46,7 +51,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/home.spec.ts
     note: ""
   - id: MP-HOME-06
     kind: control
@@ -55,7 +61,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/home.spec.ts
     note: ""
   - id: MP-HOME-07
     kind: block
@@ -64,7 +71,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/home.spec.ts
     note: ""
   - id: MP-HOME-08
     kind: control
@@ -73,7 +81,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/home.spec.ts
     note: ""
   - id: MP-HOME-09
     kind: block
@@ -82,16 +91,18 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/home.spec.ts
     note: "store images from the owner's folder"
   - id: MP-HOME-10
     kind: block
     what: "Life Planner card with two phone screens"
     does: "how it's built → opens its project page"
-    data: missing
+    data: have
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/home.spec.ts
     note: "real screenshots from the local Life Planner on demo data; the drawn mocks are not shipped"
   - id: MP-HOME-11
     kind: block
@@ -100,7 +111,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/home.spec.ts
     note: ""
   - id: MP-HOME-12
     kind: block
@@ -109,7 +121,8 @@ items:
     data: have
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/home-feed.spec.ts
     note: "JSON pushed nightly by a monorepo workflow (deploy key writes only to the site); data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-HOME-13
     kind: text
@@ -118,7 +131,8 @@ items:
     data: have
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/home-feed.spec.ts
     note: "same JSON as MP-HOME-12; data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-HOME-14
     kind: block
@@ -127,8 +141,9 @@ items:
     data: have
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
-    note: "same JSON; issues labelled public; data: the nightly feed from f6 (phase1912/my-profile-data)"
+    status: verified
+    test: e2e/home-feed.spec.ts
+    note: "same JSON; issues labelled public; all tasks → appears with the tasks page (f10); data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-HOME-15
     kind: block
     what: "Writing list (3 posts)"
@@ -145,7 +160,8 @@ items:
     data: missing
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/home.spec.ts
     note: "with no posts the section is not shown at all"
   - id: MP-HOME-17
     kind: rule
@@ -154,7 +170,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/home.spec.ts
     note: ""
   - id: MP-HOME-18
     kind: text
@@ -163,5 +180,6 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/home-feed.spec.ts
     note: ""

@@ -3,7 +3,7 @@ import { z } from 'astro/zod';
 
 /**
  * The nightly data feed, version 1 (f6): the private monorepo's numbers — commits per day,
- * pull requests, active days — and its tasks labelled `public`, which the home page (f7) and
+ * pull requests, active days — and its tasks labelled `public`, which the home page (f8) and
  * the tasks page (f10) draw. The monorepo's nightly job writes it to the public repository
  * `phase1912/my-profile-data`; `npm run feed:pull` copies it to `src/data/feed.json`. Everything
  * here is checked
@@ -164,6 +164,14 @@ export const feedSchema = shape.superRefine((feed, ctx) => {
 });
 
 export type Feed = z.infer<typeof feedSchema>;
+
+/**
+ * The day the feed was made, in its own time zone (23:30 UTC is already the next day in
+ * Warsaw): the last day its counts can hold, where the home page's heatmap ends.
+ */
+export function feedDay(feed: Pick<Feed, 'generatedAt' | 'timeZone'>): string {
+  return dayIn(feed.timeZone, feed.generatedAt);
+}
 export type FeedActivity = Feed['activity'];
 export type FeedTask = Feed['tasks'][number];
 export type FeedApp = (typeof FEED_APPS)[number];
@@ -193,7 +201,7 @@ const isMissing = (error: unknown): boolean =>
   error instanceof Error && 'code' in error && error.code === 'ENOENT';
 
 /**
- * The feed for the pages (f7, f10), parsed and typed, or `null` when there is none yet (no
+ * The feed for the pages (f8, f10), parsed and typed, or `null` when there is none yet (no
  * feed published, or `npm run feed:pull` not run): the blocks that need it are then not drawn,
  * never filled with zeros or sample data. A file that is not JSON or breaks the schema throws,
  * naming the file and the field, so the build fails. Paths are relative to the working folder.

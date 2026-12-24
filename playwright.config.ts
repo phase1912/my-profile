@@ -14,6 +14,10 @@ export default defineConfig({
     baseURL: 'http://localhost:4331',
     trace: 'retain-on-failure',
   },
+  // The home page's feed tests open extra builds (with the fixture feed, with none, a year of
+  // weeks), built once per run into the run's own temporary folder (e2e/home-sites.ts).
+  globalSetup: './e2e/home-sites-setup.ts',
+  globalTeardown: './e2e/home-sites-teardown.ts',
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: PRIVATE },
     { name: 'webkit-iphone', use: { ...devices['iPhone 15'] }, testIgnore: PRIVATE },

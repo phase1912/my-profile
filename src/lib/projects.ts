@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import { locales, pathIn, type Locale } from '../i18n';
 import { issuesOf } from './issues';
-import { projectSchema, type DiagramLine, type ProjectData } from './project-schema';
+import { projectSchema, type ProjectData } from './project-schema';
 
 export type {
   DiagramLine,
@@ -170,28 +170,4 @@ export function treeLines(built: ProjectData['built']): TreeLine[] {
     pad: ' '.repeat(built.column - item.path.length),
     note: item.note,
   }));
-}
-
-const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
-const escape = (value: string): string => value.replace(/[&<>"]/g, (c) => ESCAPES[c] ?? c);
-const TONES = { tech: 'text-tech', accent: 'text-accent', comment: 'text-muted' } as const;
-
-/**
- * A text diagram as the inside of its `<pre>`: lines joined by line breaks, each coloured
- * segment in a span (the comment tone is `muted`, the nearest token to the board's #8B949E).
- * Built as one string so no template whitespace can creep into the drawing; every text is
- * escaped.
- */
-export function diagramHtml(lines: DiagramLine[]): string {
-  return lines
-    .map((line) =>
-      line
-        .map((part) =>
-          part.tone
-            ? `<span class="${TONES[part.tone]}">${escape(part.text)}</span>`
-            : escape(part.text),
-        )
-        .join(''),
-    )
-    .join('\n');
 }

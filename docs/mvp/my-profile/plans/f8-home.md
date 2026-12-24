@@ -1,6 +1,6 @@
 # Home, projects and legal · f8 Home
 
-**Status:** planned · **Epic PR:** phase1912/my-profile#4 · **Inventory:** MP-HOME-01..18
+**Status:** done · **Epic PR:** phase1912/my-profile#4 · **Inventory:** MP-HOME-01..18
 
 ## What the person can do
 A visitor landing on `/` (or `/uk/`) meets the owner: his photo, `$ whoami` typing itself, his name, role and a
@@ -26,13 +26,17 @@ and the next public tasks from the nightly feed.
   not drawn at all — no zeros, no sample data (epic scenario 4). With a feed whose task list has no open task
   the preview is left out; the heatmap still shows.
 - **Tasks preview:** up to four tasks: in-progress first, then next, newest first within each; if fewer than four
-  are open, the most recently closed fill the rest marked `✓ done` (as the board shows one fixed bug). Titles in
-  the page's language when the feed has a Ukrainian text, otherwise as written.
-- **Heatmap width:** at 1280 px it shows every week since 2026-08-18 up to 53 weeks (then the latest 53); on
-  smaller screens the latest weeks that fit the width, never a sideways scroll. The day label is each cell's
+  are open, the most recently closed fill the rest: a closed bug marked `✓ fixed` (as the board draws it), any
+  other closed task `✓ done`. Titles in the page's language when the feed has a Ukrainian text, otherwise as
+  written; long titles wrap. The app sits on a second muted line under the title (rows 72 px, the card keeps
+  the board's height) — changed in the build, 2026-12-24.
+- **Heatmap width:** from 768 px it shows every week since 2026-08-18 up to 53 weeks (then the latest 53) in the
+  board's half-width card: cells keep the board's size while the weeks fit and shrink when there are more; on a
+  phone the latest 13 weeks with their own month names. Never a sideways scroll. The day label is each cell's
   native tooltip and its accessible name is a summary ("1,270 commits on 102 days since 18 August 2026"); cells
   are not tab stops. Day labels follow the page's language.
-- **Motion:** `$ whoami` types once on load, then name, role and paragraph rise in once; the cursor blinks. With
+- **Motion:** `$ whoami` types once on load, then name, role and paragraph rise in once; the cursor blinks five
+  times, then stays solid (nothing blinks longer than five seconds, WCAG 2.2.2). With
   `prefers-reduced-motion` everything is shown at once, nothing moves (MP-HOME-17). Without JavaScript the text
   is simply there (the typing script only animates what the HTML already holds).
 - **Screenshots:** Budget Planner — the owner's App Store store images (as drawn); Life Planner — f7's two real
@@ -88,8 +92,17 @@ None.
 - The hero paragraph names the day job (AllVue, as on the board and the CV); no internal project or team names.
 
 ## Review
-—
+- Design (2026-12-24): 0 differences above minor, 5 minor — the code card's split strings and the Accounts card's
+  empty links row fixed; the comment colour (muted token, as f7) and the Life Planner Today capture kept; the
+  newest cell stays the feed's own day, 17 Aug an empty slot.
+- Code (2026-12-24): 4 major (long task titles scrolled sideways, the heatmap held ~28 weeks, the hero's years
+  written by hand, shared e2e temp builds) and 9 minor — all fixed. Narrow re-check: `differences: 0`; left minor:
+  once the feed passes ~40 weeks the forced first month name can touch the next one at 1024 px, and 53 weeks give
+  ~5.7 px cells at 1024–1050 px (decisions.md).
 
 ## Log
 | Date | From → to | Why |
 |---|---|---|
+| 2026-12-24 | planned → building | f7 committed |
+| 2026-12-24 | verifying → building | code review: 4 major; the heatmap rule, `✓ fixed`, the task rows and the cursor written into the decisions |
+| 2026-12-24 | building → done | re-check clean |

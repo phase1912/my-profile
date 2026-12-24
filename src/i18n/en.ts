@@ -1,3 +1,40 @@
+import type { CalendarDay } from '../lib/heatmap';
+
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+const MONTHS_SHORT = MONTHS.map((month) => month.slice(0, 3));
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const number = (value: number): string => new Intl.NumberFormat('en-GB').format(value);
+const YEARS_IN_WORDS = [
+  'Five',
+  'Six',
+  'Seven',
+  'Eight',
+  'Nine',
+  'Ten',
+  'Eleven',
+  'Twelve',
+  'Thirteen',
+  'Fourteen',
+  'Fifteen',
+];
+/** `Seven years`: in words from five to fifteen, in digits outside that range. */
+const yearsAtStart = (years: number): string =>
+  `${YEARS_IN_WORDS[years - 5] ?? number(years)} ${years === 1 ? 'year' : 'years'}`;
+const commits = (count: number): string => `${number(count)} ${count === 1 ? 'commit' : 'commits'}`;
+
 /**
  * Every word of the site in English, the reference shape for every other language.
  * A key added here and missing in `uk.ts` fails `astro check` (MP-SHELL-16). Terminal-style
@@ -39,8 +76,9 @@ export const en = {
   },
   hero: {
     prompt: 'whoami',
-    intro:
-      'Seven years of business and enterprise applications. By day, a financial trading platform and LLM-based credit research at AllVue. In my own time I design, build and ship my own apps, from the database to the store.',
+    /** The hero's paragraph; the years are counted from the CV, as in the code card. */
+    intro: (years: number): string =>
+      `${yearsAtStart(years)} of business and enterprise applications. By day, a financial trading platform and LLM-based credit research at AllVue. In my own time I design, build and ship my own apps, from the database to the store.`,
   },
   cv: {
     title: 'CV — Bohdan Razhyk',
@@ -88,6 +126,58 @@ export const en = {
       present: 'Present',
       current: '(current)',
       degree: (studyType: string, area: string): string => `${studyType} in ${area}`,
+    },
+  },
+  /** The home page (MP-HOME-01..18); commands and paths are the same in both languages. */
+  home: {
+    /** The hero's second button: it moves to the projects below. */
+    toProjects: 'cd projects/',
+    /** The projects section's link to the index. */
+    allProjects: 'ls projects/',
+    /** The code card's file name. */
+    codeFile: 'me.ts',
+    sections: {
+      projects: 'Projects',
+      activity: 'Activity & now',
+    },
+    activity: {
+      prompt: (since: string): string => `git log --since ${since}`,
+      /** The heatmap's row and column names: Mon, Wed and Fri are shown, as drawn. */
+      weekdays: WEEKDAYS,
+      months: MONTHS_SHORT,
+      /** A cell's tooltip: `Mon 17 Aug: 12 commits`. */
+      day: (day: CalendarDay, count: number): string =>
+        `${WEEKDAYS[day.weekday] ?? ''} ${day.day} ${MONTHS_SHORT[day.month] ?? ''}: ${commits(count)}`,
+      /** The whole heatmap as a screen reader hears it. */
+      summary: (count: number, days: number, since: CalendarDay): string =>
+        `${commits(count)} on ${number(days)} ${days === 1 ? 'day' : 'days'} since ${since.day} ${MONTHS[since.month] ?? ''} ${since.year}`,
+      less: 'less',
+      more: 'more',
+      number,
+      counts: {
+        commits: 'commits',
+        pullRequests: 'pull requests',
+        activeDays: 'active days',
+      },
+      caption:
+        'Both apps and the accounts service live in one private repository: the code stays private, the counts are public.',
+    },
+    tasks: {
+      prompt: 'issues --open',
+      label: 'Public tasks',
+      /** A task's status line; a closed task is `✓ done`, a closed bug `✓ fixed`. */
+      status: {
+        'in-progress': 'in progress',
+        next: 'next',
+        done: 'done',
+        fixed: 'fixed',
+      },
+      /** The app a task belongs to, as the tasks page's filters name it. */
+      apps: {
+        'budget-planner': 'budget planner',
+        'life-planner': 'life planner',
+        accounts: 'accounts',
+      },
     },
   },
   /** The projects index (MP-PROJECTS-01); `prompt` and `heading` are paths, the same in both. */

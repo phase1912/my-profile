@@ -1,12 +1,57 @@
+import type { CalendarDay } from '../lib/heatmap';
 import type { Dictionary } from './en';
+
+/**
+ * The form of a Ukrainian noun after `count`: `one` for 1, 21, 31… (not 11), `few` for 2–4,
+ * 22–24… (not 12–14), `many` for the rest (0, 5–20, 25…).
+ */
+export function pluralUk(count: number, one: string, few: string, many: string): string {
+  const [ones, tens] = [count % 10, count % 100];
+  if (ones === 1 && tens !== 11) return one;
+  if (ones >= 2 && ones <= 4 && (tens < 12 || tens > 14)) return few;
+  return many;
+}
 
 /** "N років досвіду" with the plural form Ukrainian needs: 1 рік, 2–4 роки, 5–20 років. */
 export function yearsOfExperienceUk(years: number): string {
-  const [ones, tens] = [years % 10, years % 100];
-  if (ones === 1 && tens !== 11) return `${years} рік досвіду`;
-  if (ones >= 2 && ones <= 4 && (tens < 12 || tens > 14)) return `${years} роки досвіду`;
-  return `${years} років досвіду`;
+  return `${years} ${pluralUk(years, 'рік', 'роки', 'років')} досвіду`;
 }
+
+/** Months as a date names them: «17 серпня». */
+const MONTHS_OF = [
+  'січня',
+  'лютого',
+  'березня',
+  'квітня',
+  'травня',
+  'червня',
+  'липня',
+  'серпня',
+  'вересня',
+  'жовтня',
+  'листопада',
+  'грудня',
+];
+const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+const number = (value: number): string => new Intl.NumberFormat('uk-UA').format(value);
+const YEARS_IN_WORDS = [
+  'П’ять',
+  'Шість',
+  'Сім',
+  'Вісім',
+  'Дев’ять',
+  'Десять',
+  'Одинадцять',
+  'Дванадцять',
+  'Тринадцять',
+  'Чотирнадцять',
+  'П’ятнадцять',
+];
+/** «Сім років»: in words from five to fifteen, in digits outside that range. */
+const yearsAtStart = (years: number): string =>
+  `${YEARS_IN_WORDS[years - 5] ?? number(years)} ${pluralUk(years, 'рік', 'роки', 'років')}`;
+const commits = (count: number): string =>
+  `${number(count)} ${pluralUk(count, 'коміт', 'коміти', 'комітів')}`;
 
 /**
  * Every word of the site in Ukrainian, typed as the English dictionary so a missing or
@@ -48,8 +93,8 @@ export const uk: Dictionary = {
   },
   hero: {
     prompt: 'whoami',
-    intro:
-      'Сім років розробки бізнесових і корпоративних застосунків. Удень — фінансова торгова платформа та кредитна аналітика на основі LLM в AllVue. У вільний час проєктую, створюю й випускаю власні застосунки — від бази даних до публікації в магазинах.',
+    intro: (years: number): string =>
+      `${yearsAtStart(years)} розробки бізнесових і корпоративних застосунків. Удень — фінансова торгова платформа та кредитна аналітика на основі LLM в AllVue. У вільний час проєктую, створюю й випускаю власні застосунки — від бази даних до публікації в магазинах.`,
   },
   cv: {
     title: 'Резюме — Богдан Ражик',
@@ -93,6 +138,49 @@ export const uk: Dictionary = {
       current: '(поточний)',
       degree: (studyType: string, area: string): string =>
         `${studyType} за спеціальністю «${area}»`,
+    },
+  },
+  home: {
+    toProjects: 'cd projects/',
+    allProjects: 'ls projects/',
+    codeFile: 'me.ts',
+    sections: {
+      projects: 'Проєкти',
+      activity: 'Активність і плани',
+    },
+    activity: {
+      prompt: (since: string): string => `git log --since ${since}`,
+      weekdays: WEEKDAYS,
+      months: ['Січ', 'Лют', 'Бер', 'Кві', 'Тра', 'Чер', 'Лип', 'Сер', 'Вер', 'Жов', 'Лис', 'Гру'],
+      day: (day: CalendarDay, count: number): string =>
+        `${WEEKDAYS[day.weekday] ?? ''} ${day.day} ${MONTHS_OF[day.month] ?? ''}: ${commits(count)}`,
+      summary: (count: number, days: number, since: CalendarDay): string =>
+        `${commits(count)} за ${number(days)} ${pluralUk(days, 'активний день', 'активні дні', 'активних днів')} з ${since.day} ${MONTHS_OF[since.month] ?? ''} ${since.year} року`,
+      less: 'менше',
+      more: 'більше',
+      number,
+      counts: {
+        commits: 'коміти',
+        pullRequests: 'пул-реквести',
+        activeDays: 'активні дні',
+      },
+      caption:
+        'Обидва застосунки й сервіс облікових записів живуть в одному приватному репозиторії: код закритий, а цифри — публічні.',
+    },
+    tasks: {
+      prompt: 'issues --open',
+      label: 'Публічні задачі',
+      status: {
+        'in-progress': 'у роботі',
+        next: 'далі',
+        done: 'готово',
+        fixed: 'виправлено',
+      },
+      apps: {
+        'budget-planner': 'budget planner',
+        'life-planner': 'life planner',
+        accounts: 'accounts',
+      },
     },
   },
   projects: {

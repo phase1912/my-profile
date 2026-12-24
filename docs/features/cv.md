@@ -178,8 +178,9 @@ indents and page breaks, measured from that PDF with pdf.js.
   `private/contact.json` (`{"phone": "…"}`, git-ignored; `--contact <file>`, `--out <folder>`
   and `--site <https://…>` change the defaults), builds the site into a throwaway folder with
   `CV_PDF_TEMPLATES_ONLY=true` (the build keeps the templates and prints nothing; refused for
-  `dist/`), prints both PDFs with the phone as the first part of the contacts line, in the
-  browser only, and writes them with mode 0600 to `private/out/`, then deletes the throwaway
+  `dist/`; `tests/projects-build.test.ts` and the e2e home builds in `e2e/home-sites.ts` use it
+  too, to build a throwaway copy without Chromium), prints both PDFs with the phone as the first
+  part of the contacts line, in the browser only, and writes them with mode 0600 to `private/out/`, then deletes the throwaway
   build.
   - It refuses to run when `CI` is set, and writes only under `private/` or outside the
     repository, checked where the folder really is (symlinks resolved, letter case ignored on

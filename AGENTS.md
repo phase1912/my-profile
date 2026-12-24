@@ -22,7 +22,7 @@ both copies in one commit.
 | `src/lib/`               | Loaders, schemas, wording (`getCv`, `getFeed`, `getProjects`, `typeset`) |
 | `src/data/`              | Git-ignored: the nightly data feed `npm run feed:pull` writes            |
 | `src/styles/tokens.css`  | Colour tokens for both themes, mapped into Tailwind in `global.css`      |
-| `src/scripts/`           | The only client code: theme, language memory, phone menu                 |
+| `src/scripts/`           | The only client code: theme, language memory, phone menu, typing switch  |
 | `e2e/`                   | Playwright, one test per acceptance criterion, named by its inventory id |
 | `tests/`                 | Vitest for helpers and scripts                                           |
 | `scripts/`               | Checks, smoke test, build steps, `pdf:private`, `feed:pull`              |

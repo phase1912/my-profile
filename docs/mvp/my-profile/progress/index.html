@@ -83,7 +83,7 @@ pre,.scroll{overflow-x:auto}
    "https://github.com/phase1912/my-profile/pull/4"
   ]
  ],
- "next": "f7 · project pages and the projects index (building); owner: create phase1912/my-profile-data and the key (docs/setup.md §8)",
+ "next": "f9 · legal (building); then the epic 2 scenarios and merging PR #4",
  "epics": [
   {
    "n": 1,
@@ -639,17 +639,184 @@ pre,.scroll{overflow-x:auto}
     {
      "id": "f7",
      "title": "Project pages and the projects index",
-     "status": "building"
+     "status": "done",
+     "criteria": [
+      [
+       "any page",
+       "the header is shown",
+       "projects/ in the nav, current on the index and the project pages",
+       "MP-SHELL-03",
+       "proven"
+      ],
+      [
+       "/projects/ at 1280 px",
+       "it opens",
+       "three projects as on B-projects; each 'how it's built →' opens its page",
+       "MP-PROJECTS-01",
+       "proven"
+      ],
+      [
+       "Budget Planner's page",
+       "it opens",
+       "matches B-project to 0.1 px: hero, screenshots, facts, features, parts, milestones, legal row",
+       "MP-PROJECT-01..07",
+       "proven"
+      ],
+      [
+       "Budget Planner's links",
+       "they are pressed",
+       "Google Play in a new tab; privacy, terms, help; 'delete my data' → /help",
+       "MP-PROJECT-02, 08",
+       "proven"
+      ],
+      [
+       "breadcrumb, ← all projects, ← home",
+       "they are pressed",
+       "the index (or home) in the same language",
+       "MP-PROJECT-01, 09, MP-PROJECTS-02",
+       "proven"
+      ],
+      [
+       "Life Planner's and Accounts' pages",
+       "they open",
+       "follow their boards; family.gaurastudio.com legal links; Accounts' policy line",
+       "MP-PROJECT-10",
+       "proven"
+      ],
+      [
+       "Life Planner screenshots",
+       "they are inspected",
+       "the real app on a made-up family; 720-px JPEGs, no metadata",
+       "MP-PROJECT-10",
+       "proven"
+      ],
+      [
+       "a fourth project's files",
+       "the site builds",
+       "its card and page appear; one language only fails check:i18n",
+       "MP-PROJECT-11",
+       "proven"
+      ],
+      [
+       "375 / 768 / 1280, both themes, both languages",
+       "each page opens",
+       "one column on a phone, no sideways scroll, 44 px targets",
+       "MP-PROJECT-01..10",
+       "proven"
+      ],
+      [
+       "/uk/projects/…",
+       "it opens",
+       "Ukrainian except names and stack",
+       "MP-PROJECT-01..10",
+       "proven"
+      ],
+      [
+       "the repository",
+       "all checks run",
+       "pass; epic 1 scenarios stay green",
+       "—",
+       "proven"
+      ]
+     ],
+     "review": "Code: 2 major (7.6 MB of PNGs for public history → 829 KB of JPEGs; a session detail in the doc) — fixed. Design: 9 differences (Lists shot cut mid-page → retaken, nav colour, back-line rule, line breaks, phone menu) — fixed. Re-checks clean; two small things accepted (Today shot's translucent tab bar; focus ring under the phone fade)."
     },
     {
      "id": "f8",
      "title": "Home: hero, projects with screenshots, activity, open tasks",
-     "status": "todo"
+     "status": "done",
+     "criteria": [
+      [
+       "/ at 1280 px, dark",
+       "it opens",
+       "the hero matches B-home: photo, $ whoami, name, role, paragraph, ↓ cv.pdf, cd projects/, the me.ts card",
+       "MP-HOME-01, 02, 07",
+       "proven"
+      ],
+      [
+       "motion allowed",
+       "the page loads",
+       "$ whoami types once, the cursor blinks five times, name, role and paragraph rise in once",
+       "MP-HOME-03, 04",
+       "proven"
+      ],
+      [
+       "reduced motion or no JavaScript",
+       "the page loads",
+       "everything shown at once, nothing moves",
+       "MP-HOME-17",
+       "proven"
+      ],
+      [
+       "the hero buttons",
+       "they are pressed",
+       "the PDF of the page's language downloads; the page moves to the projects",
+       "MP-HOME-05, 06",
+       "proven"
+      ],
+      [
+       "the projects section",
+       "it is shown",
+       "Budget Planner and Life Planner with two screenshots each, Accounts; ls projects/ → opens the index",
+       "MP-HOME-08..11",
+       "proven"
+      ],
+      [
+       "a valid feed",
+       "the page is built",
+       "a cell per day since 18 Aug in five steps, each naming its day; the counts equal the feed's; the caption",
+       "MP-HOME-12, 13, 18",
+       "proven"
+      ],
+      [
+       "the feed's tasks",
+       "the page is built",
+       "up to four: in progress, next, then the latest closed (✓ fixed / ✓ done); no all tasks → yet",
+       "MP-HOME-14",
+       "proven"
+      ],
+      [
+       "no feed",
+       "the page is built",
+       "no activity, no tasks, no zeros; the rest whole",
+       "MP-HOME-12..14",
+       "proven"
+      ],
+      [
+       "no posts",
+       "the page is built",
+       "no writing section and no writing/ in the nav",
+       "MP-HOME-15, 16",
+       "proven"
+      ],
+      [
+       "375 / 768 / 1280, both themes",
+       "the page opens",
+       "no sideways scroll (long task titles wrap), 44 px targets; every week up to 53 from 768 px, the latest 13 on a phone",
+       "MP-HOME-01..14",
+       "proven"
+      ],
+      [
+       "/uk/",
+       "it opens",
+       "Ukrainian except names, stack and the code card; day labels in Ukrainian",
+       "MP-HOME-01..18",
+       "proven"
+      ],
+      [
+       "the repository",
+       "all checks run",
+       "pass with no warnings, Chromium and WebKit; epic 1 scenarios stay green",
+       "—",
+       "proven"
+      ]
+     ],
+     "review": "Design: 0 above minor (code card split strings and the Accounts card's empty row fixed). Code: 4 major (long task titles scrolled sideways on a phone, the heatmap held ~28 weeks, the hero's years written by hand, test builds shared between runs) — fixed. Re-check clean; two minor heatmap edge cases at 1024 px after ~40 weeks left for later."
     },
-    {
+{
      "id": "f9",
      "title": "Legal and support",
-     "status": "todo"
+     "status": "building"
     }
    ]
   },

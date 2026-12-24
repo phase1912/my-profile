@@ -12,19 +12,19 @@ export const FOOTER_LINKS: Record<string, string> = {
   'legal-life-planner-support': 'https://family.gaurastudio.com/support',
 };
 
-/** What each language's home must say (criterion 9). */
+/** What each language's home must say (criterion 9); the paragraph's years are counted (f8). */
 export const HOME_WORDS = {
   en: {
     path: '/',
     name: 'Bohdan Razhyk',
     role: 'Full-stack developer — .NET & React',
-    intro: 'Seven years of business and enterprise applications.',
+    intro: 'years of business and enterprise applications.',
   },
   uk: {
     path: '/uk/',
     name: 'Богдан Ражик',
     role: 'Full-stack розробник — .NET і React',
-    intro: 'Сім років розробки бізнесових і корпоративних застосунків.',
+    intro: 'років розробки бізнесових і корпоративних застосунків.',
   },
 } as const;
 

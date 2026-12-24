@@ -1,0 +1,38 @@
+---
+/**
+ * The `me.ts` card (MP-HOME-07), as B-home draws it: a window bar with three dots and the file
+ * name, then the owner's facts as a TypeScript object (`src/lib/home.ts`), coloured like code.
+ * The code is the same in both languages and marked English; the years come from the CV.
+ * On a phone it stands under the hero's text in 13 px type; a long line wraps after a comma,
+ * never inside a string, and goes on under its key (`codeHtml`).
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import { codeHtml } from '../../lib/code-block';
+import { meCode } from '../../lib/home';
+
+interface Props {
+  locale: Locale;
+  years: number;
+}
+
+const { locale, years } = Astro.props;
+const t = wordsFor(locale);
+---
+
+<figure
+  class="m-0 min-w-0 flex-code-card overflow-hidden rounded-xl border border-line bg-surface"
+  data-testid="code-card"
+>
+  <figcaption class="flex items-center gap-2 border-b border-line px-4 py-3 font-mono text-caption leading-normal text-muted">
+    <span class="size-2.5 rounded-full bg-line-strong" aria-hidden="true"></span>
+    <span class="size-2.5 rounded-full bg-line-strong" aria-hidden="true"></span>
+    <span class="size-2.5 rounded-full bg-line-strong" aria-hidden="true"></span>
+    <span class="ml-2">{t.home.codeFile}</span>
+  </figcaption>
+  <pre
+    lang="en"
+    class="m-0 px-5.5 py-5 font-mono text-caption leading-snippet whitespace-pre-wrap text-text-soft md:text-small"
+    data-testid="code"
+    set:html={codeHtml(meCode(years))}
+  />
+</figure>

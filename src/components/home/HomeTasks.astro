@@ -1,0 +1,75 @@
+---
+/**
+ * The open tasks preview (MP-HOME-14), as B-home draws it: `$ issues --open`, then up to four
+ * of the feed's public tasks (`previewTasks`: in progress, then next, the newest first; the
+ * most recently closed fill in), each with its status — `in progress` in the accent, `next` in
+ * amber, `✓ done` / `✓ fixed` muted with a muted title — and, under the title, its app. Titles
+ * are Ukrainian on `/uk/` when the feed has a Ukrainian text, otherwise as written and marked
+ * English; a long word (a path, an identifier) breaks rather than push the page sideways. The
+ * board's `all tasks →` waits for the tasks page (f10): no link leads nowhere.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { FeedTask } from '../../lib/feed';
+import { taskLabel, taskTitle, type TaskLabel } from '../../lib/tasks';
+import { typeset } from '../../lib/typeset';
+
+interface Props {
+  locale: Locale;
+  /** The tasks to show, already chosen and ordered. */
+  tasks: FeedTask[];
+}
+
+const { locale, tasks } = Astro.props;
+const t = wordsFor(locale).home.tasks;
+const TONES: Record<TaskLabel, string> = {
+  'in-progress': 'text-accent',
+  next: 'text-progress',
+  done: 'text-muted',
+  fixed: 'text-muted',
+};
+const rows = tasks.map((task) => {
+  const label = taskLabel(task);
+  const title = taskTitle(task, locale);
+  return { task, label, closed: task.status === 'done', title };
+});
+---
+
+<div
+  class="min-w-0 flex-now-card rounded-2xl border border-line bg-surface p-5 md:p-6"
+  data-testid="tasks"
+>
+  <div class="flex min-h-11 flex-wrap items-center justify-between gap-2">
+    <p class="m-0 font-mono text-caption leading-normal text-muted" data-testid="tasks-prompt">
+      <span class="text-accent">$ </span>
+      {t.prompt}
+    </p>
+  </div>
+  <ul class="mt-2 mb-0 list-none p-0" aria-label={t.label}>
+    {rows.map(({ task, label, closed, title }) => (
+      <li class="flex flex-wrap gap-x-4 gap-y-1 border-t border-line py-3.5" data-testid="task">
+        <span
+          class:list={['flex-task-status font-mono text-caption leading-6', TONES[label]]}
+          data-testid="task-status"
+        >
+          {closed && <span aria-hidden="true">✓ </span>}
+          {t.status[label]}
+        </span>
+        <span class="min-w-0 flex-task-title">
+          <span
+            class:list={['block text-base leading-6 wrap-anywhere', { 'text-muted': closed }]}
+            lang={locale === title.lang ? undefined : title.lang}
+            data-testid="task-title"
+          >
+            {typeset(title.text)}
+          </span>
+          <span
+            class="mt-0.5 block font-mono text-caption leading-normal text-muted"
+            data-testid="task-app"
+          >
+            {t.apps[task.app]}
+          </span>
+        </span>
+      </li>
+    ))}
+  </ul>
+</div>

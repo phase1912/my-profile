@@ -5,8 +5,8 @@
  * draws it: status, name, text, stack line, the store links that exist (new tab) and the link
  * to the project page (named after the project for screen readers, `how it's built: Budget
  * Planner`) beside two screenshots; a project without card screenshots (Accounts) gets the
- * compact card: smaller name, the stack at the right. On a phone the screenshots go under the
- * text, side by side and scaled down.
+ * compact card: smaller name, the stack at the right. The links row is drawn only when it holds
+ * a link (the home's Accounts row has none). On a phone the screenshots go under the text.
  */
 import { wordsFor, type Locale } from '../../i18n';
 import { projectPath, type Project } from '../../lib/projects';
@@ -72,36 +72,41 @@ const link = 'inline-flex min-h-11 items-center leading-normal underline';
         {project.card.stack.join(' · ')}
       </p>
     )}
-    <div
-      class:list={['flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm', compact ? 'mt-2' : 'mt-3.5']}
-    >
-      {listed.map((store) => (
-        <a
-          href={store.url}
-          target="_blank"
-          rel="noopener"
-          class={link}
-          data-testid={`card-store-${store.id}`}
-        >
-          <span>
-            {t.project.stores[store.id]} <span aria-hidden="true">↗</span>
-            <span class="sr-only">{t.footer.newTab}</span>
-          </span>
-        </a>
-      ))}
-      {more && (
-        <a
-          href={projectPath(locale, project.slug)}
-          aria-label={t.projects.moreLabel(project.name)}
-          class={link}
-          data-testid="card-more"
-        >
-          <span>
-            {t.projects.more} <span aria-hidden="true">→</span>
-          </span>
-        </a>
-      )}
-    </div>
+    {(listed.length > 0 || more) && (
+      <div
+        class:list={[
+          'flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm',
+          compact ? 'mt-2' : 'mt-3.5',
+        ]}
+      >
+        {listed.map((store) => (
+          <a
+            href={store.url}
+            target="_blank"
+            rel="noopener"
+            class={link}
+            data-testid={`card-store-${store.id}`}
+          >
+            <span>
+              {t.project.stores[store.id]} <span aria-hidden="true">↗</span>
+              <span class="sr-only">{t.footer.newTab}</span>
+            </span>
+          </a>
+        ))}
+        {more && (
+          <a
+            href={projectPath(locale, project.slug)}
+            aria-label={t.projects.moreLabel(project.name)}
+            class={link}
+            data-testid="card-more"
+          >
+            <span>
+              {t.projects.more} <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        )}
+      </div>
+    )}
   </div>
   {compact ? (
     <p class="m-0 font-mono text-caption leading-normal text-text-soft" data-testid="card-stack">
