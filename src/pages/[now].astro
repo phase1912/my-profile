@@ -1,0 +1,25 @@
+---
+/**
+ * `/now/`, the tasks board (f10), generated only when the build has a feed: without one
+ * `getStaticPaths` returns nothing, no file is written and the address answers the 404 page,
+ * so the board is never an empty shell or made of sample data. (A parameter, not `now.astro`,
+ * because a plain page file cannot be left out of a build.) `/uk/now/` is its twin.
+ */
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+import TasksPage from '../components/tasks/TasksPage.astro';
+import { wordsFor } from '../i18n';
+import { getFeed } from '../lib/feed';
+
+export const getStaticPaths = (() => {
+  const feed = getFeed();
+  return feed ? [{ params: { now: 'now' }, props: { feed } }] : [];
+}) satisfies GetStaticPaths;
+
+const { feed } = Astro.props;
+const t = wordsFor('en');
+---
+
+<Base locale="en" twin="/uk/now/" title={t.now.title} description={t.now.description}>
+  <TasksPage locale="en" feed={feed} />
+</Base>

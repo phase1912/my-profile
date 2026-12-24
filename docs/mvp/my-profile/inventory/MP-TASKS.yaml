@@ -2,6 +2,7 @@ id: MP-TASKS
 board: "B-tasks"
 route: "/now"
 epic: now-writing
+review: {at: 2026-12-24, differences: 0}   # design 0 above minor; code 1 major (no live region) fixed; narrow re-check
 items:
   - id: MP-TASKS-01
     kind: block
@@ -10,7 +11,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/tasks.spec.ts
     note: ""
   - id: MP-TASKS-02
     kind: control
@@ -28,7 +30,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/tasks.spec.ts
     note: ""
   - id: MP-TASKS-04
     kind: control
@@ -37,7 +40,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/tasks.spec.ts
     note: ""
   - id: MP-TASKS-05
     kind: block
@@ -46,7 +50,8 @@ items:
     data: have
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/tasks.spec.ts
     note: "from the pushed JSON; data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-TASKS-06
     kind: block
@@ -55,7 +60,8 @@ items:
     data: have
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/tasks.spec.ts
     note: "from the pushed JSON; data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-TASKS-07
     kind: state
@@ -64,7 +70,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/tasks.spec.ts
     note: "not drawn; I write the words"
   - id: MP-TASKS-08
     kind: text
@@ -73,7 +80,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/tasks.spec.ts
     note: ""
   - id: MP-TASKS-09
     kind: rule
@@ -82,7 +90,8 @@ items:
     data: have
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/tasks.spec.ts
     note: "the monorepo workflow exports issues labelled public; the site never holds a token; data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-TASKS-10
     kind: rule
@@ -91,8 +100,9 @@ items:
     data: have
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
-    note: "the monorepo pushes nightly; the site rebuilds on that push and on its own pushes; data: the nightly feed from f6 (phase1912/my-profile-data)"
+    status: verified
+    test: tests/ci-workflow.test.ts
+    note: "the monorepo writes the feed nightly (03:47 UTC); the site rebuilds on its own schedule at 04:23 UTC and on every push; data: the nightly feed from f6 (phase1912/my-profile-data)"
   - id: MP-TASKS-11
     kind: text
     what: "updated <date> at the end of the page"
@@ -100,5 +110,6 @@ items:
     data: have
     decision: build
     decided: "owner 2026-12-23"
-    status: todo
+    status: verified
+    test: e2e/tasks.spec.ts
     note: "from the data feed; footer decision of 2026-12-23; data: the nightly feed from f6 (phase1912/my-profile-data)"

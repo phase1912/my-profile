@@ -49,6 +49,9 @@
   --color-heat-2: var(--mp-heat-2);
   --color-heat-3: var(--mp-heat-3);
   --color-heat-4: var(--mp-heat-4);
+  --color-well: var(--mp-well);
+  --color-chip-on: var(--mp-chip-on);
+  --color-lilac: var(--mp-lilac);
 }
 
 /* Type, spacing and radii the boards use that Tailwind's scale lacks. */
@@ -113,8 +116,17 @@
   --spacing-cursor-height: 1.15em;
   /* A wrapped code line goes on four glyphs in, under its key (the me.ts card). */
   --spacing-hang: 2.4em;
+  /* The tasks board (B-tasks): column and card dots, a card's title line. */
+  --spacing-dot: 0.5625rem;
+  --spacing-dot-sm: 0.4375rem;
+  --leading-card-title: 1.4;
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* The tasks board's columns (B-tasks): 1 1 320px plus the column's 16 px padding and 1 px border. */
+@utility flex-board-col {
+  flex: 1 1 22.125rem;
 }
 
 /* The footer's columns as the board lays them out: contact 2 1 280px, each app 1 1 200px. */

@@ -9,6 +9,9 @@
  * GitHub's keyword red, 5.4:1 on white); `heat-0`..`heat-4` are the heatmap's five steps (none,
  * under 10, under 25, under 50, 50 and more), dark from the board's logic, light GitHub's own
  * contribution greens, as the board is dark only.
+ * The tasks board (B-tasks): `well` is a column's ground between the page and its cards, `chip-on`
+ * a pressed filter button's fill, `lilac` Life Planner's dot (dark from the board; light is GitHub's
+ * purple, 5:1 on white, with `chip-on` GitHub's light green).
  */
 :root,
 [data-theme='dark'] {
@@ -32,6 +35,9 @@
   --mp-heat-2: #1b7a4e;
   --mp-heat-3: #33b371;
   --mp-heat-4: #5ee0a0;
+  --mp-well: #11161d;
+  --mp-chip-on: #12382a;
+  --mp-lilac: #a5a5ff;
 }
 
 [data-theme='light'] {
@@ -55,6 +61,9 @@
   --mp-heat-2: #40c463;
   --mp-heat-3: #30a14e;
   --mp-heat-4: #216e39;
+  --mp-well: #eef1f5;
+  --mp-chip-on: #dafbe1;
+  --mp-lilac: #8250df;
 }
 
 /* Paper is always light (MP-CV-15): the light theme's values, word for word (a test compares). */
@@ -81,5 +90,8 @@
     --mp-heat-2: #40c463;
     --mp-heat-3: #30a14e;
     --mp-heat-4: #216e39;
+    --mp-well: #eef1f5;
+    --mp-chip-on: #dafbe1;
+    --mp-lilac: #8250df;
   }
 }

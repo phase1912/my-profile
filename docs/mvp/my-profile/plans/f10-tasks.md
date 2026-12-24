@@ -1,6 +1,6 @@
 # Tasks and writing · f10 Tasks and bugs board
 
-**Status:** planned · **Epic PR:** — · **Inventory:** MP-TASKS-01, 03..11; MP-SHELL-04; MP-HOME-14 (`all tasks →`)
+**Status:** done · **Epic PR:** phase1912/my-profile#7 · **Inventory:** MP-TASKS-01, 03..11; MP-SHELL-04; MP-HOME-14 (`all tasks →`)
 
 ## What the person can do
 Anyone opening `now/` (or `/uk/now/`) sees the owner's public tasks and bugs on one board — next, in progress,
@@ -29,6 +29,10 @@ says when they were last refreshed. From the home page, `all tasks →` leads he
   pushed) so a link can be shared and a reload keeps it; unknown values are ignored. The tasks filters are the
   client script the repo's rules allow; without JavaScript every card shows and the filter bar is not drawn (no
   dead controls). Filtering is instant (nothing animates).
+- **Announced:** each filter change is announced to screen readers by a short polite status line ("showing 2 of
+  6 tasks"); the first load is not announced. The filter bar takes its place from the first paint when JavaScript
+  runs, so the board never jumps (code review, 2026-12-24).
+- **Zero tasks:** a feed with no task still builds the board; its three columns say "nothing here yet".
 - **Empty states:** a column with nothing under the current filters says so ("nothing here for this filter";
   with no filter, "nothing here yet"), in both languages.
 - **Card:** app, kind, title, note — title and note in Ukrainian on `/uk/now/` when the feed has them, otherwise as
@@ -55,8 +59,8 @@ None.
   `/now/` only when the build has a feed.
 
 ## Steps
-- [ ] page, board and cards · - [ ] filters and the address · - [ ] nav and `all tasks →` · - [ ] Ukrainian
-- [ ] a test per criterion · - [ ] docs
+- [x] page, board and cards · - [x] filters and the address · - [x] nav and `all tasks →` · - [x] Ukrainian
+- [x] a test per criterion · - [x] docs
 
 ## Acceptance criteria
 | # | Given | When | Then | Items |
@@ -82,9 +86,17 @@ None.
 - None open; the report-a-bug button stays out until there is a back end.
 
 ## Review
-—
+- Design (2026-12-24): matches `B-tasks` by measurement; 1 minor — the intro's wording — restored to the board's.
+  The 44 px filter buttons (board 40) and the CV-style `updated` line are intended.
+- Code (2026-12-24): 1 major — filter changes were not announced to screen readers — fixed with a polite status
+  line; minor: the filter bar's layout shift, a re-parsed query in the click handler, a mislabelled test id, the
+  smoke script's uncaught throw, `getFeed()` re-reads, the zero-task feed untested — all fixed. Re-check:
+  `differences: 0`.
 
 ## Log
 | Date | From → to | Why |
 |---|---|---|
 | 2026-12-24 | todo → planned | epic 3 started |
+| 2026-12-24 | planned → building | issue #6, PR #7 |
+| 2026-12-24 | verifying → building | code review: no live region |
+| 2026-12-24 | building → done | re-check clean |

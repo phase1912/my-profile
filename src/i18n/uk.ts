@@ -170,6 +170,7 @@ export const uk: Dictionary = {
     tasks: {
       prompt: 'issues --open',
       label: 'Публічні задачі',
+      all: 'усі задачі →',
       status: {
         'in-progress': 'у роботі',
         next: 'далі',
@@ -248,6 +249,36 @@ export const uk: Dictionary = {
           names.map((name, i) => (i === 0 ? name : name.toLocaleLowerCase('uk'))).join(', '),
       },
     },
+  },
+  now: {
+    title: 'Задачі й помилки — Богдан Ражик',
+    description:
+      'Публічні задачі й помилки в застосунках Богдана Ражика: що далі, що в роботі та що вже зроблено.',
+    prompt: 'issues --public',
+    heading: 'Задачі й помилки',
+    intro:
+      'Над чим я працюю в своїх застосунках — просто з мого трекера задач. Знайшли помилку? Повідомте мені — вона з’явиться тут, щойно я за неї візьмуся.',
+    boardLabel: 'Задачі за станом',
+    filters: {
+      app: 'Застосунок',
+      kind: 'Тип',
+      apps: {
+        all: 'усі застосунки',
+        'budget-planner': 'budget planner',
+        'life-planner': 'life planner',
+        accounts: 'accounts',
+      },
+      kinds: { all: 'усе', feature: 'функції', bug: 'помилки' },
+    },
+    columns: { next: 'далі', 'in-progress': 'у роботі', done: 'готово' },
+    kinds: { feature: 'функція', bug: 'помилка' },
+    statusPlain: 'Показано {shown} із {total} задач',
+    statusFiltered: 'Показано {shown} із {total} задач: {filter}',
+    emptyPlain: 'тут поки нічого',
+    emptyFiltered: 'тут нічого за цим фільтром',
+    caption:
+      'Задачі беруться з мого трекера: тут з’являються лише ті, які я позначив як публічні, а сторінка перебудовується разом із сайтом.',
+    updated: (date: string): string => `оновлено ${date}`,
   },
   notFound: {
     title: 'Сторінку не знайдено — Богдан Ражик',

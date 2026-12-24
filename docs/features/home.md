@@ -114,7 +114,10 @@ or tasks, never zeros or sample data — and the page ends with the projects.
   filters name it). On `/uk/` a task shows `titleUk` when the feed has it, otherwise its title as
   written, marked `lang="en"`. A long word in a title (a path, an identifier) breaks anywhere
   (`wrap-anywhere`) rather than push the page sideways. A feed with no open and no closed task leaves the preview out; the
-  heatmap stays. The board's `all tasks →` appears when the tasks page exists (f10).
+  heatmap stays. `all tasks →` (`home.tasks.all`, `data-testid="all-tasks"`) stands at the right
+  of the `$ issues --open` prompt, a 44 px target in the page's language (`/now/` or `/uk/now/`,
+  `docs/features/tasks.md`): the card exists only with a feed and so does the board, so the link
+  never leads to the 404 page.
 
 ## Words
 
@@ -128,6 +131,8 @@ words are under `person` and `hero`; Ukrainian plurals come from `pluralUk`.
   range and the phone's 13 weeks), 40- and 60-week feeds and the 53-week cap, the feed's day
   across midnight, the labels and summaries in both languages.
 - `tests/tasks.test.ts` — the preview's order and fill-in, `✓ fixed`, the titles' language.
+- `all tasks →` is asserted in `tests/home.test.ts` and `e2e/home-feed.spec.ts` (present with a
+  feed, absent without).
 - `tests/home.test.ts` — the components rendered by Astro's container API with
   `tests/fixtures/feed-home.json` (the board's own day counts, made-up tasks) and with no feed;
   the `me.ts` facts against the CV and the projects, the code card's wrapping; the paragraph and

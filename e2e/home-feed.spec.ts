@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { wordsFor, type Locale } from '../src/i18n';
+import { pathIn, wordsFor, type Locale } from '../src/i18n';
 import { feedDay, getFeed, type Feed } from '../src/lib/feed';
 import {
   calendarDay,
@@ -126,7 +126,7 @@ test('MP-HOME-12 MP-HOME-13 MP-HOME-18 a valid feed draws a cell per day in five
   );
 });
 
-test('MP-HOME-14 up to four tasks in the stated order with status and app; no all tasks → (criterion 7)', async ({
+test('MP-HOME-14 up to four tasks in the stated order with status and app, and all tasks → (criterion 7)', async ({
   page,
 }) => {
   test.setTimeout(90_000);
@@ -162,8 +162,8 @@ test('MP-HOME-14 up to four tasks in the stated order with status and app; no al
       await expect(rows.nth(index).getByTestId('task-status')).toHaveCSS('color', colour);
     }
     await expect(rows.nth(3).getByTestId('task-title')).toHaveCSS('color', COLOURS.darkMuted);
-    await expect(tasks.getByRole('link')).toHaveCount(0);
-    await expect(page.locator('a[href*="/now"]')).toHaveCount(0);
+    await expect(tasks.getByRole('link')).toHaveText(words.all);
+    await expect(tasks.getByRole('link')).toHaveAttribute('href', pathIn('/now/', locale));
   }
 });
 
@@ -184,6 +184,7 @@ test('MP-HOME-12 MP-HOME-13 MP-HOME-14 no feed: no activity block, no tasks, no 
     await expect(page.getByTestId('code-card')).toBeVisible();
     await expect(page.getByTestId('home-projects').locator('article')).toHaveCount(3);
     await expect(page.getByTestId('footer')).toBeVisible();
+    await expect(page.locator('a[href*="/now"]'), `${path} links to no board`).toHaveCount(0);
     await expect(page.locator('main > section').last()).toHaveAttribute('id', 'projects');
     expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0);
   }

@@ -1,0 +1,69 @@
+---
+/**
+ * One task card of the board (MP-TASKS-06), as B-tasks draws it: the app with its dot, the
+ * kind as a pill (a bug in the keyword colour), the title and, when the task has one, its
+ * note. Title and note are Ukrainian on `/uk/now/` when the feed has them, otherwise as written
+ * and marked English; a long word (a path, an identifier) breaks rather than push the page
+ * sideways. `data-app` and `data-kind` are what the filters script reads.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { FeedTask } from '../../lib/feed';
+import { taskNote, taskTitle } from '../../lib/tasks';
+import { typeset } from '../../lib/typeset';
+
+interface Props {
+  locale: Locale;
+  task: FeedTask;
+}
+
+const { locale, task } = Astro.props;
+const t = wordsFor(locale);
+const title = taskTitle(task, locale);
+const note = taskNote(task, locale);
+const DOTS: Record<FeedTask['app'], string> = {
+  'budget-planner': 'bg-accent',
+  'life-planner': 'bg-lilac',
+  accounts: 'bg-tech',
+};
+const PILLS: Record<FeedTask['kind'], string> = {
+  feature: 'border-muted text-muted',
+  bug: 'border-keyword text-keyword',
+};
+---
+
+<article
+  class="min-w-0 rounded-xl border border-line bg-surface p-4"
+  data-card
+  data-app={task.app}
+  data-kind={task.kind}
+  data-testid="board-card"
+>
+  <div class="flex flex-wrap items-center gap-2 font-mono text-xs leading-normal">
+    <span class="inline-flex items-center gap-1.5 text-text-soft" data-testid="card-app">
+      <span class:list={['size-dot-sm rounded-full', DOTS[task.app]]} aria-hidden="true"></span>
+      {t.now.filters.apps[task.app]}
+    </span>
+    <span
+      class:list={['rounded-full border px-2 py-0.5', PILLS[task.kind]]}
+      data-testid="card-kind"
+    >
+      {t.now.kinds[task.kind]}
+    </span>
+  </div>
+  <h3
+    class="mt-2.5 mb-0 text-base leading-card-title font-semibold wrap-anywhere"
+    lang={locale === title.lang ? undefined : title.lang}
+    data-testid="card-title"
+  >
+    {typeset(title.text)}
+  </h3>
+  {note && (
+    <p
+      class="mt-1.5 mb-0 text-sm leading-compact text-muted wrap-anywhere"
+      lang={locale === note.lang ? undefined : note.lang}
+      data-testid="card-note"
+    >
+      {typeset(note.text)}
+    </p>
+  )}
+</article>

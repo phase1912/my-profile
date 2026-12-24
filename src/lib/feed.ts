@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { z } from 'astro/zod';
 
 /**
@@ -200,20 +200,37 @@ export function feedFile(env: Record<string, string | undefined> = process.env):
 const isMissing = (error: unknown): boolean =>
   error instanceof Error && 'code' in error && error.code === 'ENOENT';
 
+/** The feeds this process has read, by file; reused while the file's size and time are the same. */
+const cache = new Map<string, { stamp: string; feed: Feed }>();
+
 /**
  * The feed for the pages (f8, f10), parsed and typed, or `null` when there is none yet (no
  * feed published, or `npm run feed:pull` not run): the blocks that need it are then not drawn,
  * never filled with zeros or sample data. A file that is not JSON or breaks the schema throws,
  * naming the file and the field, so the build fails. Paths are relative to the working folder.
+ * The header, the home page and the board all ask for it on every page: a file is read and
+ * checked once while its size and modification time stay the same, so every page of one build
+ * sees the same answer.
  */
 export function getFeed(file: string = feedFile()): Feed | null {
-  let text: string;
+  let stamp: string;
   try {
-    text = readFileSync(file, 'utf8');
+    const info = statSync(file);
+    stamp = `${info.size}:${info.mtimeMs}`;
   } catch (error) {
     if (isMissing(error)) return null;
     throw error;
   }
+  const known = cache.get(file);
+  if (known?.stamp === stamp) return known.feed;
+  const feed = readFeed(file);
+  cache.set(file, { stamp, feed });
+  return feed;
+}
+
+/** Reads and validates one feed file; a file that vanishes meanwhile throws like any read error. */
+function readFeed(file: string): Feed {
+  const text = readFileSync(file, 'utf8');
   let data: unknown;
   try {
     data = JSON.parse(text);

@@ -204,3 +204,13 @@ Decided by me for f9 (2026-12-24), to revisit:
   not read as "in both stores" while the iPhone version is in review.
 - The legal page's two cards stretch to half the width each (the board's grid does the same once the Accounts card is
   cut); the full footer stays on this page too.
+
+Decided by me for f10 (2026-12-24), to revisit:
+- The tasks board is built only when the build has a feed: no `now/` in the header, no `all tasks →`, and `/now/`
+  answers the 404 page without one; a feed with no task builds the board with three "nothing here yet" columns.
+- The filters are kept in the address (replaced, not pushed); without JavaScript every card shows and no filter bar
+  is drawn; each change is announced by a polite status line.
+- Filter buttons are 44 px tall (the board draws 40) for the touch-target rule; the `updated` line sits like the CV
+  page's; light-theme values of the new `well`, `chip-on` and `lilac` tokens are mine.
+- The intro keeps the board's "Found a bug? Tell me — it will show up here once I pick it up." with no button: the
+  footer e-mail is the way to tell (report a bug stays later).

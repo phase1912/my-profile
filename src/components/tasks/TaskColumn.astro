@@ -1,0 +1,52 @@
+---
+/**
+ * One column of the board (MP-TASKS-05, -07): its dot and name, its count (the filters script
+ * keeps it equal to the cards shown) and its cards in the order `boardColumns` gave. A column
+ * with no task at all says `nothing here yet` in the page itself; the script shows the same
+ * line, or `nothing here for this filter`, whenever the filters leave it empty.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { BoardColumn } from '../../lib/board';
+import TaskCard from './TaskCard.astro';
+
+interface Props {
+  locale: Locale;
+  column: BoardColumn;
+}
+
+const { locale, column } = Astro.props;
+const t = wordsFor(locale).now;
+const DOTS = { next: 'bg-progress', 'in-progress': 'bg-accent', done: 'bg-muted' } as const;
+const headingId = `board-${column.status}`;
+---
+
+<section
+  class="min-w-0 flex-board-col rounded-card border border-line bg-well p-4"
+  aria-labelledby={headingId}
+  data-column={column.status}
+  data-testid={`column-${column.status}`}
+>
+  <h2
+    id={headingId}
+    class="mt-0 mb-3.5 flex items-center gap-2.5 font-mono text-sm leading-normal font-medium"
+  >
+    <span class:list={['size-dot rounded-full', DOTS[column.status]]} aria-hidden="true"></span>
+    {t.columns[column.status]}
+    <span class="ml-auto text-muted" data-count data-testid="column-count">
+      {column.tasks.length}
+    </span>
+  </h2>
+  <div class="flex flex-col gap-2.5">
+    {column.tasks.map((task) => (
+      <TaskCard locale={locale} task={task} />
+    ))}
+    <p
+      class="m-0 font-mono text-caption leading-normal text-muted"
+      data-empty
+      data-testid="column-empty"
+      hidden={column.tasks.length > 0}
+    >
+      {t.emptyPlain}
+    </p>
+  </div>
+</section>

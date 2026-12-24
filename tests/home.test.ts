@@ -97,7 +97,7 @@ describe('criterion 6 · MP-HOME-12, -13, -18 · a valid feed draws the activity
 });
 
 describe('criterion 7 · MP-HOME-14 · the tasks preview', () => {
-  it('lists four tasks in order with their status and app, and no `all tasks →`', async () => {
+  it('lists four tasks in order with their status and app, and `all tasks →` to the board', async () => {
     const html = await render('en', fixture());
     expect(texts(html, 'task-title')).toEqual([
       'Test fixture: a newer task in progress',
@@ -112,8 +112,8 @@ describe('criterion 7 · MP-HOME-14 · the tasks preview', () => {
       'life planner',
       'life planner',
     ]);
-    expect(html).not.toMatch(/all tasks/);
-    expect(html).not.toMatch(/href="\/now\//);
+    expect(texts(html, 'all-tasks')).toEqual(['all tasks →']);
+    expect(html).toMatch(/<a href="\/now\/"[^>]*data-testid="all-tasks"/);
   });
 });
 
@@ -154,6 +154,8 @@ describe('criterion 11 · MP-HOME-01..18 · the Ukrainian home', () => {
       'Тестові дані: нещодавно виправлена помилка',
     ]);
     expect(html).toMatch(/lang="en" data-testid="task-title">Test fixture: an older/);
+    expect(texts(html, 'all-tasks')).toEqual(['усі задачі →']);
+    expect(html).toMatch(/<a href="\/uk\/now\/"[^>]*data-testid="all-tasks"/);
     expect(html).toContain(uk.sections.projects);
     expect(html).toContain(uk.sections.activity);
   });

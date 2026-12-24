@@ -9,7 +9,8 @@
  * the marker that stores the choice; a page without a twin links the other language's home.
  */
 import { homeOf, locales, pathIn, wordsFor, type Locale } from '../i18n';
-import { isCurrentSection, readySections } from '../config/nav';
+import { isCurrentSection, navSections, readySections } from '../config/nav';
+import { getFeed } from '../lib/feed';
 import { markedHref } from '../scripts/storage';
 import PhoneMenu from './PhoneMenu.astro';
 
@@ -22,7 +23,7 @@ interface Props {
 
 const { locale, self, twin } = Astro.props;
 const t = wordsFor(locale);
-const sections = readySections();
+const sections = readySections(navSections, getFeed() !== null);
 const other: Locale = locale === 'en' ? 'uk' : 'en';
 const hrefFor = (code: Locale): string =>
   markedHref((code === locale ? self : twin) ?? homeOf(code), code);

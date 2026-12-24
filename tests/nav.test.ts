@@ -6,7 +6,19 @@ const projects = navSections.find((section) => section.id === 'projects');
 
 describe('nav', () => {
   it('shows the sections whose page is built: projects/ since f7, cv/ since f4', () => {
-    expect(readySections().map((section) => section.id)).toEqual(['projects', 'cv']);
+    expect(readySections(navSections, false).map((section) => section.id)).toEqual([
+      'projects',
+      'cv',
+    ]);
+  });
+
+  it('MP-SHELL-04 shows now/ exactly when the build has a feed, between projects/ and cv/', () => {
+    expect(readySections(navSections, true).map((section) => section.id)).toEqual([
+      'projects',
+      'now',
+      'cv',
+    ]);
+    expect(readySections().map((section) => section.id)).not.toContain('now');
   });
 
   it('shows only ready sections, in order', () => {

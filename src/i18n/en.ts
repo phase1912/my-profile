@@ -165,6 +165,8 @@ export const en = {
     tasks: {
       prompt: 'issues --open',
       label: 'Public tasks',
+      /** The link to the tasks board (MP-HOME-14), drawn only when the board is built. */
+      all: 'all tasks →',
       /** A task's status line; a closed task is `✓ done`, a closed bug `✓ fixed`. */
       status: {
         'in-progress': 'in progress',
@@ -262,6 +264,43 @@ export const en = {
         value: (names: readonly string[]): string => names.join(', '),
       },
     },
+  },
+  /**
+   * The tasks board (MP-TASKS-01..11): `prompt` is a command and the filter buttons' app names
+   * are the same as the home's task rows, both the same in every language.
+   */
+  now: {
+    title: 'Tasks & bugs — Bohdan Razhyk',
+    description:
+      "The public tasks and bugs of Bohdan Razhyk's apps: what is next, what is in progress and what is done.",
+    prompt: 'issues --public',
+    heading: 'Tasks & bugs',
+    intro:
+      'What I am working on across my apps, straight from my task tracker. Found a bug? Tell me — it will show up here once I pick it up.',
+    boardLabel: 'Tasks by status',
+    filters: {
+      app: 'App',
+      kind: 'Kind',
+      apps: {
+        all: 'all apps',
+        'budget-planner': 'budget planner',
+        'life-planner': 'life planner',
+        accounts: 'accounts',
+      },
+      kinds: { all: 'everything', feature: 'features', bug: 'bugs' },
+    },
+    columns: { next: 'next', 'in-progress': 'in progress', done: 'done' },
+    /** A card's kind pill. */
+    kinds: { feature: 'feature', bug: 'bug' },
+    /** An empty column: with no filter, and under a filter. */
+    /** The screen-reader summary after a filter changes: `{shown}`, `{total}`, `{filter}` are filled in by the script. */
+    statusPlain: 'Showing {shown} of {total} tasks',
+    statusFiltered: 'Showing {shown} of {total} tasks: {filter}',
+    emptyPlain: 'nothing here yet',
+    emptyFiltered: 'nothing here for this filter',
+    caption:
+      'Tasks come from my tracker: only the ones I mark as public appear here, and the page rebuilds with the site.',
+    updated: (date: string): string => `updated ${date}`,
   },
   notFound: {
     title: 'Page not found — Bohdan Razhyk',

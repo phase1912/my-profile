@@ -41,7 +41,8 @@ items:
     data: have
     decision: build
     decided: ""
-    status: todo
+    status: verified
+    test: e2e/tasks-site.spec.ts
     note: ""
   - id: MP-SHELL-05
     kind: control

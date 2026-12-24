@@ -248,9 +248,10 @@ test('activity from the feed', async ({ page }) => {
       const title = squash(await rows.nth(index).getByTestId('task-title').innerText());
       expect(title, `task ${index + 1}`).toBe(taskTitle(task, locale).text);
     }
-    // The tasks page does not exist yet: no link to it, nothing named "all tasks".
-    await expect(page.locator('main a[href$="/tasks/"], main a[href$="/tasks"]')).toHaveCount(0);
-    expect(squash(await page.locator('main').innerText())).not.toMatch(/all tasks|усі завдання/i);
+    // The tasks board exists with a feed (f10): the card links to it in the page's language.
+    const link = page.getByTestId('tasks').getByRole('link');
+    await expect(link).toHaveText(wordsFor(locale).home.tasks.all);
+    await expect(link).toHaveAttribute('href', locale === 'uk' ? '/uk/now/' : '/now/');
   }
 });
 
@@ -267,7 +268,8 @@ test('no feed, no fake numbers', async ({ page }) => {
     const main = squash(await page.locator('main').innerText());
     expect(main).not.toContain(words.sections.activity);
     expect(main).not.toContain(words.activity.counts.commits);
-    expect(main).not.toMatch(/issues --open|git log/);
+    expect(main).not.toMatch(/issues --open|git log|all tasks|усі задачі/);
+    await expect(page.locator('a[href*="/now"]')).toHaveCount(0);
     expect(main, 'no zero count anywhere').not.toMatch(
       /(^|\s)0 (commits|коміт|pull|пул|active|актив)/,
     );

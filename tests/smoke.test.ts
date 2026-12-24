@@ -118,3 +118,43 @@ describe('smoke test', () => {
     expect(run.output).toContain('/cv/cv-bohdan-razhyk-uk.pdf: status 404, expected 200');
   });
 });
+
+describe('smoke test, the tasks board', () => {
+  it('expects the tasks board exactly when the home links to it (MP-TASKS-09, f10)', async () => {
+    const link = '<a href="/now/">now/</a>';
+    const board = { 'now/index.html': '<div data-testid="board"></div>' };
+    const ukBoard = { 'uk/now/index.html': '<div data-testid="board"></div>' };
+    const withBoard = await smoke({
+      ...SITE,
+      'index.html': `<h1>Bohdan Razhyk</h1>${EMAIL}${link}`,
+      ...board,
+      ...ukBoard,
+    });
+    expect(withBoard.output).toContain('smoke passed');
+    expect(withBoard.output).toContain('15 pages');
+    const lost = await smoke({ ...SITE, 'index.html': `<h1>Bohdan Razhyk</h1>${EMAIL}${link}` });
+    expect(lost.status).toBe(1);
+    expect(lost.output).toContain('/now/: status 404, expected 200');
+    const leaked = await smoke({ ...SITE, ...board });
+    expect(leaked.status).toBe(1);
+    expect(leaked.output).toContain('/now/: status 200, expected 404');
+  });
+
+  it('reports a home page that cannot be fetched as a failure line, not a crash', async () => {
+    const site = await startStaticSite(folderWith(SITE));
+    await site.close();
+    const run = await new Promise<{ status: number | null; output: string }>((done) => {
+      const child = spawn(process.execPath, ['scripts/smoke.mjs', site.url], {
+        env: { ...process.env, SMOKE_RETRY_MS: '1' },
+      });
+      let output = '';
+      child.stdout.on('data', (chunk: Buffer) => (output += chunk.toString()));
+      child.stderr.on('data', (chunk: Buffer) => (output += chunk.toString()));
+      child.on('close', (status) => done({ status, output }));
+    });
+    expect(run.status).toBe(1);
+    expect(run.output).toMatch(/^\/: the request failed/m);
+    expect(run.output).toContain('smoke failed');
+    expect(run.output).not.toContain('at async');
+  });
+});

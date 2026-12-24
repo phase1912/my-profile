@@ -1,7 +1,7 @@
 # Epic · Tasks and writing
 
 **Level:** epic (3 of 3) · **Status:** building · **Issue:** phase1912/my-profile#6 · **Branch:** `feature/my-profile-now-writing` (cut
-from `main` after epic 2 merged, 2026-12-24) · **PR:** — ·
+from `main` after epic 2 merged, 2026-12-24) · **PR:** phase1912/my-profile#7 (draft) ·
 **Progress page:** https://claude.ai/artifact/3m7ABqAhhDSfiBuVoVoJhG
 
 ## What a person gets
@@ -20,7 +20,7 @@ then nothing about writing is shown.
 ## Features, in order
 | # | Feature | Source ids | Plan | Status |
 |---|---|---|---|---|
-| 10 | Tasks and bugs board with filters | MP-TASKS-01, 03..11; MP-SHELL `now/`; MP-HOME-14 (`all tasks →`) | `plans/f10-tasks.md` | planned |
+| 10 | Tasks and bugs board with filters | MP-TASKS-01, 03..11; MP-SHELL `now/`; MP-HOME-14 (`all tasks →`) | `plans/f10-tasks.md` | done |
 | 11 | Post template, writing index, RSS (hidden until the first post; the index drawn on the canvas first) | MP-POST-01..10, MP-WRITING-01, MP-SHELL `writing/`, MP-HOME-15/16 | `plans/f11-writing.md` | todo |
 
 Order: the board first (its data exists and it fills the last nav gap the feed can fill); writing second, since
