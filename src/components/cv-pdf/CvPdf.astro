@@ -1,0 +1,109 @@
+---
+/**
+ * The print template of the CV as an A4 PDF (f5, MP-PDF-01..03, -06, -08), one per language:
+ * a whole document of its own — no site header, footer, theme or script — in the layout of
+ * the owner's original CV: the tracked name, the serif title, the contacts line (never a
+ * phone: the private copy adds it while printing, MP-PDF-05), then Summary, Hard skills,
+ * Languages, Work experience and Education, with 1 pt rules where the original draws them.
+ * The name is a paragraph, so the PDF's bookmarks start at the sections. Not linked and
+ * `noindex`; the build prints it to `dist/cv/` and deletes it.
+ */
+import '../../styles/cv-pdf.css';
+import { wordsFor, type Locale } from '../../i18n';
+import type { Cv } from '../../lib/cv';
+import {
+  pdfContacts,
+  pdfEducationParts,
+  pdfLanguages,
+  pdfPeriod,
+  pdfSkillLines,
+} from '../../lib/cv-pdf';
+import CvPdfJob from './CvPdfJob.astro';
+import CvPdfSegments from './CvPdfSegments.astro';
+
+interface Props {
+  locale: Locale;
+  cv: Cv;
+  /** The site's public address (SITE_URL), or undefined for a build that has none. */
+  siteUrl: string | undefined;
+}
+
+const { locale, cv, siteUrl } = Astro.props;
+const t = wordsFor(locale).cv;
+const words = t.pdf;
+const contacts = pdfContacts(cv, siteUrl);
+const skills = pdfSkillLines(cv, words.frameworks);
+const schools = cv.education.map((item) => ({
+  institution: item.institution,
+  location: item.location,
+  parts: pdfEducationParts(item, words.degree).map((text) => ({ text })),
+  period: pdfPeriod(item.startDate, item.endDate, words.present),
+}));
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content={cv.basics.name} />
+    <title>{t.title}</title>
+  </head>
+  <body class="pdf">
+    <p class="pdf-name">{cv.basics.name}</p>
+    <p class="pdf-title">{cv.basics.label}</p>
+    <p class="pdf-contacts" data-pdf-contacts>
+      <CvPdfSegments parts={contacts} />
+    </p>
+
+    <div class="pdf-keep">
+      <h2 class="pdf-sec pdf-sec-first">{words.sections.summary}</h2>
+      <p class="pdf-summary">{cv.basics.summary}</p>
+    </div>
+    <hr class="pdf-rule pdf-rule-tight" />
+
+    <div class="pdf-keep">
+      <h2 class="pdf-sec">{words.sections.skills}</h2>
+      <div class="pdf-after-head pdf-skills">
+        {skills.map((line) => (
+          <p>
+            <b>{line.label}:</b> {line.keywords.join(', ')}
+          </p>
+        ))}
+      </div>
+    </div>
+
+    <div class="pdf-keep">
+      <h2 class="pdf-sec">{words.sections.languages}</h2>
+      <p class="pdf-after-head pdf-languages">{pdfLanguages(cv)}</p>
+    </div>
+    <hr class="pdf-rule" />
+
+    {cv.work.map((job, index) => (
+      <CvPdfJob
+        locale={locale}
+        job={job}
+        heading={index === 0 ? words.sections.experience : undefined}
+      />
+    ))}
+    <hr class="pdf-rule" />
+
+    <div class="pdf-schools">
+      {schools.map((item, index) => (
+        <div class="pdf-school" data-pdf-school>
+          {index === 0 && <h2 class="pdf-sec">{words.sections.education}</h2>}
+          <p class:list={['pdf-edu', index === 0 && 'pdf-after-head']}>
+            <span>{item.institution}</span>
+            <span>{item.location}</span>
+          </p>
+          <p class="pdf-edu">
+            <span>
+              <CvPdfSegments parts={item.parts} />
+            </span>
+            <span>{item.period}</span>
+          </p>
+        </div>
+      ))}
+    </div>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "my-profile-deploy-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The Cloudflare CLI the deploy job alone installs (npm ci --ignore-scripts), locked here so no other job carries it.",
+  "license": "MIT",
+  "dependencies": {
+    "wrangler": "4.177.0"
+  }
+}

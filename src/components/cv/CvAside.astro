@@ -1,0 +1,93 @@
+---
+/**
+ * The CV's side column (MP-CV-08, -09, -10, -11): skills by group, education, languages and
+ * the note about the PDF and the phone. Cards from 768 px (B-cv-desktop), open sections on a
+ * phone (B-cv-phone, where the languages read two to a line). An education entry's title is
+ * the institution and the area; its muted line the degree, period, place and note. Dates are
+ * worded per language; stored text keeps its case. Paper never splits an entry, and skips the
+ * note, which speaks about the screen.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { Cv } from '../../lib/cv';
+import { formatPeriod } from '../../lib/cv-format';
+import CvSection from './CvSection.astro';
+
+interface Props {
+  locale: Locale;
+  cv: Cv;
+}
+
+const { locale, cv } = Astro.props;
+const t = wordsFor(locale);
+const educationLine = (entry: Cv['education'][number]): string =>
+  [
+    entry.studyType,
+    formatPeriod(entry.startDate, entry.endDate, t.cv.present),
+    entry.location,
+    entry.x?.note,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+---
+
+<CvSection locale={locale} id="skills">
+  <dl class="m-0 flex flex-col gap-2.5 text-sm leading-compact md:gap-3">
+    {cv.skills.map((group) => (
+      <div class="print:break-inside-avoid" data-testid={`cv-skill-${group.id}`}>
+        <dt class="font-semibold">{group.name}</dt>
+        <dd class="m-0 text-text-soft md:mt-0.5">{group.keywords.join(', ')}</dd>
+      </div>
+    ))}
+  </dl>
+</CvSection>
+
+<CvSection locale={locale} id="education">
+  <div class="flex flex-col gap-3.5 text-small leading-list">
+    {cv.education.map((entry) => (
+      <div class="print:break-inside-avoid" data-testid="cv-education-entry">
+        <h3 class="m-0 text-small leading-list font-semibold" data-testid="cv-education-title">
+          {entry.institution} — {entry.area}
+        </h3>
+        <p class="m-0 text-sm text-muted md:mt-0.5" data-testid="cv-education-line">
+          {educationLine(entry)}
+        </p>
+      </div>
+    ))}
+  </div>
+</CvSection>
+
+<CvSection locale={locale} id="languages">
+  <dl class="m-0 text-small leading-relaxed text-text-soft md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-2.5 md:text-sm md:leading-normal md:text-text print:break-inside-avoid">
+    {cv.languages.map((language, index) => (
+      <div
+        class:list={[
+          'inline md:block',
+          { 'max-md:line-break-before': index > 0 && index % 2 === 0 },
+        ]}
+        data-testid={`cv-language-${language.x.code}`}
+      >
+        <dt class="inline md:block md:font-semibold">
+          {index % 2 === 1 && (
+            <span class="md:hidden" aria-hidden="true">
+              {' · '}
+            </span>
+          )}
+          {language.language}
+        </dt>
+        <dd class="m-0 inline md:block md:text-muted">
+          <span class="md:hidden" aria-hidden="true">
+            {' — '}
+          </span>
+          {language.fluency}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</CvSection>
+
+<p
+  class="m-0 mt-8 text-sm leading-body text-muted md:mt-0 md:px-1 print:hidden"
+  data-testid="cv-note"
+>
+  {t.cv.note}
+</p>

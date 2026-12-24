@@ -1,0 +1,14 @@
+id: MP-WRITING
+board: "not drawn (linked from MP-SHELL-05, MP-POST-05)"
+route: "/writing"
+epic: now-writing
+items:
+  - id: MP-WRITING-01
+    kind: block
+    what: "Writing index"
+    does: "all posts, newest first, with date and tags"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "list of posts; reachable once a post exists; drawn on the canvas before the build"

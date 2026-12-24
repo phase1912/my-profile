@@ -1,0 +1,49 @@
+---
+/**
+ * The whole CV page body (MP-CV-01..15): the header, then from 1024 px two columns as
+ * B-cv-desktop (summary and experience in the main column, skills, education, languages and
+ * the note beside them), one column below that, and the "updated" line from the data's
+ * `meta.lastModified` at the end, above the shared footer (decisions, card 5). Paper gets
+ * one column whatever the width.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { Cv as CvData } from '../../lib/cv';
+import { formatDay } from '../../lib/cv-format';
+import CvAside from './CvAside.astro';
+import CvExperience from './CvExperience.astro';
+import CvHeader from './CvHeader.astro';
+import CvSection from './CvSection.astro';
+
+interface Props {
+  locale: Locale;
+  cv: CvData;
+  today: Date;
+}
+
+const { locale, cv, today } = Astro.props;
+const t = wordsFor(locale);
+---
+
+<CvHeader locale={locale} cv={cv} today={today} />
+<div class="flex flex-col pb-8 md:gap-6 md:pb-10 lg:flex-row lg:items-start lg:gap-8 lg:pb-14 print:block print:pb-4">
+  <div class="flex min-w-0 flex-col md:gap-6 lg:flex-cv-main print:block">
+    <CvSection locale={locale} id="summary" phoneCard titleGap="mb-2">
+      <p
+        class="m-0 text-small leading-relaxed text-text-soft md:text-lead"
+        data-testid="cv-summary-text"
+      >
+        {cv.basics.summary}
+      </p>
+    </CvSection>
+    <CvExperience locale={locale} cv={cv} />
+  </div>
+  <div class="flex min-w-0 flex-col md:gap-6 lg:flex-cv-aside print:block">
+    <CvAside locale={locale} cv={cv} />
+  </div>
+</div>
+<p
+  class="m-0 pb-6 font-mono text-caption leading-normal text-muted md:text-right"
+  data-testid="cv-updated"
+>
+  {t.cv.updated(formatDay(cv.meta.lastModified))}
+</p>

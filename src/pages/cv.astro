@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Cv from '../components/cv/Cv.astro';
+import { wordsFor } from '../i18n';
+import { getCv } from '../lib/cv';
+
+const today = new Date();
+const t = wordsFor('en');
+---
+
+<Base locale="en" twin="/uk/cv/" title={t.cv.title} description={t.cv.description}>
+  <Cv locale="en" cv={getCv('en', today)} today={today} />
+</Base>

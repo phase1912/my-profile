@@ -1,0 +1,44 @@
+---
+/**
+ * The temporary home's hero, ported from the B-home board without the code card, the typing
+ * and the buttons (those arrive with epic 2): the photo, `$ whoami`, the name, the role and
+ * the introduction, in the page's language. The photo goes through Astro's image pipeline:
+ * a 96 px image (192 px for dense screens) with a 1 px border outside it, as drawn.
+ */
+import { Image } from 'astro:assets';
+import portrait from '../assets/bohdan.jpg';
+import { wordsFor, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = wordsFor(Astro.props.locale);
+---
+
+<section class="py-18" data-testid="hero">
+  <div class="flex items-center gap-5">
+    <Image
+      src={portrait}
+      alt={t.person.name}
+      width={96}
+      height={96}
+      densities={[1, 2]}
+      loading="eager"
+      fetchpriority="high"
+      class="box-content size-24 flex-none rounded-avatar border border-line object-cover"
+      data-testid="portrait"
+    />
+    <p class="m-0 font-mono text-lg leading-normal text-muted" data-testid="prompt">
+      <span class="text-accent">$ </span>
+      {t.hero.prompt}
+    </p>
+  </div>
+  <h1 class="mt-7 mb-0 text-display font-semibold">{t.person.name}</h1>
+  <p class="mt-3.5 mb-0 text-2xl leading-normal text-text-soft" data-testid="role">
+    {t.person.role}
+  </p>
+  <p class="mt-5.5 mb-0 max-w-intro text-lg leading-relaxed text-muted" data-testid="intro">
+    {t.hero.intro}
+  </p>
+</section>

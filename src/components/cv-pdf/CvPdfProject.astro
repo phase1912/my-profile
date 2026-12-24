@@ -1,0 +1,36 @@
+---
+/**
+ * One project in the PDF (MP-PDF-03, -06): its name with the note in brackets and
+ * "(current)" while it runs, the "Technologies:" line and every point. The whole block never
+ * splits across pages, as in the original CV.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { CvProject } from '../../lib/cv';
+
+interface Props {
+  locale: Locale;
+  project: CvProject;
+}
+
+const { locale, project } = Astro.props;
+const t = wordsFor(locale).cv.pdf;
+const name = [
+  project.name,
+  project.note && `(${project.note})`,
+  project.period === 'now' && t.current,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<div class="pdf-project" data-pdf-project={project.id}>
+  <h4 class="pdf-proj">{name}</h4>
+  <p class="pdf-tech">
+    <b>{t.technologies}</b> {project.technologies.join(', ')}
+  </p>
+  <ul class="pdf-points">
+    {project.highlights.map((point) => (
+      <li>{point}</li>
+    ))}
+  </ul>
+</div>

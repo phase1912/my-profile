@@ -1,0 +1,50 @@
+id: MP-STATUS
+board: "B-status"
+route: "/status"
+epic: later
+items:
+  - id: MP-STATUS-01
+    kind: block
+    what: "Overall banner: all systems operational, last check"
+    does: "summary of all services"
+    data: missing
+    decision: later
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "no monitoring yet; no fake data on the site"
+  - id: MP-STATUS-02
+    kind: block
+    what: "Service rows with 90-day bars and uptime"
+    does: "one bar per day; hover names the day"
+    data: missing
+    decision: later
+    decided: "owner 2026-12-23"
+    status: todo
+    note: ""
+  - id: MP-STATUS-03
+    kind: block
+    what: "Past incidents"
+    does: "incidents with time and outcome"
+    data: missing
+    decision: later
+    decided: "owner 2026-12-23"
+    status: todo
+    note: ""
+  - id: MP-STATUS-04
+    kind: state
+    what: "Sample-data label"
+    does: "drawn only for the design"
+    data: have
+    decision: later
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "design only"
+  - id: MP-STATUS-05
+    kind: rule
+    what: "Real checks"
+    does: "each service is checked and its history kept"
+    data: missing
+    decision: later
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "monitoring to be decided"

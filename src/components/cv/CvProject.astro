@@ -1,0 +1,63 @@
+---
+/**
+ * One project inside an employer (MP-CV-05): name with its note, its period (`now` or a
+ * year), the technologies on one line and every point. From 768 px it hangs on a 2 px rule,
+ * accent-coloured while the project runs, the period at the top right (B-cv-desktop); on a
+ * phone the period follows the name after one space, wrapping with it, accent-coloured while
+ * the project runs (B-cv-phone); the row takes the name's 15 px type, so a phone name line is
+ * 19 px as drawn. Paper never splits it across pages.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { CvProject } from '../../lib/cv';
+
+interface Props {
+  locale: Locale;
+  project: CvProject;
+}
+
+const { locale, project } = Astro.props;
+const t = wordsFor(locale);
+const running = project.period === 'now';
+const period = running ? t.cv.current : project.period;
+---
+
+<div
+  class:list={[
+    'mt-4 md:mt-4.5 md:border-l-2 md:border-solid md:pl-4 print:break-inside-avoid',
+    running ? 'md:border-accent' : 'md:border-line-strong',
+  ]}
+  data-testid={`cv-project-${project.id}`}
+>
+  <div
+    class="text-small leading-normal md:flex md:flex-wrap md:items-start md:justify-between md:gap-x-4 md:gap-y-1"
+    data-testid="cv-project-head"
+  >
+    <h4 class="m-0 inline text-small leading-normal font-semibold md:block md:text-lead">
+      {project.name}
+      {project.note && <span class="font-normal text-muted"> · {project.note}</span>}
+    </h4>
+    {period && ' '}
+    {period && (
+      <span
+        class:list={[
+          'font-mono text-micro leading-normal md:text-xs md:text-muted',
+          running ? 'text-accent' : 'text-muted',
+        ]}
+        data-testid="cv-project-period"
+      >
+        {period}
+      </span>
+    )}
+  </div>
+  <p
+    class="m-0 mt-1 font-mono text-micro leading-relaxed text-tech md:mt-1.5 md:text-xs"
+    data-testid="cv-technologies"
+  >
+    {project.technologies.join(' · ')}
+  </p>
+  <ul class="m-0 mt-1.5 list-disc pl-4 text-sm leading-compact text-text-soft md:mt-2 md:pl-4.5 md:text-small md:leading-relaxed">
+    {project.highlights.map((point) => (
+      <li>{point}</li>
+    ))}
+  </ul>
+</div>

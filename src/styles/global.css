@@ -1,0 +1,200 @@
+@import 'tailwindcss';
+
+/* Self-hosted fonts, only the subsets English and Ukrainian need (no requests to Google). */
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-400.css';
+@import '@fontsource/ibm-plex-sans/cyrillic-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-500.css';
+@import '@fontsource/ibm-plex-sans/cyrillic-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-600.css';
+@import '@fontsource/ibm-plex-sans/cyrillic-600.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-ext-400.css';
+@import '@fontsource/jetbrains-mono/cyrillic-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-ext-500.css';
+@import '@fontsource/jetbrains-mono/cyrillic-500.css';
+@import '@fontsource/jetbrains-mono/latin-700.css';
+@import '@fontsource/jetbrains-mono/latin-ext-700.css';
+@import '@fontsource/jetbrains-mono/cyrillic-700.css';
+
+/* Only the tokens below exist as colours: Tailwind's own palette is switched off. */
+@theme {
+  --color-*: initial;
+}
+
+/* The theme switches at run time, so utilities read the variables rather than copy them. */
+@theme inline {
+  --color-ground: var(--mp-ground);
+  --color-surface: var(--mp-surface);
+  --color-line: var(--mp-line);
+  --color-line-soft: var(--mp-line-soft);
+  --color-line-strong: var(--mp-line-strong);
+  --color-text: var(--mp-text);
+  --color-text-soft: var(--mp-text-soft);
+  --color-muted: var(--mp-muted);
+  --color-faint: var(--mp-faint);
+  --color-accent: var(--mp-accent);
+  --color-on-accent: var(--mp-on-accent);
+  --color-tech: var(--mp-tech);
+}
+
+/* Type, spacing and radii the boards use that Tailwind's scale lacks. */
+@theme {
+  --text-caption: 0.8125rem;
+  --text-small: 0.9375rem;
+  --text-display: clamp(2.75rem, 6vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --spacing-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --container-page: 75rem;
+  --container-intro: 35rem;
+  --radius-avatar: 1.25rem;
+  /* The CV (B-cv-desktop, B-cv-phone): the name, job and project titles, the stack lines. */
+  --text-cv-name: 3.25rem;
+  --text-cv-name--line-height: 1.05;
+  --text-cv-name--letter-spacing: -0.03em;
+  --text-cv-name-phone: 1.875rem;
+  --text-cv-name-phone--line-height: 1.1;
+  --text-cv-name-phone--letter-spacing: -0.03em;
+  --text-job: 1.375rem;
+  --text-lead: 1.0625rem;
+  --text-micro: 0.6875rem;
+  --leading-list: 1.45;
+  --leading-compact: 1.5;
+  --leading-body: 1.55;
+  --radius-avatar-phone: 1.125rem;
+  /* The boards set no line height: `leading-normal` is the browser's normal, not 1.5. */
+  --leading-normal: normal;
+  --leading-relaxed: 1.6;
+  --spacing-icon: 1.125rem;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* The footer's columns as the board lays them out: contact 2 1 280px, each app 1 1 200px. */
+@utility flex-contact {
+  flex: 2 1 17.5rem;
+}
+
+@utility flex-legal {
+  flex: 1 1 12.5rem;
+}
+
+/* The CV's two columns from 1024 px, as B-cv-desktop lays them out: 2 1 560px and 1 1 300px. */
+@utility flex-cv-main {
+  flex: 2 1 35rem;
+}
+
+@utility flex-cv-aside {
+  flex: 1 1 18.75rem;
+}
+
+/* Starts a new line inside running text: the phone CV's languages, two to a line. */
+@utility line-break-before {
+  &::before {
+    content: '\A';
+    white-space: pre;
+  }
+}
+
+/* The CV header from 768 px: the photo beside the prompt, name, role and years (B-cv-desktop). */
+@utility grid-cv-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+/*
+ * A 44 x 44 px touch target around a link drawn narrower (MP-SHELL-17): the box keeps the
+ * board's spacing and an invisible centred ::after takes the taps.
+ */
+@utility hit-area {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ground);
+    color: var(--color-text);
+    line-height: normal;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-ground);
+    color: var(--color-text);
+  }
+
+  a {
+    color: var(--color-text);
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* The theme button shows the theme it will switch to: sun while dark, moon while light. */
+  [data-theme='light'] .theme-icon-sun,
+  :root:not([data-theme='light']) .theme-icon-moon {
+    display: none;
+  }
+
+  /* The phone menu's summary shows a cross while its panel is open (MP-SHELL-11). */
+  details[open] > summary > .menu-icon-open,
+  details:not([open]) > summary > .menu-icon-close {
+    display: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/*
+ * Paper (MP-CV-15): the tokens turn light in tokens.css and components drop their chrome
+ * with `print:` classes. The page is white paper even with background graphics on: the
+ * inline `color-scheme` the theme script sets would keep the canvas dark, hence !important.
+ * A link marked `data-print-href` prints its address after its text; the address flows as
+ * text, whatever a utility such as `hit-area` put on that `::after`.
+ */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  :root {
+    color-scheme: light !important;
+  }
+
+  html,
+  body {
+    background-color: var(--mp-surface);
+  }
+
+  a[data-print-href]::after {
+    content: ' (' attr(data-print-href) ')';
+    position: static;
+    inset: auto;
+    transform: none;
+    width: auto;
+    height: auto;
+  }
+}

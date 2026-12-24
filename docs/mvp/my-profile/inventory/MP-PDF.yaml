@@ -1,0 +1,86 @@
+id: MP-PDF
+board: "PDF-1, PDF-2, PDF-3, PDF-4"
+route: "/cv/cv-bohdan-razhyk-<lang>.pdf"
+epic: foundation-cv
+review: {at: 2026-12-24, differences: 0}   # PDF follows the original CV where it differs from the artboards (decisions 2026-12-24)
+items:
+  - id: MP-PDF-01
+    kind: block
+    what: "A4 pages in the owner's original layout"
+    does: "centred tracked name, serif title, centred section heads, thick rules"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/cv-pdf.spec.ts
+    note: "source wins: the original CV PDF of 2026-03"
+  - id: MP-PDF-02
+    kind: text
+    what: "Contacts line without a phone"
+    does: "e-mail, LinkedIn, GitHub, site"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/cv-pdf.spec.ts
+    note: ""
+  - id: MP-PDF-03
+    kind: block
+    what: "Sections: summary, hard skills, languages, work experience, education"
+    does: "same content as the CV page"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/cv-pdf.spec.ts
+    note: ""
+  - id: MP-PDF-04
+    kind: rule
+    what: "Built at build time"
+    does: "the site's build prints the template with Playwright into en and uk PDFs"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/cv-pdf.spec.ts
+    note: ""
+  - id: MP-PDF-05
+    kind: rule
+    what: "Private copy with the phone"
+    does: "a local command builds the PDF with the phone from an untracked file; never committed"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/cv-pdf-private.spec.ts
+    note: ""
+  - id: MP-PDF-06
+    kind: rule
+    what: "Page breaks"
+    does: "a project's heading never ends a page alone; no line is cut"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/cv-pdf.spec.ts
+    note: ""
+  - id: MP-PDF-07
+    kind: control
+    what: "File names"
+    does: "cv-bohdan-razhyk-en.pdf and cv-bohdan-razhyk-uk.pdf"
+    data: have
+    decision: build
+    decided: ""
+    status: verified
+    test: e2e/cv-pdf.spec.ts
+    note: ""
+  - id: MP-PDF-08
+    kind: text
+    what: "Ukrainian PDF"
+    does: "the same layout with Ukrainian text"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: verified
+    test: e2e/cv-pdf.spec.ts
+    note: "I translate, the owner reads"

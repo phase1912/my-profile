@@ -1,0 +1,167 @@
+id: MP-HOME
+board: "B-home"
+route: "/"
+epic: home-projects-legal
+items:
+  - id: MP-HOME-01
+    kind: block
+    what: "Hero: photo, prompt, name, role, paragraph, buttons, code card"
+    does: "first screen of the site"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-HOME-02
+    kind: text
+    what: "Owner's photo"
+    does: "the portrait the owner gave, 96 px rounded"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: "photo given 2026-12-23"
+  - id: MP-HOME-03
+    kind: text
+    what: "Typing $ whoami with a blinking cursor"
+    does: "types once on load; with reduced motion the text is shown at once"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: "motion is a feature"
+  - id: MP-HOME-04
+    kind: text
+    what: "Name, role and paragraph rise in after the typing"
+    does: "fade and rise once; static with reduced motion"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-HOME-05
+    kind: control
+    what: "↓ cv.pdf"
+    does: "downloads the CV PDF in the page's language"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-HOME-06
+    kind: control
+    what: "cd projects/"
+    does: "scrolls to the projects section"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-HOME-07
+    kind: block
+    what: "Code card me.ts with the owner's facts"
+    does: "static facts: role, stack, experience, day job, own apps, country"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-HOME-08
+    kind: control
+    what: "ls projects/ →"
+    does: "opens the projects index"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-HOME-09
+    kind: block
+    what: "Budget Planner card: status, text, stack, links, two App Store screenshots"
+    does: "google play ↗ opens the store page; how it's built → opens its project page"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: "store images from the owner's folder"
+  - id: MP-HOME-10
+    kind: block
+    what: "Life Planner card with two phone screens"
+    does: "how it's built → opens its project page"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "real screenshots from the local Life Planner on demo data; the drawn mocks are not shipped"
+  - id: MP-HOME-11
+    kind: block
+    what: "Accounts row: status, text, stack"
+    does: "static"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-HOME-12
+    kind: block
+    what: "Commit heatmap since 2026-08-18 with day tooltips"
+    does: "one cell per day, colour by commits; hovering a cell names the day and count"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "JSON pushed nightly by a monorepo workflow (deploy key writes only to the site)"
+  - id: MP-HOME-13
+    kind: text
+    what: "Counts: commits, pull requests, active days"
+    does: "numbers from the same pipeline"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "same JSON as MP-HOME-12"
+  - id: MP-HOME-14
+    kind: block
+    what: "Open issues preview (4) and all tasks →"
+    does: "shows the latest public tasks; the link opens the tasks page"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "same JSON; issues labelled public"
+  - id: MP-HOME-15
+    kind: block
+    what: "Writing list (3 posts)"
+    does: "each row opens its post"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "no posts at launch: the section is hidden while there are none"
+  - id: MP-HOME-16
+    kind: state
+    what: "No posts yet"
+    does: "what the writing section shows with no posts"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "with no posts the section is not shown at all"
+  - id: MP-HOME-17
+    kind: rule
+    what: "Reduced motion"
+    does: "with prefers-reduced-motion no typing, rising or blinking"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-HOME-18
+    kind: text
+    what: "Caption: the code stays private, the counts are public"
+    does: "under the heatmap"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""

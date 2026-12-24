@@ -1,0 +1,58 @@
+/*
+ * Colour tokens of the Console design (direction B): dark from the B-home and B-cv-phone
+ * boards, light from B-cv-desktop. Inlined into <head> (src/scripts/head.ts) so the first
+ * paint has them; global.css maps them to Tailwind names (bg-ground, text-muted, border-line…).
+ * Only tokens a component uses are defined; a feature that needs another adds it in both themes.
+ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --mp-ground: #0d1117;
+  --mp-surface: #161b22;
+  --mp-line: #2a313c;
+  --mp-line-soft: #21262d;
+  --mp-line-strong: #3a424e;
+  --mp-text: #e6edf3;
+  --mp-text-soft: #c9d1d9;
+  --mp-muted: #9da7b3;
+  --mp-faint: #5c6773;
+  --mp-accent: #5ee0a0;
+  --mp-on-accent: #0d1117;
+  --mp-tech: #79b8ff;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --mp-ground: #f6f8fa;
+  --mp-surface: #ffffff;
+  --mp-line: #d0d7de;
+  --mp-line-soft: #eaeef2;
+  --mp-line-strong: #d0d7de;
+  --mp-text: #1f2328;
+  --mp-text-soft: #3d444d;
+  --mp-muted: #59636e;
+  --mp-faint: #8c959f;
+  --mp-accent: #1a7f37;
+  --mp-on-accent: #ffffff;
+  --mp-tech: #0969da;
+}
+
+/* Paper is always light (MP-CV-15): the light theme's values, word for word (a test compares). */
+@media print {
+  :root,
+  [data-theme='dark'] {
+    color-scheme: light;
+    --mp-ground: #f6f8fa;
+    --mp-surface: #ffffff;
+    --mp-line: #d0d7de;
+    --mp-line-soft: #eaeef2;
+    --mp-line-strong: #d0d7de;
+    --mp-text: #1f2328;
+    --mp-text-soft: #3d444d;
+    --mp-muted: #59636e;
+    --mp-faint: #8c959f;
+    --mp-accent: #1a7f37;
+    --mp-on-accent: #ffffff;
+    --mp-tech: #0969da;
+  }
+}

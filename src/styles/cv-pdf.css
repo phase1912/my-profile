@@ -1,0 +1,250 @@
+/*
+ * The A4 PDF of the CV (f5, MP-PDF-01, -06): the owner's original CV (2026-03) wherever it and
+ * the canvas artboards PDF-1..4 differ (decision of 2026-12-24) — its type, sizes, spacing,
+ * margins and indents, measured from that PDF in points — with open fonts: Nunito Sans for
+ * its Avenir Next, Playfair Display for its Didot title, Noto Sans Symbols for the one glyph
+ * neither has (→). Self-hosted with Cyrillic for the Ukrainian copy. Only the print templates
+ * load this file; the build prints them and deletes them, so none of it reaches the site.
+ * Paper is not themed: black ink on white, as the original (an exception to the Tokens rule).
+ */
+@import '@fontsource/nunito-sans/latin-400.css';
+@import '@fontsource/nunito-sans/latin-ext-400.css';
+@import '@fontsource/nunito-sans/cyrillic-400.css';
+@import '@fontsource/nunito-sans/latin-600.css';
+@import '@fontsource/nunito-sans/latin-ext-600.css';
+@import '@fontsource/nunito-sans/cyrillic-600.css';
+@import '@fontsource/nunito-sans/latin-700.css';
+@import '@fontsource/nunito-sans/latin-ext-700.css';
+@import '@fontsource/nunito-sans/cyrillic-700.css';
+@import '@fontsource/nunito-sans/latin-900.css';
+@import '@fontsource/nunito-sans/latin-ext-900.css';
+@import '@fontsource/nunito-sans/cyrillic-900.css';
+@import '@fontsource/playfair-display/latin-700.css';
+@import '@fontsource/playfair-display/latin-ext-700.css';
+@import '@fontsource/playfair-display/cyrillic-700.css';
+@import '@fontsource/noto-sans-symbols/symbols-400.css';
+
+/* The original's page: 2 cm top and bottom, half an inch at the sides. */
+@page {
+  size: A4;
+  margin: 56.7pt 36pt 56pt;
+}
+
+.pdf {
+  --pdf-ink: #000000;
+  --pdf-paper: #ffffff;
+
+  margin: 0;
+  background: var(--pdf-paper);
+  color: var(--pdf-ink);
+  font-family: 'Nunito Sans', 'Noto Sans Symbols', sans-serif;
+  font-size: 10pt;
+  line-height: 14pt;
+  font-kerning: normal;
+  print-color-adjust: exact;
+}
+
+/* Zero specificity, so each part's own margin below wins. */
+:where(.pdf) :is(p, h1, h2, h3, h4, ul, li) {
+  margin: 0;
+}
+
+:where(.pdf) a {
+  color: var(--pdf-ink);
+  text-decoration: none;
+}
+
+/*
+ * Upper case, tracked: the original's 14 pt Avenir Next Bold name, 142 pt wide. Nunito Sans
+ * Black matches its strokes and ink (Nunito's Bold is a quarter lighter).
+ */
+.pdf-name {
+  text-align: center;
+  font-size: 14pt;
+  font-weight: 900;
+  line-height: 18.6pt;
+  letter-spacing: 0.089em;
+  text-transform: uppercase;
+}
+
+.pdf-title {
+  margin-top: 7.6pt;
+  text-align: center;
+  font-family: 'Playfair Display', 'Noto Sans Symbols', serif;
+  font-size: 12pt;
+  font-weight: 700;
+}
+
+.pdf-contacts {
+  margin-top: 12.3pt;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14.4pt;
+}
+
+/* A contact, a school's part: never broken inside; the separators between them may go. */
+.pdf-seg {
+  white-space: nowrap;
+}
+
+/* Centred, tracked, upper-case section heads in the original's medium weight. */
+.pdf-sec {
+  margin-top: 12.8pt;
+  text-align: center;
+  font-size: 10pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pdf-sec-first {
+  margin-top: 13.5pt;
+}
+
+.pdf-after-head {
+  margin-top: 4pt;
+}
+
+/*
+ * The original's rules: 1 pt black, 11 pt under the last baseline above. A rule closes what is
+ * above it, so it stays on that page, as the original ends a page with one. Chromium paints a
+ * box on whole pixels (1 px = 0.75 pt), so a 1 px box is scaled to 4/3 — 1 pt on paper.
+ */
+.pdf-rule {
+  height: 1px;
+  margin: 7.4pt 0 0;
+  border: 0;
+  background: var(--pdf-ink);
+  transform: scaleY(1.3333);
+  transform-origin: top;
+  break-before: avoid;
+}
+
+/* The summary's taller lines leave more room under their last baseline. */
+.pdf-rule-tight {
+  margin-top: 6.2pt;
+}
+
+.pdf-summary {
+  margin-top: 3.3pt;
+  line-height: 15.4pt;
+  text-align: justify;
+}
+
+.pdf-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 3pt;
+}
+
+.pdf-languages {
+  text-align: center;
+}
+
+/* A job: company, then position and dates on one line (the dates in regular weight). */
+.pdf-job-next {
+  margin-top: 14pt;
+}
+
+.pdf-co {
+  font-size: 10pt;
+  font-weight: 700;
+}
+
+.pdf-role {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  margin-top: 3pt;
+}
+
+.pdf-role > :first-child {
+  font-weight: 700;
+}
+
+/* The original indents a job's projects 28.3 pt and their points 28.4 pt further. */
+.pdf-ind {
+  padding-left: 28.3pt;
+}
+
+.pdf-label,
+.pdf-proj {
+  margin-top: 3pt;
+  font-size: 10pt;
+  font-weight: 700;
+}
+
+.pdf-tech,
+.pdf-points,
+.pdf-achievements {
+  margin-top: 3pt;
+}
+
+.pdf-points {
+  padding-left: 28.4pt;
+}
+
+.pdf-points > li {
+  list-style: none;
+}
+
+.pdf-points > li + li {
+  margin-top: 3pt;
+}
+
+/*
+ * The original's bullet: a 3.6 pt dot, 10 pt before the text, on the first line's middle. In
+ * the flow (no positioning), so the PDF keeps the points in reading order. Exactly 5 px
+ * (3.75 pt): Chromium puts box edges on whole pixels, and a fractional size would print some
+ * dots squashed.
+ */
+.pdf-points > li::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 10pt 0 -13.75pt;
+  border-radius: 50%;
+  background: var(--pdf-ink);
+  vertical-align: middle;
+}
+
+/* Points and Achievements justified as in the original; the last line stays left. */
+.pdf-points > li,
+.pdf-achievements {
+  text-align: justify;
+}
+
+/* Schools as the original spaces them: 18.4 pt between a school's lines, 27.4 pt between schools. */
+.pdf-schools {
+  display: flex;
+  flex-direction: column;
+  gap: 13.4pt;
+}
+
+.pdf-edu {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+}
+
+.pdf-edu + .pdf-edu {
+  margin-top: 4.4pt;
+}
+
+.pdf-edu > :last-child {
+  flex: none;
+  text-align: right;
+}
+
+/*
+ * Page breaks (MP-PDF-06), as the original: a project never splits, nor do a school, the
+ * languages or an achievements line. A section head is inside the block of what follows it,
+ * and a job's head inside the block of its first project, so none can end a page.
+ */
+.pdf-keep,
+.pdf-project,
+.pdf-school,
+.pdf-achievements {
+  break-inside: avoid;
+}

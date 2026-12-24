@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-pdf-text
+.astro
+private
+test-results
+playwright-report
+package-lock.json
+docs

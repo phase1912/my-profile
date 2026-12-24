@@ -1,0 +1,104 @@
+id: MP-POST
+board: "B-post"
+route: "/writing/<slug>"
+epic: now-writing
+items:
+  - id: MP-POST-01
+    kind: control
+    what: "Breadcrumb ~/writing / <slug>"
+    does: "~/writing opens the writing index"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-POST-02
+    kind: text
+    what: "Meta: date or draft, read time, tags"
+    does: "read time computed from the text"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-POST-03
+    kind: block
+    what: "Title, lead, author row with photo"
+    does: "top of the post"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-POST-04
+    kind: block
+    what: "Body: headings, paragraphs, quote, code with highlighting"
+    does: "rendered from markdown"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-POST-05
+    kind: control
+    what: "← all posts and next post →"
+    does: "open the writing index and the next post"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-POST-06
+    kind: block
+    what: "On this page: links to the headings"
+    does: "jumps to the heading; the current one is highlighted while scrolling"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-POST-07
+    kind: control
+    what: "Share: linkedin, copy link"
+    does: "LinkedIn share opens in a new tab; copy puts the URL on the clipboard and says copied"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-POST-08
+    kind: control
+    what: "rss link"
+    does: "opens the RSS feed of posts"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-POST-09
+    kind: rule
+    what: "Posts are markdown files per language"
+    does: "a file per post per language"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-POST-10
+    kind: state
+    what: "A post in one language only"
+    does: "what the other language shows"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "listed in both languages, opens in its own language with a note such as 'only in English'"
+  - id: MP-POST-11
+    kind: text
+    what: "First post text"
+    does: "Moving a live app from Python to .NET"
+    data: missing
+    decision: later
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "no posts at launch; the owner writes the first one"

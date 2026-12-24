@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Profile — progress</title>
+<meta name="claude:search" content="Progress page of the My Profile developer site build: three epics, their features with status, each feature's acceptance criteria, end-to-end scenarios and the owner's decisions. Looks like a transit board: a deep green header with the key counts, then one band per epic with expandable feature rows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#0f1f1b,#e9f1ee);--soft:light-dark(#4b5b56,#a9bab4);--line:light-dark(#d8e2de,#26332f);--card:light-dark(#f4f8f6,#16201d);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--green);color:#fff;padding:32px 16px 36px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,52px)/1.05 'Inter Tight',sans-serif;margin:0}
+header p{margin:10px 0 0;color:var(--lime);max-width:62ch}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:15px}
+.links a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:24px;border-top:1px solid rgba(230,245,200,.35);padding-top:18px}
+.figs b{display:block;font:700 34px/1.1 'Inter Tight',sans-serif;color:#fff}
+.figs span{color:var(--lime);font-size:14px}
+main{padding:8px 16px 48px}
+section{border-bottom:1px solid var(--line);padding:28px 0}
+h2{font:700 28px/1.1 'Inter Tight',sans-serif;margin:0}
+.meta{color:var(--soft);font-size:14px;margin-top:6px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.pill.building,.pill.planned,.pill.verifying{background:var(--lime);color:#0f1f1b;border-color:transparent}
+.pill.done,.pill.passed{background:var(--green);color:#fff;border-color:transparent}
+.pill.blocked{background:var(--coral);color:#fff;border-color:transparent}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:10px}
+summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:52px;padding:10px 16px;cursor:pointer;font-weight:600}
+summary span.t{flex:1 1 260px}
+.body{padding:0 16px 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:600}
+.scen li{margin:6px 0}
+ul.plain{margin:8px 0 0;padding-left:18px}
+.empty{color:var(--soft);font-size:15px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>My Profile — progress</h1>
+<p>Bohdan Razhyk's developer site, built epic by epic from the approved Console design. Updated at every status change.</p>
+<div class="links" id="links"></div>
+<div class="figs" id="figs"></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<script id="data" type="application/json">
+{
+ "updated": "2026-12-24",
+ "links": [
+  [
+   "Design canvas",
+   "https://claude.ai/artifact/Nu8PKrnPMgexmuDL1iZMay"
+  ],
+  [
+   "Repository",
+   "https://github.com/phase1912/my-profile"
+  ],
+  [
+   "Epic 1 issue #1",
+   "https://github.com/phase1912/my-profile/issues/1"
+  ],
+  [
+   "Epic 1 pull request #2 (draft)",
+   "https://github.com/phase1912/my-profile/pull/2"
+  ]
+ ],
+ "next": "Owner: add the secrets so CI and the deploy go green (docs/setup.md); me: epic 2 starts (f6 data feed, f7 home)",
+ "epics": [
+  {
+   "n": 1,
+   "title": "Foundation and CV",
+   "status": "verifying",
+   "pr": "https://github.com/phase1912/my-profile/pull/2",
+   "scenarios": [
+    [
+     "A recruiter on a 375 px phone opens the CV and downloads the English PDF: name and all five employers, no phone number",
+     "passed"
+    ],
+    [
+     "A Ukrainian reader switches to укр on the CV; the choice survives a reload; the PDF is Ukrainian",
+     "passed"
+    ],
+    [
+     "The light theme is remembered across pages and reloads; a fresh browser opens dark",
+     "passed"
+    ],
+    [
+     "The CV prints light, one column, without header, footer or buttons",
+     "passed"
+    ],
+    [
+     "Every page of the epic, both languages and themes, at 375 / 768 / 1280: no sideways scroll, no missing text, no stop word",
+     "passed"
+    ]
+   ],
+   "features": [
+    {
+     "id": "f1",
+     "title": "Site shell: layout, themes, two languages, phone header, 404",
+     "status": "done",
+     "criteria": [
+      [
+       "the built site",
+       "/ opens at 1280 px",
+       "header: logo, en | укр, theme button; footer: GitHub, LinkedIn, both apps' legal links, copyright; no section in the nav",
+       "MP-SHELL-01, 12, 18",
+       "proven"
+      ],
+      [
+       "any page in either language",
+       "the logo is clicked",
+       "the home page of the same language opens",
+       "MP-SHELL-02",
+       "proven"
+      ],
+      [
+       "a fresh browser",
+       "any page opens",
+       "dark from the first paint, no light flash",
+       "MP-SHELL-10",
+       "proven"
+      ],
+      [
+       "the dark theme",
+       "the theme button is pressed",
+       "the page turns light; still light after a reload and on another page",
+       "MP-SHELL-09",
+       "proven"
+      ],
+      [
+       "/ in English",
+       "укр is clicked",
+       "/uk/ opens in Ukrainian with lang=uk; укр marked current",
+       "MP-SHELL-08",
+       "proven"
+      ],
+      [
+       "Ukrainian chosen earlier",
+       "/ is opened again",
+       "/uk/ opens; clicking en stores English and / stays English",
+       "MP-SHELL-08",
+       "proven"
+      ],
+      [
+       "the footer",
+       "its links are checked",
+       "each points at its address and opens in a new tab with noopener",
+       "MP-SHELL-14, 15",
+       "proven"
+      ],
+      [
+       "both themes and languages",
+       "/ and /uk/ open at 375, 768, 1280 px",
+       "no sideways scroll; every header and footer control has a 44 × 44 touch area",
+       "MP-SHELL-17",
+       "proven"
+      ],
+      [
+       "the temporary home",
+       "it opens in each language",
+       "photo, $ whoami, name, role and paragraph in that language; no dead link",
+       "MP-SHELL-02",
+       "proven"
+      ],
+      [
+       "a 375 px phone",
+       "any page opens",
+       "the header is one row: ~/bohdan-razhyk, a link to the other language, a borderless theme icon",
+       "MP-SHELL-20",
+       "proven"
+      ],
+      [
+       "an unknown address under / or /uk/",
+       "it is opened",
+       "one 404 page with an English and a Ukrainian block, status 404, noindex",
+       "MP-SHELL-21",
+       "proven"
+      ],
+      [
+       "the repository",
+       "lint, types, unit and browser tests run (Chromium and WebKit)",
+       "all pass with no warnings; npm audit 0",
+       "—",
+       "proven"
+      ]
+     ],
+     "review": "Code review: 1 blocking (commit e-mail — fixed), 3 major, all fixed. Design review: 6 differences, all fixed. Re-checks clean after two small side effects were fixed."
+    },
+    {
+     "id": "f2",
+     "title": "CI and deploy: checks, GitHub Actions, Cloudflare Pages, e-mail, analytics",
+     "status": "blocked",
+     "criteria": [
+      [
+       "the footer in either language",
+       "it is shown",
+       "hello@gaurastudio.com is a mailto link with the address as text, 44 × 44 touch area",
+       "MP-SHELL-13",
+       "proven"
+      ],
+      [
+       "a key or content entry in one language only",
+       "check:i18n runs",
+       "it fails naming the key and file",
+       "MP-SHELL-16",
+       "proven"
+      ],
+      [
+       "a built page with a stop-list entry",
+       "check:content runs",
+       "it fails with the entry's number, file and line — never the word",
+       "MP-SHELL-16",
+       "proven"
+      ],
+      [
+       "CI without the stop list",
+       "the content check runs",
+       "it fails with 'stop list missing'",
+       "—",
+       "proven"
+      ],
+      [
+       "a deploy build without SITE_URL",
+       "it builds",
+       "it fails; with it, canonical and hreflang are absolute",
+       "—",
+       "proven"
+      ],
+      [
+       "a pull request",
+       "CI runs",
+       "all checks run, any failure fails, deploy only after all pass",
+       "—",
+       "proven"
+      ],
+      [
+       "a push to main",
+       "the workflow finishes",
+       "the site is live on the Pages address; PRs get previews",
+       "—",
+       "waits for Cloudflare setup"
+      ],
+      [
+       "the deployed site",
+       "the smoke test runs",
+       "/ and /uk/ 200; unknown addresses 404 with the 404 page",
+       "MP-SHELL-21",
+       "waits for Cloudflare setup"
+      ],
+      [
+       "the deployed site",
+       "a page is fetched",
+       "security headers present; no CSP errors",
+       "—",
+       "waits for Cloudflare setup"
+      ],
+      [
+       "Web Analytics on",
+       "a page loads",
+       "the beacon loads, no cookie",
+       "MP-SHELL-19",
+       "waits for Cloudflare setup"
+      ],
+      [
+       "the repository",
+       "all checks run",
+       "they pass; CI green on the branch",
+       "—",
+       "proven"
+      ]
+     ],
+     "review": "Design: no differences. Code: 5 major fixed; re-check found 2 new major (history-aware scan, an always-run CI result job) — fixed and checked by me. Criteria 7–10 wait for the owner's Cloudflare setup."
+    },
+    {
+     "id": "f3",
+     "title": "CV data in English and Ukrainian (one checked file per language)",
+     "status": "done",
+     "criteria": [
+      [
+       "the CV data",
+       "a field is wrong or missing in either language",
+       "check and build fail naming the field's path",
+       "MP-CV-16",
+       "proven"
+      ],
+      [
+       "the two files",
+       "they are compared",
+       "same structure, technology and skill names, dates and language codes; no empty text",
+       "MP-CV-16, MP-SHELL-16",
+       "proven"
+      ],
+      [
+       "the English file",
+       "it is checked against the approved CV",
+       "every employer, project, technology list, point and achievement of PDF-1..4, word for word",
+       "MP-CV-05, 08, 09, 10",
+       "proven"
+      ],
+      [
+       "the AllVue entry",
+       "it is read",
+       "the four approved project names; no internal project or team name; MCP works with Claude, Copilot, Cursor",
+       "MP-CV-06",
+       "proven"
+      ],
+      [
+       "the independent entry",
+       "it is read",
+       "hosting only as Google Cloud; receipt reading only in general words",
+       "MP-CV-07",
+       "proven"
+      ],
+      [
+       "careerStart 2019-12",
+       "years are computed on 2026-12-23",
+       "7, and 8 from December 2027",
+       "MP-CV-01",
+       "proven"
+      ],
+      [
+       "the data",
+       "it is scanned",
+       "no phone, no personal e-mail; e-mail is hello@gaurastudio.com",
+       "MP-PDF-02",
+       "proven"
+      ],
+      [
+       "lastModified",
+       "it is read",
+       "a valid date exposed for the 'updated' line",
+       "MP-CV-12",
+       "proven"
+      ],
+      [
+       "Woolf",
+       "the education entry is read",
+       "MSc Computer Science, 2024-09 → now, thesis: Budget Planner · degree pending",
+       "MP-CV-09",
+       "proven"
+      ],
+      [
+       "the repository",
+       "all checks run",
+       "pass with no warnings",
+       "—",
+       "proven"
+      ]
+     ],
+     "review": "Code review: 3 major (drift in names and language order not caught; one field meaning two things; a mistranslation) — fixed; re-check: nothing blocking, last small fixes by me. Owner: please proofread src/content/cv/uk.json."
+    },
+    {
+     "id": "f4",
+     "title": "CV page, phone and desktop, print; the nav's cv/ and phone menu",
+     "status": "done",
+     "criteria": [
+      [
+       "the CV data",
+       "/cv and /uk/cv open",
+       "the whole CV renders in that language",
+       "MP-CV-01, 04, 05, 08, 09, 10",
+       "proven"
+      ],
+      [
+       "the CV header",
+       "email, linkedin, github are pressed",
+       "mailto and the profiles (new tab, noopener)",
+       "MP-CV-03",
+       "proven"
+      ],
+      [
+       "a 1280 px screen",
+       "/cv opens",
+       "two columns as B-cv-desktop",
+       "MP-CV-13",
+       "proven"
+      ],
+      [
+       "a 375 px phone",
+       "/cv opens",
+       "one column with the timeline as B-cv-phone; no sideways scroll",
+       "MP-CV-14, MP-SHELL-17",
+       "proven"
+      ],
+      [
+       "either theme",
+       "the CV opens at each width",
+       "colours only from tokens",
+       "MP-CV-13",
+       "proven"
+      ],
+      [
+       "the CV pages",
+       "the header is shown",
+       "cv/ in the nav, current only on the CV",
+       "MP-SHELL-06, 07",
+       "proven"
+      ],
+      [
+       "a phone",
+       "the menu button is pressed",
+       "the panel lists the sections; Escape, outside tap and Tab close it; works without JavaScript",
+       "MP-SHELL-11",
+       "proven"
+      ],
+      [
+       "the CV page",
+       "it is printed",
+       "white paper, one column, no header/footer/buttons; no heading left at the foot of an A4 sheet",
+       "MP-CV-15",
+       "proven"
+      ],
+      [
+       "the page end",
+       "it is reached",
+       "the note and 'updated 23.12.2026' above the footer",
+       "MP-CV-11, 12",
+       "proven"
+      ],
+      [
+       "/cv",
+       "укр is pressed",
+       "/uk/cv opens; canonical and hreflang point at the twins",
+       "MP-SHELL-08",
+       "proven"
+      ],
+      [
+       "the CV page",
+       "controls are checked",
+       "no PDF button until f5 — no dead control",
+       "MP-CV-02",
+       "proven"
+      ],
+      [
+       "the repository",
+       "all checks run",
+       "pass, Chromium and WebKit",
+       "—",
+       "proven"
+      ]
+     ],
+     "review": "Code: 1 blocking (print overlap), 2 major — fixed. Design: 14 differences — fixed or settled by my decisions. Re-checks: last polish (menu edge, 19 px names, 4 test gaps) fixed; each new test fails without its fix."
+    },
+    {
+     "id": "f5",
+     "title": "CV as PDF at build time; private copy with the phone",
+     "status": "done",
+     "criteria": [
+      [
+       "npm run build",
+       "it finishes",
+       "cv-bohdan-razhyk-en.pdf and -uk.pdf exist, A4, selectable text, only approved embedded fonts; the print templates are gone",
+       "MP-PDF-04, 07",
+       "proven"
+      ],
+      [
+       "the English PDF",
+       "its text is read",
+       "name, title, contacts as links (site address only when known), no phone; five sections in order; all five employers with their projects",
+       "MP-PDF-02, 03",
+       "proven"
+      ],
+      [
+       "the PDFs",
+       "compared with the original CV",
+       "its layout: 14 pt tracked name, serif title, centred heads, 1 pt rules, justified points, dates on the right; 5 pages",
+       "MP-PDF-01",
+       "proven"
+      ],
+      [
+       "a long project near a page end",
+       "the PDF is printed",
+       "a project, a school and the languages block are never split; no heading ends a page; no lone '·'",
+       "MP-PDF-06",
+       "proven"
+      ],
+      [
+       "the Ukrainian PDF",
+       "its text is read",
+       "the same structure in Ukrainian, Cyrillic in the embedded fonts",
+       "MP-PDF-08",
+       "proven"
+      ],
+      [
+       "private/contact.json with a phone",
+       "npm run pdf:private runs locally",
+       "both PDFs with the phone in private/out/ only; refused in CI and outside private/",
+       "MP-PDF-05",
+       "proven (made-up phone; the owner's run waits for his file)"
+      ],
+      [
+       "the CV page, either language, phone and desktop",
+       "↓ cv.pdf is pressed",
+       "that language's PDF downloads",
+       "MP-CV-02",
+       "proven"
+      ],
+      [
+       "the built PDFs",
+       "check:content runs",
+       "their text, links and bookmarks are scanned with the stop list; any PDF in git fails",
+       "MP-PDF-02",
+       "proven"
+      ],
+      [
+       "CI",
+       "the Checks job runs",
+       "Chromium installed before the build; the PDFs ship in the tested artifact",
+       "MP-PDF-04",
+       "proven locally; first CI run on Linux in progress"
+      ],
+      [
+       "the repository",
+       "all checks run",
+       "pass with no warnings, Chromium and WebKit",
+       "—",
+       "proven"
+      ]
+     ],
+     "review": "Code: 1 likely blocking (the arrow fell back to a system font), 3 major (private copy could be written anywhere, committed PDFs unscanned, private layout unchecked) — fixed. Design: projects split across pages, type off the original CV — fixed, the original CV wins. Re-checks: 1 blocking (trailing slash would fail every deploying CI run) and polish (name weight, justification, rules, bullets) — fixed; each new test fails without its fix."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Home, projects and legal",
+   "status": "todo",
+   "pr": "",
+   "scenarios": [],
+   "features": [
+    {
+     "id": "f6",
+     "title": "Nightly data feed from the monorepo",
+     "status": "todo"
+    },
+    {
+     "id": "f7",
+     "title": "Home: hero, projects with screenshots, activity, open tasks",
+     "status": "todo"
+    },
+    {
+     "id": "f8",
+     "title": "Project pages and the projects index",
+     "status": "todo"
+    },
+    {
+     "id": "f9",
+     "title": "Legal and support",
+     "status": "todo"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Tasks and writing",
+   "status": "todo",
+   "pr": "",
+   "scenarios": [],
+   "features": [
+    {
+     "id": "f10",
+     "title": "Tasks and bugs board with filters",
+     "status": "todo"
+    },
+    {
+     "id": "f11",
+     "title": "Post template, writing index, RSS (hidden until the first post)",
+     "status": "todo"
+    }
+   ]
+  }
+ ],
+ "owner": [
+  "Later: status page — no monitoring yet (2026-12-23)",
+  "Later: report a bug — needs a back end (2026-12-23)",
+  "Later: first post — written by the owner (2026-12-23)",
+  "Later: final address, root or a subdomain (2026-12-23)",
+  "Cut: Accounts card on the legal page (2026-12-23)",
+  "Full footer on every page (2026-12-23)",
+  "Phone header in one row as on the CV board (2026-12-23)"
+ ],
+ "mine": [
+  "The nav shows only sections whose page exists, so no link is dead",
+  "Until epic 2 the home page is a short hero leading to the CV",
+  "The stack: Astro, TypeScript strict, Tailwind, Vitest, Playwright, GitHub Actions",
+  "Licence: code under MIT; texts, CV, photos and screenshots all rights reserved",
+  "The desktop language switch keeps the drawn spacing with an invisible 44 × 44 touch area",
+  "In Ukrainian at 768 px the footer's 'Підтримка' may wrap to a second row",
+  "One bilingual 404 page in the English frame",
+  "Each epic's pull request opens early as a draft so every push runs CI",
+  "Secrets stay repository-wide: PR previews need the token, forks never get secrets",
+  "Education titles 'institution — area', the degree in the muted line",
+  "One muted line per employer on the phone",
+  "Two CV columns from 1024 px",
+  "gaurastudio.com under the independent job is plain text"
+ ],
+ "open": [
+  "Owner: add the STOP_WORDS_B64 secret (also as a Dependabot secret), CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, Email Routing for hello@, then Web Analytics; protect main requiring 'CI result' (docs/setup.md)"
+ ]
+}
+</script>
+<script>
+{
+  const d = JSON.parse(document.getElementById('data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const feats = d.epics.flatMap((e) => e.features);
+  const done = (xs) => xs.filter((x) => x.status === 'done').length;
+  document.getElementById('links').innerHTML = d.links.map(([t, u]) => `<a href="${esc(u)}">${esc(t)} ↗</a>`).join('');
+  document.getElementById('figs').innerHTML = [
+    [`${done(d.epics)} / ${d.epics.length}`, 'epics done'],
+    [`${done(feats)} / ${feats.length}`, 'features done'],
+    [esc(d.next), 'next feature'],
+    [esc(d.updated), 'updated']].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  const crit = (c) => `<table class="stack"><thead><tr><th>Given</th><th>When</th><th>Then</th><th>Items</th><th>State</th></tr></thead><tbody>${
+    c.map((r) => `<tr>${r.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const feat = (f) => `<details><summary><span class="pill ${esc(f.status)}">${esc(f.status)}</span><span class="t">${esc(f.id)} · ${esc(f.title)}</span></summary><div class="body">${
+    f.criteria ? crit(f.criteria) : '<p class="empty">Its acceptance criteria are written when the feature is planned.</p>'}${f.review ? `<p class="meta">Review: ${esc(f.review)}</p>` : ''}</div></details>`;
+  const epic = (e) => `<section><h2>Epic ${e.n} · ${esc(e.title)}</h2><p class="meta"><span class="pill ${esc(e.status)}">${esc(e.status)}</span> · ${e.pr ? `<a href="${esc(e.pr)}">pull request</a>` : 'no pull request yet'}</p>${
+    e.scenarios.length ? `<p class="meta">End-to-end scenarios</p><ol class="scen">${e.scenarios.map(([t, s]) => `<li>${esc(t)} — <span class="pill ${esc(s)}">${esc(s)}</span></li>`).join('')}</ol>` : '<p class="empty">Scenarios are written when the epic starts.</p>'}${e.features.map(feat).join('')}</section>`;
+  const list = (h, xs) => `<section><h2>${h}</h2>${xs.length ? `<ul class="plain">${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="empty">None.</p>'}</section>`;
+  document.getElementById('main').innerHTML = d.epics.map(epic).join('') + list('Decided by the owner', d.owner) + list('Decided by me — to revisit', d.mine) + list('Open questions', d.open);
+}
+</script>
+</body>
+</html>

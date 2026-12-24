@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stops a commit that stages a document (a PDF, an office file): its words cannot be checked,
+# and the CV copy with the phone (npm run pdf:private) must never reach this public repository.
+exec node scripts/check-content.ts --staged-documents

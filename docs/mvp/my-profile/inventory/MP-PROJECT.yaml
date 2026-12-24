@@ -1,0 +1,104 @@
+id: MP-PROJECT
+board: "B-project"
+route: "/projects/budget-planner"
+epic: home-projects-legal
+items:
+  - id: MP-PROJECT-01
+    kind: control
+    what: "Breadcrumb ~/projects / budget-planner"
+    does: "~/projects opens the projects index"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-PROJECT-02
+    kind: block
+    what: "Hero: status, title, sub-line, google play ↗, app store — soon"
+    does: "google play opens the store page; app store is a label until release"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-PROJECT-03
+    kind: block
+    what: "Two Google Play screenshots"
+    does: "the owner's store images"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-PROJECT-04
+    kind: block
+    what: "facts.yaml: started, android, ios, languages, price, built by"
+    does: "static facts"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-PROJECT-05
+    kind: block
+    what: "What it does: six features"
+    does: "static"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-PROJECT-06
+    kind: block
+    what: "How it's built: text, stack chips, tree"
+    does: "static; receipt reading in general words, Google Cloud only"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-PROJECT-07
+    kind: block
+    what: "Milestones"
+    does: "08.2026 first commit, 16.11.2026 Android 1.0, 02.12.2026 .NET move, next iOS"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-PROJECT-08
+    kind: block
+    what: "Legal row: privacy, terms, support, delete my data"
+    does: "open the app's pages"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "'delete my data' opens budget.gaurastudio.com/help"
+  - id: MP-PROJECT-09
+    kind: control
+    what: "← all projects"
+    does: "opens the projects index"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""
+  - id: MP-PROJECT-10
+    kind: rule
+    what: "Life Planner and Accounts pages"
+    does: "the same template filled for the other projects"
+    data: missing
+    decision: build
+    decided: "owner 2026-12-23"
+    status: todo
+    note: "Life Planner and Accounts pages on this template; drawn on the canvas before the build"
+  - id: MP-PROJECT-11
+    kind: rule
+    what: "Project pages come from one content file each"
+    does: "adding a project adds a page"
+    data: have
+    decision: build
+    decided: ""
+    status: todo
+    note: ""

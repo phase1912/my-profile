@@ -1,0 +1,84 @@
+---
+/**
+ * One employer (MP-CV-05): name with its position (or its site, for the independent work),
+ * the period, the intro and platform lines, every project and the achievements. On a phone
+ * it is a stop on the timeline (B-cv-phone): an 11 px dot, filled accent while the job runs
+ * and hollow after it ended, the period above the name, and one muted line joining the
+ * position (or site), the intro and the platform. From 768 px it is a row of the experience
+ * card (B-cv-desktop): the period at the right, intro and platform on lines of their own.
+ * The site is plain text, as drawn. The achievements text is printed as stored.
+ */
+import { wordsFor, type Locale } from '../../i18n';
+import type { CvJob } from '../../lib/cv';
+import { formatPeriod, shortUrl } from '../../lib/cv-format';
+import CvProject from './CvProject.astro';
+
+interface Props {
+  locale: Locale;
+  job: CvJob;
+}
+
+const { locale, job } = Astro.props;
+const t = wordsFor(locale);
+const running = job.endDate === null;
+const sub = job.url ? shortUrl(job.url) : job.position;
+const platform = job.x.platform ? `${t.cv.platform} ${job.x.platform}` : undefined;
+const details = [job.x.intro, platform].filter((line): line is string => Boolean(line));
+const phoneLine = [sub, ...details].join(' · ');
+---
+
+<article
+  class="relative md:border-b md:border-solid md:border-line-soft md:pt-5.5 md:pb-6.5 md:last:border-b-0 md:last:pb-1 print:static"
+  data-testid="cv-job"
+>
+  <span
+    aria-hidden="true"
+    class:list={[
+      'absolute size-2.75 rounded-full md:hidden print:hidden',
+      running
+        ? '-left-6 top-1.25 bg-accent'
+        : '-left-5.75 top-1.5 border border-solid border-muted bg-ground',
+    ]}
+    data-testid={running ? 'cv-dot-current' : 'cv-dot-past'}
+  ></span>
+  <div class="flex flex-col md:flex-row md:flex-wrap md:items-baseline md:justify-between md:gap-x-4 md:gap-y-1 print:break-after-avoid">
+    <h3 class="order-2 m-0 mt-1 text-xl leading-normal font-semibold md:order-none md:mt-0 md:text-job">
+      {job.name}
+      <span class="hidden font-normal text-muted md:inline" data-testid="cv-job-sub">
+        {` · ${sub}`}
+      </span>
+    </h3>
+    <p
+      class="order-1 m-0 font-mono text-xs leading-normal text-muted md:order-none md:text-caption"
+      data-testid="cv-job-period"
+    >
+      {formatPeriod(job.startDate, job.endDate, t.cv.present)}
+    </p>
+  </div>
+  <p
+    class:list={[
+      'm-0 mt-0.5 text-sm text-muted md:hidden print:break-after-avoid',
+      details.length > 0 ? 'leading-compact' : 'leading-normal',
+    ]}
+    data-testid="cv-job-line"
+  >
+    {phoneLine}
+  </p>
+  {details.map((line) => (
+    <p
+      class="m-0 mt-1.5 hidden text-small leading-body text-muted md:block print:break-after-avoid"
+      data-testid="cv-job-detail"
+    >
+      {line}
+    </p>
+  ))}
+  {job.x.projects.map((project) => (
+    <CvProject locale={locale} project={project} />
+  ))}
+  <p
+    class="m-0 mt-3 text-sm leading-compact text-text-soft md:mt-4 md:text-small md:leading-body print:break-inside-avoid"
+    data-testid="cv-achievements"
+  >
+    <strong class="font-semibold text-text">{t.cv.achievements}</strong> {job.x.achievements}
+  </p>
+</article>

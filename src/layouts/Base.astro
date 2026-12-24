@@ -1,0 +1,69 @@
+---
+/**
+ * The frame of every page (MP-SHELL-01, -08, -10, -12): `<html lang>`, dark by default,
+ * the inline head pieces that set the theme before the first paint, the canonical link and
+ * hreflang alternates, the header and the footer. A page names its language and its twin in the other language
+ * (`twin: null` when it has none); only an English page with a twin is ever redirected to
+ * Ukrainian by a stored choice.
+ */
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { alternatesFor, canonicalFor, wordsFor, type Locale } from '../i18n';
+import { criticalStyle, headBootScript } from '../scripts/head';
+
+interface Props {
+  locale: Locale;
+  /** The same page in the other language, or null when it exists in this language only. */
+  twin: string | null;
+  /**
+   * The page's own address: the current-language link and the canonical link. This page's
+   * path when omitted; null for a page with no address of its own (the 404).
+   */
+  self?: string | null;
+  title?: string;
+  description?: string;
+  /** True for pages search engines should not list (the 404 pages). */
+  noindex?: boolean;
+}
+
+const { locale, twin, noindex = false } = Astro.props;
+const self = Astro.props.self === undefined ? Astro.url.pathname : Astro.props.self;
+const t = wordsFor(locale);
+const title = Astro.props.title ?? t.meta.title;
+const description = Astro.props.description ?? t.meta.description;
+const alternates = self === null ? [] : alternatesFor(locale, self, twin, Astro.site);
+const canonical = self === null || noindex ? null : canonicalFor(self, Astro.site);
+---
+
+<!doctype html>
+<html
+  lang={locale}
+  data-theme="dark"
+  data-uk-href={locale === 'en' && twin !== null ? twin : undefined}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <style is:inline set:html={criticalStyle()} />
+    <script is:inline set:html={headBootScript()} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
+  </head>
+  <body class="min-h-screen bg-ground font-sans text-text">
+    <div class="mx-auto box-content max-w-page px-gutter">
+      <Header locale={locale} self={self} twin={twin} />
+      <main>
+        <slot />
+      </main>
+      <Footer locale={locale} />
+    </div>
+  </body>
+</html>
