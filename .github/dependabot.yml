@@ -10,6 +10,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # The types follow the Node the site runs on (.nvmrc: 24); a newer major would let code use
+      # APIs Node 24 lacks. Move both together by hand.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: npm
     directory: /tools/deploy
     schedule:
