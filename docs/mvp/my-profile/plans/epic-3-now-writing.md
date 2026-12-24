@@ -1,6 +1,6 @@
 # Epic · Tasks and writing
 
-**Level:** epic (3 of 3) · **Status:** building · **Issue:** phase1912/my-profile#6 · **Branch:** `feature/my-profile-now-writing` (cut
+**Level:** epic (3 of 3) · **Status:** verifying · **Issue:** phase1912/my-profile#6 · **Branch:** `feature/my-profile-now-writing` (cut
 from `main` after epic 2 merged, 2026-12-24) · **PR:** phase1912/my-profile#7 (draft) ·
 **Progress page:** https://claude.ai/artifact/3m7ABqAhhDSfiBuVoVoJhG
 
@@ -56,3 +56,4 @@ nothing of it is visible before the owner's first post.
 | Date | From → to | Why |
 |---|---|---|
 | 2026-12-24 | todo → building | epic 2 merged; branch cut from `main` |
+| 2026-12-24 | building → verifying | f10 and f11 committed; the five scenarios in `e2e/epic3.spec.ts` green in Chromium and WebKit (full suite 288 passed) |

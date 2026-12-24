@@ -38,8 +38,8 @@ epics:
     screens: [MP-TASKS, MP-WRITING, MP-POST]
     branch: feature/my-profile-now-writing
     issue: 6
-    pr: https://github.com/phase1912/my-profile/pull/7   # draft
-    status: building
+    pr: https://github.com/phase1912/my-profile/pull/7
+    status: verifying
     features:
       - { id: f10-tasks, title: "Tasks and bugs board with filters", status: done }
       - { id: f11-writing, title: "Post template, writing index, RSS (hidden until the first post)", status: done }
