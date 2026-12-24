@@ -15,7 +15,9 @@ const FIXTURE = 'tests/fixtures/feed-valid.json';
 /** Builds the site into a throwaway folder with `FEED_FILE` = `feed`. */
 function buildWith(feed: string): { status: number | null; output: string; outDir: string } {
   const outDir = join(folderWith({}), 'dist');
-  const env: NodeJS.ProcessEnv = { ...process.env, FEED_FILE: feed };
+  // Astro colours its log when `CI` is set, which would split the logged line the test reads.
+  const env: NodeJS.ProcessEnv = { ...process.env, FEED_FILE: feed, NO_COLOR: '1' };
+  delete env['FORCE_COLOR'];
   delete env['DEPLOY'];
   delete env['SITE_URL'];
   const run = spawnSync('npx', ['astro', 'build', '--outDir', outDir], { env, encoding: 'utf8' });
