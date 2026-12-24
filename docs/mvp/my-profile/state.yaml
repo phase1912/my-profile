@@ -12,7 +12,7 @@ epics:
     branch: feature/my-profile-foundation-cv
     issue: 1
     pr: https://github.com/phase1912/my-profile/pull/2   # draft
-    status: building
+    status: verifying   # scenarios green; f2 criteria 7-10 wait for the owner's secrets
     features:
       - { id: f1-site-shell, title: "Site shell: layout, themes, two languages", status: done }
       - { id: f2-ci-deploy, title: "CI and deploy to Cloudflare Pages, e-mail, analytics", status: "blocked: criteria 7-10 wait for the owner's Cloudflare setup" }

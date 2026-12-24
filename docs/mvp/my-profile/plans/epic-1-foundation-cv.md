@@ -1,6 +1,6 @@
 # Epic · Foundation and CV
 
-**Level:** epic (1 of 3) · **Status:** building · **Issue:** phase1912/my-profile#1 ·
+**Level:** epic (1 of 3) · **Status:** verifying (scenarios green; f2 criteria 7–10 wait for the owner's Cloudflare setup) · **Issue:** phase1912/my-profile#1 ·
 **Branch:** `feature/my-profile-foundation-cv` · **PR:** — · **Progress page:** https://claude.ai/artifact/3m7ABqAhhDSfiBuVoVoJhG
 
 ## What a person gets
@@ -34,6 +34,13 @@ page, the page before the PDF (the PDF reuses its data loaders).
 | 3 | a visitor who likes light | opens the site (dark) → switches to light → goes to cv/ → reloads | the light theme stays; a fresh browser opens dark again | `e2e/epic1.spec.ts › theme is remembered` |
 | 4 | a recruiter at a laptop | opens `/cv` at 1280 px → prints the page | the print view is light, one column, without header, footer or buttons | `e2e/epic1.spec.ts › cv prints cleanly` |
 | 5 | anyone | opens every page of the epic in both languages and themes at 375, 768, 1280 | no sideways scroll, every text present in both languages, no banned word | `e2e/epic1.spec.ts › every page, every width` |
+
+## Scenario proof
+2026-12-24 · `e2e/epic1.spec.ts` (+ `e2e/epic1-sweep.ts`): all five pass in Chromium and WebKit (iPhone); each was
+broken once on purpose and failed for its own break (a dropped employer and a fake phone in the PDF; no language
+redirect; the theme stored under a wrong key; the header printed; sideways scroll, an unfilled token, Cyrillic in
+English, English in Ukrainian, a missing point in one language). Row 5's stop-list part is `npm run check:content`
+over `dist/` and the PDFs' text — tests never read the private list.
 
 ## Decisions
 | Date | Question | Answer |

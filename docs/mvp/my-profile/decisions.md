@@ -142,3 +142,6 @@ Decided by me after the f4 reviews (2026-12-23), to revisit:
   black ink. Its contacts stay clickable links; it carries bookmarks for every section and job; no line starts or
   ends with a lone "·".
 - The CV PDF's section heads use Nunito Sans 600 (500 is visibly lighter than the original's Avenir Next Medium); it prints on five pages per language.
+- The PDFs' text sidecar may split letter-spaced lines (the name, section heads) into pieces; that is accepted: every
+  word the PDFs print comes from committed files (`src/content/cv/*.json`, `src/i18n/*.ts`) that `check:content`
+  scans whole, so the sidecar is a second net, not the only one.
